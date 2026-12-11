@@ -1,4 +1,4 @@
- name: PropLab · Actualización Horaria y Despliegue GitHub Pages
+name: PropLab Bot
 
 on:
   schedule:
@@ -10,54 +10,32 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: "proplab-pages-deploy"
-  cancel-in-progress: true
-
 jobs:
-  actualizar-y-publicar:
-    name: Ingesta, Simulación 10k y Publicación
+  build:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
     steps:
-      - name: Checkout del repositorio
-        uses: actions/checkout@v4
-
-      - name: Configurar Python 3.11
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-
-      - name: Paso 1 · Descargar cartelera HOY (MST), box scores, bajas y momios
+      - name: Ejecutar PropLab
         env:
           PROPLINE_API_KEY: ${{ secrets.PROPLINE_API_KEY }}
-        run: python3 actualizar.py
-
-      - name: Paso 2 · Ejecutar Motor Monte Carlo (10,000 escenarios)
-        run: python3 motor_simulacion.py
-
-      - name: Paso 3 · Calificar historial y construir vistas HTML mobile-first
-        run: python3 picks.py
-
-      - name: Persistir historial y caché en el repositorio
         run: |
-          git config user.name "PropLab Quant Bot"
+          python3 actualizar.py
+          python3 motor_simulacion.py
+          python3 picks.py
+          git config user.name "PropLab Bot"
           git config user.email "bot@proplab.local"
-          git add sitio/historial.json sitio/.cache_odds_us.json sitio/data.json sitio/equipos.json
-          git diff --staged --quiet || git commit -m "chore(proplab): actualización automática MST [skip ci]"
+          git add sitio/
+          git diff --staged --quiet || git commit -m "chore: update [skip ci]"
           git push
-
-      - name: Configurar GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Subir artefacto de la carpeta sitio/
-        uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
         with:
-          path: 'sitio'
-
-      - name: Desplegar en GitHub Pages
-        id: deployment
+          path: sitio
+      - id: deployment
         uses: actions/deploy-pages@v4
