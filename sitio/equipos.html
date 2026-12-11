@@ -65,11 +65,7 @@ body {
   justify-content: space-between;
   gap: 10px;
 }
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
+.brand { display: flex; align-items: center; gap: 10px; }
 .brand-logo {
   background: linear-gradient(135deg, #10b981, #3b82f6);
   color: #fff;
@@ -77,16 +73,10 @@ body {
   font-size: 14px;
   padding: 6px 10px;
   border-radius: 8px;
-  letter-spacing: 0.5px;
 }
 .brand-title { font-weight: 800; font-size: 17px; }
 .brand-sub { font-size: 11px; color: var(--text-muted); }
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  overflow-x: auto;
-}
+.nav-links { display: flex; align-items: center; gap: 6px; overflow-x: auto; }
 .nav-links a {
   text-decoration: none;
   color: var(--text-muted);
@@ -111,11 +101,7 @@ body {
   font-size: 13px;
   cursor: pointer;
 }
-.container {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 16px;
-}
+.container { max-width: 1180px; margin: 0 auto; padding: 16px; }
 .kpi-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -152,14 +138,10 @@ body {
   font-weight: 700;
   cursor: pointer;
 }
-.pill.active {
-  background: var(--blue);
-  color: #fff;
-  border-color: var(--blue);
-}
+.pill.active { background: var(--blue); color: #fff; border-color: var(--blue); }
 .grid-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
   gap: 12px;
 }
 .card {
@@ -172,19 +154,8 @@ body {
   flex-direction: column;
   gap: 10px;
 }
-.card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.badge {
-  font-size: 11px;
-  font-weight: 800;
-  padding: 3px 8px;
-  border-radius: 6px;
-  letter-spacing: 0.3px;
-}
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.badge { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; }
 .badge-nba { background: rgba(249, 115, 22, 0.16); color: #fb923c; }
 .badge-nhl { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
 .badge-nfl { background: rgba(168, 85, 247, 0.16); color: #c084fc; }
@@ -192,6 +163,7 @@ body {
 .badge-over { background: var(--accent-soft); color: var(--accent); }
 .badge-under { background: var(--amber-soft); color: var(--amber); }
 .badge-out { background: var(--red-soft); color: var(--red); }
+.badge-book { background: var(--blue-soft); color: var(--blue); }
 .player-name { font-size: 16px; font-weight: 800; }
 .matchup-txt { font-size: 12px; color: var(--text-muted); }
 .metrics-row {
@@ -225,11 +197,7 @@ body {
   font-size: 13px;
   cursor: pointer;
 }
-.btn-add.added {
-  background: var(--accent);
-  color: #fff;
-  border-color: var(--accent);
-}
+.btn-add.added { background: var(--accent); color: #fff; border-color: var(--accent); }
 .score-box {
   display: flex;
   align-items: center;
@@ -334,7 +302,7 @@ th { font-size: 11px; text-transform: uppercase; color: var(--text-muted); backg
     <section class="grid-cards" id="equiposGrid"></section>
   </main>
 
-  <script id="proplab-data" type="application/json">{"fecha_mst": "11/12/2026", "actualizado_mst": "11/12/2026 13:40 MST", "partidos": [], "props": [], "top10": [], "equipos": [], "historial": [{"id": "11/12/2026_De'Aaron Fox_Puntos_OVER", "fecha": "11/12/2026", "liga": "NBA", "jugador": "De'Aaron Fox", "partido": "BOS @ SA", "mercado": "Puntos", "lado": "OVER", "linea": 20.5, "proyeccion": 20.5, "momio": -110, "edge": -0.38, "probabilidad": 52.0, "resultado_real": null, "estado": "PENDIENTE"}, {"id": "11/12/2026_De'Aaron Fox_Rebotes_OVER", "fecha": "11/12/2026", "liga": "NBA", "jugador": "De'Aaron Fox", "partido": "BOS @ SA", "mercado": "Rebotes", "lado": "OVER", "linea": 6.5, "proyeccion": 6.5, "momio": -110, "edge": -0.38, "probabilidad": 52.0, "resultado_real": null, "estado": "PENDIENTE"}, {"id": "11/12/2026_Bo Horvat_Tiros a Portería_OVER", "fecha": "11/12/2026", "liga": "NBA", "jugador": "Bo Horvat", "partido": "CAR @ NYI", "mercado": "Tiros a Portería", "lado": "OVER", "linea": 2.5, "proyeccion": 2.5, "momio": -110, "edge": -0.38, "probabilidad": 52.0, "resultado_real": null, "estado": "PENDIENTE"}, {"id": "11/12/2026_Vladimir Tarasenko_Tiros a Portería_OVER", "fecha": "11/12/2026", "liga": "NBA", "jugador": "Vladimir Tarasenko", "partido": "DET @ NYR", "mercado": "Tiros a Portería", "lado": "OVER", "linea": 3.5, "proyeccion": 3.5, "momio": -110, "edge": -0.38, "probabilidad": 52.0, "resultado_real": null, "estado": "PENDIENTE"}, {"id": "11/12/2026_Casey Cizikas_Tiros a Portería_OVER", "fecha": "11/12/2026", "liga": "NBA", "jugador": "Casey Cizikas", "partido": "CAR @ NYI", "mercado": "Tiros a Portería", "lado": "OVER", "linea": 3.5, "proyeccion": 3.5, "momio": -110, "edge": -0.38, "probabilidad": 52.0, "resultado_real": null, "estado": "PENDIENTE"}]}</script>
+  <script id="proplab-data" type="application/json">{"fecha_mst": "11/12/2026", "actualizado_mst": "11/12/2026 13:45 MST", "partidos": [{"id": "401909456", "liga": "NBA", "hora_mst": "6:00 PM MST", "local": "Boston Celtics", "visitante": "San Antonio Spurs", "local_abbr": "BOS", "visitante_abbr": "SA", "marcador_local": 108, "marcador_visitante": 107, "prob_local": 52.3, "prob_visitante": 47.7, "ml_local": 109, "ml_visitante": -129, "bookmaker": "DraftKings", "pace": 95.2, "total_proyectado": 213.7, "total_linea": 213.5, "spread": "SA -1.5", "bajas": [{"jugador": "Luke Kornet", "estado": "OUT", "equipo": "San Antonio Spurs"}, {"jugador": "Tobias Harris", "estado": "OUT", "equipo": "San Antonio Spurs"}, {"jugador": "Keldon Johnson", "estado": "OUT", "equipo": "San Antonio Spurs"}], "impacto": "10k Sims: Boston Celtics gana 52.3% · Ritmo (Pace): 95.2 · Total Proy: 213.7 (Línea: 213.5) · Bajas: 0 local / 3 visita."}, {"id": "401892905", "liga": "NHL", "hora_mst": "5:00 PM MST", "local": "Detroit Red Wings", "visitante": "New York Rangers", "local_abbr": "DET", "visitante_abbr": "NYR", "marcador_local": 4, "marcador_visitante": 3, "prob_local": 50.9, "prob_visitante": 49.1, "ml_local": -130, "ml_visitante": 110, "bookmaker": "DraftKings", "pace": 61.2, "total_proyectado": 5.5, "total_linea": 5.5, "spread": "DET -130", "bajas": [{"jugador": "Michael Rasmussen", "estado": "OUT", "equipo": "Detroit Red Wings"}], "impacto": "10k Sims: Detroit Red Wings gana 50.9% · Ritmo (Pace): 61.2 · Total Proy: 5.5 (Línea: 5.5) · Bajas: 1 local / 0 visita."}, {"id": "401892906", "liga": "NHL", "hora_mst": "5:00 PM MST", "local": "Philadelphia Flyers", "visitante": "Calgary Flames", "local_abbr": "PHI", "visitante_abbr": "CGY", "marcador_local": 4, "marcador_visitante": 3, "prob_local": 58.9, "prob_visitante": 41.1, "ml_local": -205, "ml_visitante": 170, "bookmaker": "DraftKings", "pace": 61.2, "total_proyectado": 5.5, "total_linea": 5.5, "spread": "PHI -205", "bajas": [{"jugador": "Porter Martone", "estado": "OUT", "equipo": "Philadelphia Flyers"}], "impacto": "10k Sims: Philadelphia Flyers gana 58.9% · Ritmo (Pace): 61.2 · Total Proy: 5.5 (Línea: 5.5) · Bajas: 1 local / 0 visita."}, {"id": "401892907", "liga": "NHL", "hora_mst": "5:00 PM MST", "local": "Carolina Hurricanes", "visitante": "New York Islanders", "local_abbr": "CAR", "visitante_abbr": "NYI", "marcador_local": 4, "marcador_visitante": 3, "prob_local": 68.7, "prob_visitante": 31.3, "ml_local": -395, "ml_visitante": 310, "bookmaker": "DraftKings", "pace": 61.2, "total_proyectado": 6.5, "total_linea": 6.5, "spread": "CAR -395", "bajas": [{"jugador": "Ryan Pulock", "estado": "OUT", "equipo": "New York Islanders"}], "impacto": "10k Sims: Carolina Hurricanes gana 68.7% · Ritmo (Pace): 61.2 · Total Proy: 6.5 (Línea: 6.5) · Bajas: 0 local / 1 visita."}, {"id": "401892908", "liga": "NHL", "hora_mst": "8:00 PM MST", "local": "San Jose Sharks", "visitante": "Los Angeles Kings", "local_abbr": "SJ", "visitante_abbr": "LA", "marcador_local": 3, "marcador_visitante": 4, "prob_local": 47.0, "prob_visitante": 53.0, "ml_local": 114, "ml_visitante": -135, "bookmaker": "DraftKings", "pace": 61.2, "total_proyectado": 6.5, "total_linea": 6.5, "spread": "LA -135", "bajas": [], "impacto": "10k Sims: Los Angeles Kings gana 53.0% · Ritmo (Pace): 61.2 · Total Proy: 6.5 (Línea: 6.5) · Bajas: 0 local / 0 visita."}], "props": [], "top10": [], "equipos": [{"equipo": "Boston Celtics", "liga": "NBA", "rival": "San Antonio Spurs", "condicion": "LOCAL", "pace": 95.2, "puntos_proy": 108, "off_rtg": 114.5, "def_rtg": 112.5, "bajas": [], "beneficiados": []}, {"equipo": "San Antonio Spurs", "liga": "NBA", "rival": "Boston Celtics", "condicion": "VISITA", "pace": 95.2, "puntos_proy": 107, "off_rtg": 114.5, "def_rtg": 112.5, "bajas": [{"jugador": "Luke Kornet", "estado": "OUT", "equipo": "San Antonio Spurs"}, {"jugador": "Tobias Harris", "estado": "OUT", "equipo": "San Antonio Spurs"}, {"jugador": "Keldon Johnson", "estado": "OUT", "equipo": "San Antonio Spurs"}], "beneficiados": []}, {"equipo": "Detroit Red Wings", "liga": "NHL", "rival": "New York Rangers", "condicion": "LOCAL", "pace": 61.2, "puntos_proy": 4, "off_rtg": 0.0, "def_rtg": 0.0, "bajas": [{"jugador": "Michael Rasmussen", "estado": "OUT", "equipo": "Detroit Red Wings"}], "beneficiados": []}, {"equipo": "New York Rangers", "liga": "NHL", "rival": "Detroit Red Wings", "condicion": "VISITA", "pace": 61.2, "puntos_proy": 3, "off_rtg": 0.0, "def_rtg": 0.0, "bajas": [], "beneficiados": []}, {"equipo": "Philadelphia Flyers", "liga": "NHL", "rival": "Calgary Flames", "condicion": "LOCAL", "pace": 61.2, "puntos_proy": 4, "off_rtg": 0.0, "def_rtg": 0.0, "bajas": [{"jugador": "Porter Martone", "estado": "OUT", "equipo": "Philadelphia Flyers"}], "beneficiados": []}, {"equipo": "Calgary Flames", "liga": "NHL", "rival": "Philadelphia Flyers", "condicion": "VISITA", "pace": 61.2, "puntos_proy": 3, "off_rtg": 0.0, "def_rtg": 0.0, "bajas": [], "beneficiados": []}, {"equipo": "Carolina Hurricanes", "liga": "NHL", "rival": "New York Islanders", "condicion": "LOCAL", "pace": 61.2, "puntos_proy": 4, "off_rtg": 0.0, "def_rtg": 0.0, "bajas": [], "beneficiados": []}, {"equipo": "New York Islanders", "liga": "NHL", "rival": "Carolina Hurricanes", "condicion": "VISITA", "pace": 61.2, "puntos_proy": 3, "off_rtg": 0.0, "def_rtg": 0.0, "bajas": [{"jugador": "Ryan Pulock", "estado": "OUT", "equipo": "New York Islanders"}], "beneficiados": []}, {"equipo": "San Jose Sharks", "liga": "NHL", "rival": "Los Angeles Kings", "condicion": "LOCAL", "pace": 61.2, "puntos_proy": 3, "off_rtg": 0.0, "def_rtg": 0.0, "bajas": [], "beneficiados": []}, {"equipo": "Los Angeles Kings", "liga": "NHL", "rival": "San Jose Sharks", "condicion": "VISITA", "pace": 61.2, "puntos_proy": 4, "off_rtg": 0.0, "def_rtg": 0.0, "bajas": [], "beneficiados": []}], "historial": [{"id": "11/12/2026_De'Aaron Fox_Puntos_OVER", "fecha": "11/12/2026", "liga": "NBA", "jugador": "De'Aaron Fox", "partido": "BOS @ SA", "mercado": "Puntos", "lado": "OVER", "linea": 20.5, "proyeccion": 20.5, "momio": -110, "edge": -0.38, "probabilidad": 52.0, "resultado_real": null, "estado": "PENDIENTE"}, {"id": "11/12/2026_De'Aaron Fox_Rebotes_OVER", "fecha": "11/12/2026", "liga": "NBA", "jugador": "De'Aaron Fox", "partido": "BOS @ SA", "mercado": "Rebotes", "lado": "OVER", "linea": 6.5, "proyeccion": 6.5, "momio": -110, "edge": -0.38, "probabilidad": 52.0, "resultado_real": null, "estado": "PENDIENTE"}, {"id": "11/12/2026_Bo Horvat_Tiros a Portería_OVER", "fecha": "11/12/2026", "liga": "NHL", "jugador": "Bo Horvat", "partido": "CAR @ NYI", "mercado": "Tiros a Portería", "lado": "OVER", "linea": 2.5, "proyeccion": 2.5, "momio": -110, "edge": -0.38, "probabilidad": 52.0, "resultado_real": null, "estado": "PENDIENTE"}, {"id": "11/12/2026_Vladimir Tarasenko_Tiros a Portería_OVER", "fecha": "11/12/2026", "liga": "NHL", "jugador": "Vladimir Tarasenko", "partido": "DET @ NYR", "mercado": "Tiros a Portería", "lado": "OVER", "linea": 3.5, "proyeccion": 3.5, "momio": -110, "edge": -0.38, "probabilidad": 52.0, "resultado_real": null, "estado": "PENDIENTE"}, {"id": "11/12/2026_Casey Cizikas_Tiros a Portería_OVER", "fecha": "11/12/2026", "liga": "NHL", "jugador": "Casey Cizikas", "partido": "CAR @ NYI", "mercado": "Tiros a Portería", "lado": "OVER", "linea": 3.5, "proyeccion": 3.5, "momio": -110, "edge": -0.38, "probabilidad": 52.0, "resultado_real": null, "estado": "PENDIENTE"}]}</script>
   <script>
     
 function initTheme() {
@@ -352,11 +320,8 @@ function updateThemeBtn() {
   if (btn) btn.textContent = document.body.classList.contains('light') ? 'Modo Oscuro' : 'Modo Claro';
 }
 function getBoleto() {
-  try {
-    return JSON.parse(localStorage.getItem('proplab_boleto') || '[]');
-  } catch (e) {
-    return [];
-  }
+  try { return JSON.parse(localStorage.getItem('proplab_boleto') || '[]'); }
+  catch (e) { return []; }
 }
 function saveBoleto(arr) {
   localStorage.setItem('proplab_boleto', JSON.stringify(arr));
@@ -365,11 +330,8 @@ function saveBoleto(arr) {
 function togglePickBoleto(pickObj) {
   const list = getBoleto();
   const idx = list.findIndex(x => x.id === pickObj.id);
-  if (idx >= 0) {
-    list.splice(idx, 1);
-  } else {
-    list.push(pickObj);
-  }
+  if (idx >= 0) list.splice(idx, 1);
+  else list.push(pickObj);
   saveBoleto(list);
   if (typeof renderAll === 'function') renderAll();
 }
@@ -386,13 +348,9 @@ function renderBoletoBar() {
   const bar = document.getElementById('boletoBar');
   if (!bar) return;
   const list = getBoleto();
-  if (list.length === 0) {
-    bar.style.display = 'none';
-    return;
-  }
+  if (list.length === 0) { bar.style.display = 'none'; return; }
   bar.style.display = 'block';
-  let decTotal = 1;
-  let probTotal = 1;
+  let decTotal = 1, probTotal = 1;
   list.forEach(item => {
     decTotal *= americanToDecimal(item.momio);
     probTotal *= ((Number(item.probabilidad) || 55) / 100);
@@ -420,18 +378,14 @@ function formatOdds(o) {
 
     function setEqLiga(l) {
       eqLiga = l;
-      document.querySelectorAll('#eqLigaPills .pill').forEach(b => {
-        b.classList.toggle('active', b.dataset.liga === l);
-      });
+      document.querySelectorAll('#eqLigaPills .pill').forEach(b => b.classList.toggle('active', b.dataset.liga === l));
       renderEquipos();
     }
 
     function renderEquipos() {
       const grid = document.getElementById('equiposGrid');
       let teams = DB.equipos || [];
-      if (eqLiga !== 'TODOS') {
-        teams = teams.filter(t => t.liga === eqLiga);
-      }
+      if (eqLiga !== 'TODOS') teams = teams.filter(t => t.liga === eqLiga);
       if (teams.length === 0) {
         grid.innerHTML = '<div class="empty-msg">No hay datos de equipos disponibles para hoy (MST).</div>';
         return;
@@ -439,35 +393,25 @@ function formatOdds(o) {
 
       grid.innerHTML = teams.map(t => {
         const bajasHtml = (t.bajas && t.bajas.length > 0)
-          ? t.bajas.map(b => {
-              const nom = typeof b === 'string' ? b : (b.jugador || b.player || 'Baja');
-              const est = typeof b === 'string' ? 'OUT' : (b.estado || b.status || 'OUT');
-              return '<span class="badge badge-out" style="margin:2px 4px 2px 0;display:inline-block">' + nom + ' (' + est + ')</span>';
-            }).join('')
+          ? t.bajas.map(b => '<span class="badge badge-out" style="margin:2px 4px 2px 0;display:inline-block">' + (b.jugador || 'Baja') + ' (' + (b.estado || 'OUT') + ')</span>').join('')
           : '<span style="font-size:12px;color:var(--text-muted)">Plantilla completa / sin bajas clave</span>';
 
         const benefHtml = (t.beneficiados && t.beneficiados.length > 0)
           ? t.beneficiados.map(p => {
-              const pName = p.jugador || p.player || 'Jugador';
-              const pMerc = p.mercado || p.stat || 'Proy';
-              const pProy = p.proyeccion || p.proj || '-';
               const extra = [];
               if (p.minutos) extra.push('Min: ' + p.minutos);
-              if (p.usage_delta) extra.push('USG: ' + (p.usage_delta > 0 ? '+' : '') + p.usage_delta + '%');
+              if (p.usage_delta) extra.push('USG: +' + p.usage_delta + '%');
               if (p.fga) extra.push('FGA: ' + p.fga);
               if (p.pot_ast) extra.push('PotAst: ' + p.pot_ast);
               return '<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px;background:var(--bg-card-2);border-radius:7px;font-size:12px;margin-top:4px">' +
-                '<div><strong>' + pName + '</strong><br><span class="matchup-txt">' + (extra.join(' · ') || pMerc) + '</span></div>' +
-                '<div style="text-align:right"><span class="badge badge-edge">' + pMerc + ': ' + pProy + '</span></div>' +
+                '<div><strong>' + p.jugador + '</strong><br><span class="matchup-txt">' + (extra.join(' · ') || p.mercado) + '</span></div>' +
+                '<div style="text-align:right"><span class="badge badge-edge">' + p.mercado + ': ' + p.proyeccion + '</span></div>' +
               '</div>';
             }).join('')
           : '<div class="matchup-txt" style="margin-top:4px">Sin ajustes individuales destacados</div>';
 
         return '<article class="card">' +
-          '<div class="card-top">' +
-            leagueBadge(t.liga) +
-            '<span class="matchup-txt">' + t.condicion + ' vs <strong>' + (t.rival || 'Rival') + '</strong></span>' +
-          '</div>' +
+          '<div class="card-top">' + leagueBadge(t.liga) + '<span class="matchup-txt">' + t.condicion + ' vs <strong>' + (t.rival || 'Rival') + '</strong></span></div>' +
           '<div class="player-name">' + t.equipo + '</div>' +
           '<div class="metrics-row">' +
             '<div><div class="m-lbl">Pts Proy.</div><div class="m-val" style="color:var(--accent)">' + (t.puntos_proy || '-') + '</div></div>' +

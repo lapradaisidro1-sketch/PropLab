@@ -1,7 +1,217 @@
 {
   "fecha_mst": "11/12/2026",
-  "actualizado_mst": "11/12/2026 13:40 MST",
-  "partidos": [],
+  "actualizado_mst": "11/12/2026 13:45 MST",
+  "partidos": [
+    {
+      "id": "401909456",
+      "liga": "NBA",
+      "hora_mst": "6:00 PM MST",
+      "local": "Boston Celtics",
+      "visitante": "San Antonio Spurs",
+      "local_abbr": "BOS",
+      "visitante_abbr": "SA",
+      "marcador_local": 108,
+      "marcador_visitante": 107,
+      "prob_local": 52.3,
+      "prob_visitante": 47.7,
+      "ml_local": 109,
+      "ml_visitante": -129,
+      "bookmaker": "DraftKings",
+      "pace": 95.2,
+      "total_proyectado": 213.7,
+      "total_linea": 213.5,
+      "spread": "SA -1.5",
+      "bajas": [
+        {
+          "jugador": "Luke Kornet",
+          "estado": "OUT",
+          "equipo": "San Antonio Spurs"
+        },
+        {
+          "jugador": "Tobias Harris",
+          "estado": "OUT",
+          "equipo": "San Antonio Spurs"
+        },
+        {
+          "jugador": "Keldon Johnson",
+          "estado": "OUT",
+          "equipo": "San Antonio Spurs"
+        }
+      ],
+      "impacto": "10k Sims: Boston Celtics gana 52.3% · Ritmo (Pace): 95.2 · Total Proy: 213.7 (Línea: 213.5) · Bajas: 0 local / 3 visita."
+    },
+    {
+      "id": "401892905",
+      "liga": "NHL",
+      "hora_mst": "5:00 PM MST",
+      "local": "Detroit Red Wings",
+      "visitante": "New York Rangers",
+      "local_abbr": "DET",
+      "visitante_abbr": "NYR",
+      "marcador_local": 4,
+      "marcador_visitante": 3,
+      "prob_local": 50.9,
+      "prob_visitante": 49.1,
+      "ml_local": -130,
+      "ml_visitante": 110,
+      "bookmaker": "DraftKings",
+      "pace": 61.2,
+      "total_proyectado": 5.5,
+      "total_linea": 5.5,
+      "spread": "DET -130",
+      "bajas": [
+        {
+          "jugador": "Michael Rasmussen",
+          "estado": "OUT",
+          "equipo": "Detroit Red Wings"
+        }
+      ],
+      "impacto": "10k Sims: Detroit Red Wings gana 50.9% · Ritmo (Pace): 61.2 · Total Proy: 5.5 (Línea: 5.5) · Bajas: 1 local / 0 visita."
+    },
+    {
+      "id": "401892906",
+      "liga": "NHL",
+      "hora_mst": "5:00 PM MST",
+      "local": "Philadelphia Flyers",
+      "visitante": "Calgary Flames",
+      "local_abbr": "PHI",
+      "visitante_abbr": "CGY",
+      "marcador_local": 4,
+      "marcador_visitante": 3,
+      "prob_local": 58.9,
+      "prob_visitante": 41.1,
+      "ml_local": -205,
+      "ml_visitante": 170,
+      "bookmaker": "DraftKings",
+      "pace": 61.2,
+      "total_proyectado": 5.5,
+      "total_linea": 5.5,
+      "spread": "PHI -205",
+      "bajas": [
+        {
+          "jugador": "Porter Martone",
+          "estado": "OUT",
+          "equipo": "Philadelphia Flyers"
+        }
+      ],
+      "impacto": "10k Sims: Philadelphia Flyers gana 58.9% · Ritmo (Pace): 61.2 · Total Proy: 5.5 (Línea: 5.5) · Bajas: 1 local / 0 visita."
+    },
+    {
+      "id": "401892907",
+      "liga": "NHL",
+      "hora_mst": "5:00 PM MST",
+      "local": "Carolina Hurricanes",
+      "visitante": "New York Islanders",
+      "local_abbr": "CAR",
+      "visitante_abbr": "NYI",
+      "marcador_local": 4,
+      "marcador_visitante": 3,
+      "prob_local": 68.7,
+      "prob_visitante": 31.3,
+      "ml_local": -395,
+      "ml_visitante": 310,
+      "bookmaker": "DraftKings",
+      "pace": 61.2,
+      "total_proyectado": 6.5,
+      "total_linea": 6.5,
+      "spread": "CAR -395",
+      "bajas": [
+        {
+          "jugador": "Ryan Pulock",
+          "estado": "OUT",
+          "equipo": "New York Islanders"
+        }
+      ],
+      "impacto": "10k Sims: Carolina Hurricanes gana 68.7% · Ritmo (Pace): 61.2 · Total Proy: 6.5 (Línea: 6.5) · Bajas: 0 local / 1 visita."
+    },
+    {
+      "id": "401892908",
+      "liga": "NHL",
+      "hora_mst": "8:00 PM MST",
+      "local": "San Jose Sharks",
+      "visitante": "Los Angeles Kings",
+      "local_abbr": "SJ",
+      "visitante_abbr": "LA",
+      "marcador_local": 3,
+      "marcador_visitante": 4,
+      "prob_local": 47.0,
+      "prob_visitante": 53.0,
+      "ml_local": 114,
+      "ml_visitante": -135,
+      "bookmaker": "DraftKings",
+      "pace": 61.2,
+      "total_proyectado": 6.5,
+      "total_linea": 6.5,
+      "spread": "LA -135",
+      "bajas": [],
+      "impacto": "10k Sims: Los Angeles Kings gana 53.0% · Ritmo (Pace): 61.2 · Total Proy: 6.5 (Línea: 6.5) · Bajas: 0 local / 0 visita."
+    }
+  ],
   "props": [],
-  "box_scores": {}
+  "box_scores": {
+    "Jayson Tatum": {
+      "pointsPerGame": 26.31818199157715,
+      "assistsPerGame": 6.681818008422852,
+      "rating": 43.984092712402344
+    },
+    "Neemias Queta": {
+      "reboundsPerGame": 7.26086950302124
+    },
+    "Victor Wembanyama": {
+      "pointsPerGame": 31.565217971801758,
+      "reboundsPerGame": 12.260869979858398,
+      "rating": 57.971736907958984
+    },
+    "Stephon Castle": {
+      "assistsPerGame": 6.416666507720947
+    },
+    "Lucas Raymond": {
+      "goals": 11.0,
+      "assists": 16.0,
+      "points": 27.0
+    },
+    "Alexis Lafreniere": {
+      "goals": 11.0
+    },
+    "Adam Fox": {
+      "assists": 29.0,
+      "points": 31.0
+    },
+    "Matvei Michkov": {
+      "goals": 14.0,
+      "points": 24.0
+    },
+    "Jamie Drysdale": {
+      "assists": 15.0
+    },
+    "Joel Farabee": {
+      "goals": 11.0,
+      "assists": 16.0,
+      "points": 27.0
+    },
+    "Sebastian Aho": {
+      "goals": 16.0,
+      "assists": 25.0,
+      "points": 41.0
+    },
+    "Simon Holmstrom": {
+      "goals": 11.0
+    },
+    "Matthew Schaefer": {
+      "assists": 17.0
+    },
+    "Bo Horvat": {
+      "points": 26.0
+    },
+    "Macklin Celebrini": {
+      "goals": 15.0,
+      "assists": 30.0,
+      "points": 45.0
+    },
+    "Artemi Panarin": {
+      "goals": 12.0,
+      "assists": 18.0,
+      "points": 30.0
+    }
+  }
 }

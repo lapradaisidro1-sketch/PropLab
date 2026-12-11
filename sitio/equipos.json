@@ -1,5 +1,159 @@
 {
   "fecha_mst": "11/12/2026",
-  "equipos": [],
-  "partidos_simulados": []
+  "equipos": [
+    {
+      "equipo": "Boston Celtics",
+      "liga": "NBA",
+      "rival": "San Antonio Spurs",
+      "condicion": "LOCAL",
+      "pace": 95.2,
+      "puntos_proy": 108,
+      "off_rtg": 114.5,
+      "def_rtg": 112.5,
+      "bajas": [],
+      "beneficiados": []
+    },
+    {
+      "equipo": "San Antonio Spurs",
+      "liga": "NBA",
+      "rival": "Boston Celtics",
+      "condicion": "VISITA",
+      "pace": 95.2,
+      "puntos_proy": 107,
+      "off_rtg": 114.5,
+      "def_rtg": 112.5,
+      "bajas": [
+        {
+          "jugador": "Luke Kornet",
+          "estado": "OUT",
+          "equipo": "San Antonio Spurs"
+        },
+        {
+          "jugador": "Tobias Harris",
+          "estado": "OUT",
+          "equipo": "San Antonio Spurs"
+        },
+        {
+          "jugador": "Keldon Johnson",
+          "estado": "OUT",
+          "equipo": "San Antonio Spurs"
+        }
+      ],
+      "beneficiados": []
+    },
+    {
+      "equipo": "Detroit Red Wings",
+      "liga": "NHL",
+      "rival": "New York Rangers",
+      "condicion": "LOCAL",
+      "pace": 61.2,
+      "puntos_proy": 4,
+      "off_rtg": 0.0,
+      "def_rtg": 0.0,
+      "bajas": [
+        {
+          "jugador": "Michael Rasmussen",
+          "estado": "OUT",
+          "equipo": "Detroit Red Wings"
+        }
+      ],
+      "beneficiados": []
+    },
+    {
+      "equipo": "New York Rangers",
+      "liga": "NHL",
+      "rival": "Detroit Red Wings",
+      "condicion": "VISITA",
+      "pace": 61.2,
+      "puntos_proy": 3,
+      "off_rtg": 0.0,
+      "def_rtg": 0.0,
+      "bajas": [],
+      "beneficiados": []
+    },
+    {
+      "equipo": "Philadelphia Flyers",
+      "liga": "NHL",
+      "rival": "Calgary Flames",
+      "condicion": "LOCAL",
+      "pace": 61.2,
+      "puntos_proy": 4,
+      "off_rtg": 0.0,
+      "def_rtg": 0.0,
+      "bajas": [
+        {
+          "jugador": "Porter Martone",
+          "estado": "OUT",
+          "equipo": "Philadelphia Flyers"
+        }
+      ],
+      "beneficiados": []
+    },
+    {
+      "equipo": "Calgary Flames",
+      "liga": "NHL",
+      "rival": "Philadelphia Flyers",
+      "condicion": "VISITA",
+      "pace": 61.2,
+      "puntos_proy": 3,
+      "off_rtg": 0.0,
+      "def_rtg": 0.0,
+      "bajas": [],
+      "beneficiados": []
+    },
+    {
+      "equipo": "Carolina Hurricanes",
+      "liga": "NHL",
+      "rival": "New York Islanders",
+      "condicion": "LOCAL",
+      "pace": 61.2,
+      "puntos_proy": 4,
+      "off_rtg": 0.0,
+      "def_rtg": 0.0,
+      "bajas": [],
+      "beneficiados": []
+    },
+    {
+      "equipo": "New York Islanders",
+      "liga": "NHL",
+      "rival": "Carolina Hurricanes",
+      "condicion": "VISITA",
+      "pace": 61.2,
+      "puntos_proy": 3,
+      "off_rtg": 0.0,
+      "def_rtg": 0.0,
+      "bajas": [
+        {
+          "jugador": "Ryan Pulock",
+          "estado": "OUT",
+          "equipo": "New York Islanders"
+        }
+      ],
+      "beneficiados": []
+    },
+    {
+      "equipo": "San Jose Sharks",
+      "liga": "NHL",
+      "rival": "Los Angeles Kings",
+      "condicion": "LOCAL",
+      "pace": 61.2,
+      "puntos_proy": 3,
+      "off_rtg": 0.0,
+      "def_rtg": 0.0,
+      "bajas": [],
+      "beneficiados": []
+    },
+    {
+      "equipo": "Los Angeles Kings",
+      "liga": "NHL",
+      "rival": "San Jose Sharks",
+      "condicion": "VISITA",
+      "pace": 61.2,
+      "puntos_proy": 4,
+      "off_rtg": 0.0,
+      "def_rtg": 0.0,
+      "bajas": [],
+      "beneficiados": []
+    }
+  ]
 }
