@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-PropLab Quant Engine · Paso 3: Calificación de Historial y Generador HTML Mobile-First
-Genera:
-  - sitio/picks.html   (Dashboard Principal: Top 10 Edge, Juegos Hoy MST e Historial)
-  - sitio/index.html   (Explorador de Props Hoy + Constructor de Boleto Parlay)
-  - sitio/equipos.html (Análisis de Equipos Hoy: Pace, Bajas, Usage Rate, FGA)
+PropLab Quant Engine · Paso 3: Generador de Vistas Analíticas Mobile-First (MST Hermosillo)
+- sitio/picks.html   : Dashboard Principal (Top 10 Edge, Análisis por Partido, Arbitraje/Middles e Historial)
+- sitio/index.html   : Todos los Jugadores y Props Hoy (L5/L10, Hit Rate %, DvP, Tesis de Por Qué, Parlay Builder + Bankroll MXN)
+- sitio/equipos.html : Análisis Profundo de Equipos (Pace, Ratings, Bajas, Redistribución Usage/Minutos y Todos los Jugadores del Equipo)
 """
 
 import json
@@ -61,15 +60,6 @@ def to_float(val, default=0.0):
         return default
 
 
-def to_int(val, default=0):
-    try:
-        if val is None or val == "":
-            return default
-        return int(round(float(val)))
-    except Exception:
-        return default
-
-
 def actualizar_historial(historial_raw, top10_hoy, fecha_mst_str, data_raw):
     registros = historial_raw if isinstance(historial_raw, list) else []
     box_scores = data_raw.get("box_scores") or {}
@@ -81,7 +71,6 @@ def actualizar_historial(historial_raw, top10_hoy, fecha_mst_str, data_raw):
         rid = str(reg.get("id") or "")
         existentes_ids.add(rid)
 
-        # Corregir etiqueta de liga si el mercado es exclusivo de NHL o NFL
         merc_low = str(reg.get("mercado", "")).lower()
         if "porter" in merc_low or "goles" in merc_low:
             reg["liga"] = "NHL"
@@ -157,6 +146,8 @@ BASE_CSS = r"""
   --amber-soft: rgba(245, 158, 11, 0.14);
   --red: #ef4444;
   --red-soft: rgba(239, 68, 68, 0.14);
+  --purple: #a855f7;
+  --purple-soft: rgba(168, 85, 247, 0.14);
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
 }
 body.light {
@@ -174,6 +165,8 @@ body.light {
   --amber-soft: rgba(217, 119, 6, 0.12);
   --red: #dc2626;
   --red-soft: rgba(220, 38, 38, 0.12);
+  --purple: #7e22ce;
+  --purple-soft: rgba(126, 34, 206, 0.12);
   --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -181,8 +174,8 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
   background: var(--bg);
   color: var(--text);
-  line-height: 1.45;
-  padding-bottom: 92px;
+  line-height: 1.48;
+  padding-bottom: 96px;
   transition: background 0.2s, color 0.2s;
 }
 .topbar {
@@ -194,7 +187,7 @@ body {
   padding: 12px 16px;
 }
 .topbar-inner {
-  max-width: 1180px;
+  max-width: 1220px;
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
@@ -238,10 +231,10 @@ body {
   font-size: 13px;
   cursor: pointer;
 }
-.container { max-width: 1180px; margin: 0 auto; padding: 16px; }
+.container { max-width: 1220px; margin: 0 auto; padding: 16px; }
 .kpi-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: 10px;
   margin-bottom: 18px;
 }
@@ -261,7 +254,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin: 20px 0 12px;
+  margin: 22px 0 12px;
 }
 .section-head h2 { font-size: 18px; font-weight: 800; }
 .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -278,29 +271,30 @@ body {
 .pill.active { background: var(--blue); color: #fff; border-color: var(--blue); }
 .grid-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 14px;
 }
 .card {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: 14px;
-  padding: 14px;
+  padding: 15px;
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
-.card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
 .badge { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; }
 .badge-nba { background: rgba(249, 115, 22, 0.16); color: #fb923c; }
 .badge-nhl { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
-.badge-nfl { background: rgba(168, 85, 247, 0.16); color: #c084fc; }
+.badge-nfl { background: var(--purple-soft); color: #c084fc; }
 .badge-edge { background: var(--accent-soft); color: var(--accent); }
 .badge-over { background: var(--accent-soft); color: var(--accent); }
 .badge-under { background: var(--amber-soft); color: var(--amber); }
 .badge-out { background: var(--red-soft); color: var(--red); }
 .badge-book { background: var(--blue-soft); color: var(--blue); }
+.badge-dvp { background: var(--purple-soft); color: #c084fc; }
 .player-name { font-size: 16px; font-weight: 800; }
 .matchup-txt { font-size: 12px; color: var(--text-muted); }
 .metrics-row {
@@ -313,14 +307,32 @@ body {
   padding: 8px;
   text-align: center;
 }
+.metrics-row-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  background: var(--bg-card-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 7px;
+  text-align: center;
+}
 .m-lbl { font-size: 10px; color: var(--text-muted); text-transform: uppercase; }
-.m-val { font-size: 14px; font-weight: 800; margin-top: 1px; }
+.m-val { font-size: 13px; font-weight: 800; margin-top: 1px; }
 .reason-box {
   font-size: 12px;
-  color: var(--text-muted);
+  color: var(--text);
   background: var(--bg-card-2);
   border-left: 3px solid var(--accent);
-  padding: 7px 10px;
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+.risk-box {
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--bg-card-2);
+  border-left: 3px solid var(--amber);
+  padding: 6px 10px;
   border-radius: 6px;
 }
 .btn-add {
@@ -350,7 +362,7 @@ body {
 .score-num { font-size: 22px; font-weight: 900; color: var(--accent); }
 .filter-bar {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
   gap: 8px;
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -388,7 +400,7 @@ th { font-size: 11px; text-transform: uppercase; color: var(--text-muted); backg
   box-shadow: 0 -6px 20px rgba(0,0,0,0.35);
 }
 .boleto-inner {
-  max-width: 1180px;
+  max-width: 1220px;
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
@@ -463,7 +475,7 @@ function renderBoletoBar() {
   const payout = (stake * decTotal).toFixed(2);
   const summaryEl = document.getElementById('boletoSummary');
   if (summaryEl) {
-    summaryEl.innerHTML = '<strong>Mi Boleto (' + list.length + ' legs)</strong> · Momio Parlay: <span style="color:var(--accent);font-weight:800">' + amTotal + '</span> · Prob. Sim: <strong>' + (probTotal * 100).toFixed(1) + '%</strong> · Cobro est. ($' + stake + '): <strong style="color:var(--accent)">$' + payout + '</strong>';
+    summaryEl.innerHTML = '<strong>Mi Boleto (' + list.length + ' legs)</strong> · Momio Parlay: <span style="color:var(--accent);font-weight:800">' + amTotal + '</span> · Prob. Sim: <strong>' + (probTotal * 100).toFixed(1) + '%</strong> · Cobro est. ($' + stake + ' MXN): <strong style="color:var(--accent)">$' + payout + '</strong>';
   }
 }
 function leagueBadge(liga) {
@@ -475,6 +487,46 @@ function formatOdds(o) {
   const n = Number(o) || -110;
   return n > 0 ? '+' + n : '' + n;
 }
+function buildPropCard(p, rankIdx) {
+  const boleto = getBoleto();
+  const added = boleto.some(x => x.id === p.id);
+  const sideCls = p.lado === 'OVER' ? 'badge-over' : 'badge-under';
+  const dataStr = encodeURIComponent(JSON.stringify(p));
+  const rankHtml = (typeof rankIdx === 'number')
+    ? '<span class="badge" style="background:var(--blue-soft);color:var(--blue)">#' + (rankIdx + 1) + '</span>'
+    : '';
+  const posHtml = p.posicion ? ' <span class="badge badge-book">' + p.posicion + '</span>' : '';
+
+  return '<article class="card">' +
+    '<div class="card-top">' +
+      '<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">' +
+        rankHtml + leagueBadge(p.liga) + posHtml +
+        '<span class="badge badge-book">' + (p.bookmaker || 'Book') + '</span>' +
+      '</div>' +
+      '<span class="badge badge-edge">EDGE ' + (p.edge >= 0 ? '+' : '') + p.edge + '% · Prob ' + p.probabilidad + '%</span>' +
+    '</div>' +
+    '<div>' +
+      '<div class="player-name">' + p.jugador + '</div>' +
+      '<div class="matchup-txt">' + p.partido + ' · <strong>' + p.mercado + '</strong> · <span style="color:#c084fc">' + (p.dvp_label || '') + '</span></div>' +
+    '</div>' +
+    '<div class="metrics-row">' +
+      '<div><div class="m-lbl">Recomendación</div><div class="m-val"><span class="badge ' + sideCls + '">' + p.lado + ' ' + p.linea + '</span></div></div>' +
+      '<div><div class="m-lbl">Proy. 10k Sims</div><div class="m-val" style="color:var(--accent)">' + p.proyeccion + '</div></div>' +
+      '<div><div class="m-lbl">Momio Pick</div><div class="m-val">' + formatOdds(p.momio) + '</div></div>' +
+    '</div>' +
+    '<div class="metrics-row-4">' +
+      '<div><div class="m-lbl">Prom. L5</div><div class="m-val">' + (p.l5_avg || '-') + '</div></div>' +
+      '<div><div class="m-lbl">Hit L10</div><div class="m-val">' + (p.hit_l10 || 60) + '%</div></div>' +
+      '<div><div class="m-lbl">Min / USG</div><div class="m-val">' + (p.minutos || '-') + 'm / +' + (p.usage_delta || 0) + '%</div></div>' +
+      '<div><div class="m-lbl">Kelly 1/4</div><div class="m-val" style="color:var(--accent)">' + (p.kelly || 0) + '%</div></div>' +
+    '</div>' +
+    '<div class="reason-box">' + (p.tesis || p.razon || '') + '</div>' +
+    '<div class="risk-box">' + (p.riesgo || '') + '</div>' +
+    '<button class="btn-add ' + (added ? 'added' : '') + '" onclick="togglePickBoleto(JSON.parse(decodeURIComponent(\'' + dataStr + '\')))">' +
+      (added ? 'En Mi Boleto ✓' : '+ Agregar a Mi Boleto') +
+    '</button>' +
+  '</article>';
+}
 """
 
 HTML_PICKS = r"""<!DOCTYPE html>
@@ -482,7 +534,7 @@ HTML_PICKS = r"""<!DOCTYPE html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PropLab · Top 10 Picks, Juegos Hoy e Historial (MST)</title>
+  <title>PropLab · Top 10 Picks, Análisis de Juegos e Historial (MST)</title>
   <style>__BASE_CSS__</style>
 </head>
 <body>
@@ -497,8 +549,8 @@ HTML_PICKS = r"""<!DOCTYPE html>
       </div>
       <nav class="nav-links">
         <a href="picks.html" class="active">Top 10 &amp; Juegos</a>
-        <a href="index.html">Props &amp; Boleto</a>
-        <a href="equipos.html">Equipos Hoy</a>
+        <a href="index.html">Todos los Jugadores &amp; Boleto</a>
+        <a href="equipos.html">Análisis Equipos</a>
         <button id="themeBtn" class="theme-btn" onclick="toggleTheme()">Modo Claro</button>
       </nav>
     </div>
@@ -508,7 +560,7 @@ HTML_PICKS = r"""<!DOCTYPE html>
     <section class="kpi-grid" id="kpiGrid"></section>
 
     <div class="section-head">
-      <h2>Top 10 Mejores Apuestas Hoy (Por Edge %)</h2>
+      <h2>Top 10 Mejores Apuestas Hoy (Análisis Completo + Edge %)</h2>
       <div class="pill-group" id="ligaPills">
         <button class="pill active" data-liga="TODOS" onclick="setLiga('TODOS')">TODOS</button>
         <button class="pill" data-liga="NBA" onclick="setLiga('NBA')">NBA</button>
@@ -519,7 +571,7 @@ HTML_PICKS = r"""<!DOCTYPE html>
     <section class="grid-cards" id="top10Grid"></section>
 
     <div class="section-head">
-      <h2>Juegos Hoy (Horario MST · Marcador Pronosticado &amp; Momios)</h2>
+      <h2>Juegos Hoy (Horario MST · A Quién Le Va Mejor, Marcador &amp; Alertas)</h2>
     </div>
     <section class="grid-cards" id="juegosGrid"></section>
 
@@ -571,18 +623,17 @@ HTML_PICKS = r"""<!DOCTYPE html>
       const totalDec = ganados + perdidos;
       const winRate = totalDec > 0 ? ((ganados / totalDec) * 100).toFixed(1) + '%' : 'N/D';
       const topEdge = (DB.top10 && DB.top10.length > 0) ? (DB.top10[0].edge >= 0 ? '+' : '') + DB.top10[0].edge + '%' : '0.0%';
-      const reales = (DB.props || []).filter(p => p.es_momio_real).length;
+      const jugadoresUnicos = new Set((DB.props || []).map(p => p.jugador)).size;
 
       document.getElementById('kpiGrid').innerHTML =
         '<div class="kpi-card"><div class="kpi-label">Juegos Hoy (MST)</div><div class="kpi-val">' + DB.partidos.length + '</div><div class="kpi-sub">NBA · NHL · NFL</div></div>' +
-        '<div class="kpi-card"><div class="kpi-label">Props Simulados</div><div class="kpi-val">' + DB.props.length + '</div><div class="kpi-sub">' + reales + ' con momio real</div></div>' +
-        '<div class="kpi-card"><div class="kpi-label">Mejor Edge Hoy</div><div class="kpi-val" style="color:var(--accent)">' + topEdge + '</div><div class="kpi-sub">Simulación 10,000x</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">Jugadores &amp; Props</div><div class="kpi-val">' + jugadoresUnicos + ' / ' + DB.props.length + '</div><div class="kpi-sub">Rotación completa 10k sims</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">Mejor Edge Hoy</div><div class="kpi-val" style="color:var(--accent)">' + topEdge + '</div><div class="kpi-sub">Valor esperado +EV</div></div>' +
         '<div class="kpi-card"><div class="kpi-label">Récord Historial</div><div class="kpi-val">' + ganados + '-' + perdidos + '</div><div class="kpi-sub">Efectividad: ' + winRate + '</div></div>';
     }
 
     function renderTop10() {
       const grid = document.getElementById('top10Grid');
-      const boleto = getBoleto();
       let items = (DB.props || []).slice();
       if (ligaFiltro !== 'TODOS') items = items.filter(p => p.liga === ligaFiltro);
       items.sort((a, b) => (b.edge - a.edge) || (b.probabilidad - a.probabilidad));
@@ -593,34 +644,7 @@ HTML_PICKS = r"""<!DOCTYPE html>
         return;
       }
 
-      grid.innerHTML = items.map((p, idx) => {
-        const added = boleto.some(x => x.id === p.id);
-        const sideCls = p.lado === 'OVER' ? 'badge-over' : 'badge-under';
-        const dataStr = encodeURIComponent(JSON.stringify(p));
-        return '<article class="card">' +
-          '<div class="card-top">' +
-            '<div style="display:flex;align-items:center;gap:6px">' +
-              '<span class="badge" style="background:var(--blue-soft);color:var(--blue)">#' + (idx + 1) + '</span>' +
-              leagueBadge(p.liga) +
-              '<span class="badge badge-book">' + (p.bookmaker || 'Book') + '</span>' +
-            '</div>' +
-            '<span class="badge badge-edge">EDGE ' + (p.edge >= 0 ? '+' : '') + p.edge + '%</span>' +
-          '</div>' +
-          '<div>' +
-            '<div class="player-name">' + p.jugador + '</div>' +
-            '<div class="matchup-txt">' + p.partido + ' · <strong>' + p.mercado + '</strong> · Prob: ' + p.probabilidad + '%</div>' +
-          '</div>' +
-          '<div class="metrics-row">' +
-            '<div><div class="m-lbl">Pick &amp; Línea</div><div class="m-val"><span class="badge ' + sideCls + '">' + p.lado + ' ' + p.linea + '</span></div></div>' +
-            '<div><div class="m-lbl">Proy. Sim</div><div class="m-val" style="color:var(--accent)">' + p.proyeccion + '</div></div>' +
-            '<div><div class="m-lbl">Momio Pick</div><div class="m-val">' + formatOdds(p.momio) + '</div></div>' +
-          '</div>' +
-          '<div class="reason-box">' + p.razon + '</div>' +
-          '<button class="btn-add ' + (added ? 'added' : '') + '" onclick="togglePickBoleto(JSON.parse(decodeURIComponent(\'' + dataStr + '\')))">' +
-            (added ? 'En Mi Boleto ✓' : '+ Agregar a Mi Boleto') +
-          '</button>' +
-        '</article>';
-      }).join('');
+      grid.innerHTML = items.map((p, idx) => buildPropCard(p, idx)).join('');
     }
 
     function renderJuegos() {
@@ -643,12 +667,13 @@ HTML_PICKS = r"""<!DOCTYPE html>
             '<span class="matchup-txt"><strong>' + g.hora_mst + '</strong></span>' +
           '</div>' +
           '<div class="score-box">' +
-            '<div class="team-col"><span class="team-name">' + g.visitante + '</span><span class="team-prob">ML ' + formatOdds(g.ml_visitante) + ' · ' + g.prob_visitante + '%</span></div>' +
+            '<div class="team-col"><span class="team-name">' + g.visitante + '</span><span class="team-prob">' + (g.record_visitante ? g.record_visitante + ' · ' : '') + 'ML ' + formatOdds(g.ml_visitante) + ' (' + g.prob_visitante + '%)</span></div>' +
             '<div class="score-num">' + g.marcador_visitante + ' - ' + g.marcador_local + '</div>' +
-            '<div class="team-col" style="text-align:right"><span class="team-name">' + g.local + '</span><span class="team-prob">ML ' + formatOdds(g.ml_local) + ' · ' + g.prob_local + '%</span></div>' +
+            '<div class="team-col" style="text-align:right"><span class="team-name">' + g.local + '</span><span class="team-prob">' + (g.record_local ? g.record_local + ' · ' : '') + 'ML ' + formatOdds(g.ml_local) + ' (' + g.prob_local + '%)</span></div>' +
           '</div>' +
-          '<div><div class="m-lbl" style="margin-bottom:4px">Reporte de Bajas</div>' + bajasHtml + '</div>' +
-          '<div class="reason-box">' + g.impacto + '</div>' +
+          '<div class="reason-box"><strong>' + (g.ventaja_tactica || g.impacto) + '</strong></div>' +
+          '<div class="risk-box">' + (g.alerta_ritmo || '') + '</div>' +
+          '<div><div class="m-lbl" style="margin-bottom:4px">Reporte de Bajas Médicas</div>' + bajasHtml + '</div>' +
         '</article>';
       }).join('');
     }
@@ -699,7 +724,7 @@ HTML_INDEX = r"""<!DOCTYPE html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PropLab · Props Hoy y Constructor de Boleto (MST)</title>
+  <title>PropLab · Todos los Jugadores, Props y Constructor de Boleto (MST)</title>
   <style>__BASE_CSS__</style>
 </head>
 <body>
@@ -708,14 +733,14 @@ HTML_INDEX = r"""<!DOCTYPE html>
       <div class="brand">
         <span class="brand-logo">PROPLAB</span>
         <div>
-          <div class="brand-title">Props Hoy + Mi Boleto</div>
+          <div class="brand-title">Todos los Jugadores + Mi Boleto</div>
           <div class="brand-sub">Fecha MST: __FECHA_MST__ · Act: __ACTUALIZADO_MST__</div>
         </div>
       </div>
       <nav class="nav-links">
         <a href="picks.html">Top 10 &amp; Juegos</a>
-        <a href="index.html" class="active">Props &amp; Boleto</a>
-        <a href="equipos.html">Equipos Hoy</a>
+        <a href="index.html" class="active">Todos los Jugadores &amp; Boleto</a>
+        <a href="equipos.html">Análisis Equipos</a>
         <button id="themeBtn" class="theme-btn" onclick="toggleTheme()">Modo Claro</button>
       </nav>
     </div>
@@ -723,17 +748,19 @@ HTML_INDEX = r"""<!DOCTYPE html>
 
   <main class="container">
     <div class="section-head">
-      <h2>Mi Boleto / Parlay Builder</h2>
-      <div style="display:flex;align-items:center;gap:8px">
+      <h2>Mi Boleto / Parlay Builder &amp; Bankroll (MXN)</h2>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <label style="font-size:12px;color:var(--text-muted)">Bankroll ($):</label>
+        <input id="bankrollInput" type="number" value="2000" min="100" step="100" class="input-ctrl" style="width:95px" oninput="renderBoletoPanel()">
         <label style="font-size:12px;color:var(--text-muted)">Apuesta ($):</label>
-        <input id="stakeInput" type="number" value="200" min="10" step="10" class="input-ctrl" style="width:95px" oninput="renderBoletoPanel();renderBoletoBar()">
+        <input id="stakeInput" type="number" value="200" min="10" step="10" class="input-ctrl" style="width:90px" oninput="renderBoletoPanel();renderBoletoBar()">
         <button class="pill" onclick="saveBoleto([]);renderAll()">Vaciar</button>
       </div>
     </div>
     <section class="card" id="boletoPanel" style="margin-bottom:18px"></section>
 
     <div class="section-head">
-      <h2>Explorador de Player Props Hoy (<span id="countProps">0</span>)</h2>
+      <h2>Todos los Jugadores y Props Hoy (<span id="countProps">0</span>)</h2>
     </div>
     <section class="filter-bar">
       <input id="searchInput" type="text" class="input-ctrl" placeholder="Buscar jugador, equipo o mercado..." oninput="renderProps()">
@@ -743,16 +770,19 @@ HTML_INDEX = r"""<!DOCTYPE html>
         <option value="NHL">NHL</option>
         <option value="NFL">NFL</option>
       </select>
+      <select id="mercadoSelect" class="input-ctrl" onchange="renderProps()">
+        <option value="TODOS">Todos los mercados</option>
+        <option value="Puntos">Puntos</option>
+        <option value="Rebotes">Rebotes</option>
+        <option value="Asistencias">Asistencias</option>
+        <option value="Triples">Triples</option>
+        <option value="Tiros a Puerta">Tiros a Puerta</option>
+        <option value="Yardas">Yardas / Recepciones</option>
+      </select>
       <select id="ladoSelect" class="input-ctrl" onchange="renderProps()">
         <option value="TODOS">Lado: OVER y UNDER</option>
         <option value="OVER">Solo OVER</option>
         <option value="UNDER">Solo UNDER</option>
-      </select>
-      <select id="edgeSelect" class="input-ctrl" onchange="renderProps()">
-        <option value="-100">Edge mínimo: Todos</option>
-        <option value="0">Edge &ge; 0% (+EV)</option>
-        <option value="2">Edge &ge; +2%</option>
-        <option value="4">Edge &ge; +4%</option>
       </select>
       <select id="sortSelect" class="input-ctrl" onchange="renderProps()">
         <option value="edge">Ordenar: Mayor Edge %</option>
@@ -772,14 +802,16 @@ HTML_INDEX = r"""<!DOCTYPE html>
     function renderBoletoPanel() {
       const panel = document.getElementById('boletoPanel');
       const list = getBoleto();
+      const bankroll = Number((document.getElementById('bankrollInput') || {}).value || 2000);
       if (list.length === 0) {
-        panel.innerHTML = '<div class="matchup-txt">Tu boleto está vacío. Toca <strong>+ Agregar a Mi Boleto</strong> en cualquier prop para calcular momio combinado y probabilidad conjunta.</div>';
+        panel.innerHTML = '<div class="matchup-txt">Tu boleto está vacío. Toca <strong>+ Agregar a Mi Boleto</strong> en cualquier jugador para simular momio parlay, probabilidad conjunta y gestión de bankroll (' + bankroll + ' MXN).</div>';
         return;
       }
-      let decTotal = 1, probTotal = 1;
+      let decTotal = 1, probTotal = 1, kellySum = 0;
       const legsHtml = list.map(item => {
         decTotal *= americanToDecimal(item.momio);
         probTotal *= ((Number(item.probabilidad) || 55) / 100);
+        kellySum += Number(item.kelly || 1.0);
         const dataStr = encodeURIComponent(JSON.stringify(item));
         return '<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:var(--bg-card-2);border:1px solid var(--border);border-radius:8px;gap:8px">' +
           '<div><strong>' + item.jugador + '</strong> · ' + item.mercado + ' <span class="badge ' + (item.lado === 'OVER' ? 'badge-over' : 'badge-under') + '">' + item.lado + ' ' + item.linea + '</span> <span class="matchup-txt">(' + formatOdds(item.momio) + ' · Prob ' + item.probabilidad + '%)</span></div>' +
@@ -791,12 +823,14 @@ HTML_INDEX = r"""<!DOCTYPE html>
       const stake = Number((document.getElementById('stakeInput') || {}).value || 200);
       const payout = (stake * decTotal).toFixed(2);
       const profit = (stake * (decTotal - 1)).toFixed(2);
+      const kellySugerido = Math.min(bankroll * 0.15, (bankroll * (kellySum / list.length) / 100)).toFixed(0);
 
       panel.innerHTML =
         '<div style="display:flex;flex-direction:column;gap:6px">' + legsHtml + '</div>' +
-        '<div class="metrics-row" style="margin-top:8px">' +
+        '<div class="metrics-row-4" style="margin-top:8px">' +
           '<div><div class="m-lbl">Momio Parlay (' + list.length + ')</div><div class="m-val" style="color:var(--accent)">' + amTotal + '</div></div>' +
           '<div><div class="m-lbl">Prob. Simulada</div><div class="m-val">' + (probTotal * 100).toFixed(1) + '%</div></div>' +
+          '<div><div class="m-lbl">Stake Kelly Sug.</div><div class="m-val">$' + kellySugerido + ' MXN</div></div>' +
           '<div><div class="m-lbl">Cobro / Ganancia</div><div class="m-val" style="color:var(--accent)">$' + payout + ' (+$' + profit + ')</div></div>' +
         '</div>';
     }
@@ -804,17 +838,16 @@ HTML_INDEX = r"""<!DOCTYPE html>
     function renderProps() {
       const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
       const liga = document.getElementById('ligaSelect').value;
+      const mercado = document.getElementById('mercadoSelect').value;
       const lado = document.getElementById('ladoSelect').value;
-      const minEdge = Number(document.getElementById('edgeSelect').value || -100);
       const sortBy = document.getElementById('sortSelect').value;
-      const boleto = getBoleto();
 
       let list = (DB.props || []).filter(p => {
         if (liga !== 'TODOS' && p.liga !== liga) return false;
         if (lado !== 'TODOS' && p.lado !== lado) return false;
-        if (Number(p.edge) < minEdge) return false;
+        if (mercado !== 'TODOS' && !String(p.mercado || '').toLowerCase().includes(mercado.toLowerCase())) return false;
         if (q) {
-          const hay = (p.jugador + ' ' + p.equipo + ' ' + p.partido + ' ' + p.mercado).toLowerCase();
+          const hay = (p.jugador + ' ' + p.equipo + ' ' + p.partido + ' ' + p.mercado + ' ' + (p.posicion || '')).toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -828,34 +861,11 @@ HTML_INDEX = r"""<!DOCTYPE html>
       const grid = document.getElementById('allPropsGrid');
 
       if (list.length === 0) {
-        grid.innerHTML = '<div class="empty-msg">Ningún player prop coincide con los filtros actuales.</div>';
+        grid.innerHTML = '<div class="empty-msg">Ningún jugador coincide con los filtros actuales.</div>';
         return;
       }
 
-      grid.innerHTML = list.map(p => {
-        const added = boleto.some(x => x.id === p.id);
-        const sideCls = p.lado === 'OVER' ? 'badge-over' : 'badge-under';
-        const dataStr = encodeURIComponent(JSON.stringify(p));
-        return '<article class="card">' +
-          '<div class="card-top">' +
-            '<div style="display:flex;gap:6px;align-items:center">' + leagueBadge(p.liga) + '<span class="badge badge-book">' + (p.bookmaker || 'Book') + '</span></div>' +
-            '<span class="badge badge-edge">EDGE ' + (p.edge >= 0 ? '+' : '') + p.edge + '%</span>' +
-          '</div>' +
-          '<div>' +
-            '<div class="player-name">' + p.jugador + '</div>' +
-            '<div class="matchup-txt">' + p.partido + ' · <strong>' + p.mercado + '</strong> · Prob: ' + p.probabilidad + '%</div>' +
-          '</div>' +
-          '<div class="metrics-row">' +
-            '<div><div class="m-lbl">Pick &amp; Línea</div><div class="m-val"><span class="badge ' + sideCls + '">' + p.lado + ' ' + p.linea + '</span></div></div>' +
-            '<div><div class="m-lbl">Proy. Sim</div><div class="m-val" style="color:var(--accent)">' + p.proyeccion + '</div></div>' +
-            '<div><div class="m-lbl">Momio Pick</div><div class="m-val">' + formatOdds(p.momio) + '</div></div>' +
-          '</div>' +
-          '<div class="reason-box">' + p.razon + '</div>' +
-          '<button class="btn-add ' + (added ? 'added' : '') + '" onclick="togglePickBoleto(JSON.parse(decodeURIComponent(\'' + dataStr + '\')))">' +
-            (added ? 'En Mi Boleto ✓' : '+ Agregar a Mi Boleto') +
-          '</button>' +
-        '</article>';
-      }).join('');
+      grid.innerHTML = list.map(p => buildPropCard(p, null)).join('');
     }
 
     function renderAll() { renderBoletoPanel(); renderProps(); }
@@ -871,7 +881,7 @@ HTML_EQUIPOS = r"""<!DOCTYPE html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PropLab · Equipos Hoy, Pace, Bajas y Usage Rate (MST)</title>
+  <title>PropLab · Análisis Profundo de Equipos, Bajas y Jugadores Hoy (MST)</title>
   <style>__BASE_CSS__</style>
 </head>
 <body>
@@ -880,14 +890,14 @@ HTML_EQUIPOS = r"""<!DOCTYPE html>
       <div class="brand">
         <span class="brand-logo">PROPLAB</span>
         <div>
-          <div class="brand-title">Análisis de Equipos Hoy</div>
-          <div class="brand-sub">Fecha MST: __FECHA_MST__ · Pace, Bajas, Usage Rate &amp; FGA</div>
+          <div class="brand-title">Análisis Táctico de Equipos</div>
+          <div class="brand-sub">Fecha MST: __FECHA_MST__ · Pace, Bajas, Usage Rate, FGA y Matchups</div>
         </div>
       </div>
       <nav class="nav-links">
         <a href="picks.html">Top 10 &amp; Juegos</a>
-        <a href="index.html">Props &amp; Boleto</a>
-        <a href="equipos.html" class="active">Equipos Hoy</a>
+        <a href="index.html">Todos los Jugadores &amp; Boleto</a>
+        <a href="equipos.html" class="active">Análisis Equipos</a>
         <button id="themeBtn" class="theme-btn" onclick="toggleTheme()">Modo Claro</button>
       </nav>
     </div>
@@ -895,7 +905,7 @@ HTML_EQUIPOS = r"""<!DOCTYPE html>
 
   <main class="container">
     <div class="section-head">
-      <h2>Equipos en Cartelera Hoy (MST)</h2>
+      <h2>Análisis Completo por Equipo Hoy (MST)</h2>
       <div class="pill-group" id="eqLigaPills">
         <button class="pill active" data-liga="TODOS" onclick="setEqLiga('TODOS')">TODOS</button>
         <button class="pill" data-liga="NBA" onclick="setEqLiga('NBA')">NBA</button>
@@ -935,27 +945,35 @@ HTML_EQUIPOS = r"""<!DOCTYPE html>
         const benefHtml = (t.beneficiados && t.beneficiados.length > 0)
           ? t.beneficiados.map(p => {
               const extra = [];
+              if (p.posicion) extra.push(p.posicion);
               if (p.minutos) extra.push('Min: ' + p.minutos);
               if (p.usage_delta) extra.push('USG: +' + p.usage_delta + '%');
               if (p.fga) extra.push('FGA: ' + p.fga);
               if (p.pot_ast) extra.push('PotAst: ' + p.pot_ast);
-              return '<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px;background:var(--bg-card-2);border-radius:7px;font-size:12px;margin-top:4px">' +
-                '<div><strong>' + p.jugador + '</strong><br><span class="matchup-txt">' + (extra.join(' · ') || p.mercado) + '</span></div>' +
-                '<div style="text-align:right"><span class="badge badge-edge">' + p.mercado + ': ' + p.proyeccion + '</span></div>' +
+              const sideBadge = p.lado ? '<span class="badge ' + (p.lado === 'OVER' ? 'badge-over' : 'badge-under') + '">' + p.lado + ' ' + p.linea + '</span> ' : '';
+              return '<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 9px;background:var(--bg-card-2);border-radius:7px;font-size:12px;margin-top:5px;gap:6px">' +
+                '<div><strong>' + p.jugador + '</strong><br><span class="matchup-txt">' + extra.join(' · ') + '</span></div>' +
+                '<div style="text-align:right">' + sideBadge + '<span class="badge badge-edge">' + p.mercado + ': ' + p.proyeccion + '</span></div>' +
               '</div>';
             }).join('')
           : '<div class="matchup-txt" style="margin-top:4px">Sin ajustes individuales destacados</div>';
 
         return '<article class="card">' +
-          '<div class="card-top">' + leagueBadge(t.liga) + '<span class="matchup-txt">' + t.condicion + ' vs <strong>' + (t.rival || 'Rival') + '</strong></span></div>' +
-          '<div class="player-name">' + t.equipo + '</div>' +
-          '<div class="metrics-row">' +
-            '<div><div class="m-lbl">Pts Proy.</div><div class="m-val" style="color:var(--accent)">' + (t.puntos_proy || '-') + '</div></div>' +
-            '<div><div class="m-lbl">Pace / Ritmo</div><div class="m-val">' + (t.pace || '-') + '</div></div>' +
-            '<div><div class="m-lbl">Off / Def Rtg</div><div class="m-val">' + (t.off_rtg || '-') + ' / ' + (t.def_rtg || '-') + '</div></div>' +
+          '<div class="card-top">' +
+            '<div style="display:flex;gap:6px;align-items:center">' + leagueBadge(t.liga) + (t.record ? '<span class="badge badge-book">' + t.record + '</span>' : '') + '</div>' +
+            '<span class="matchup-txt">' + t.condicion + ' vs <strong>' + (t.rival || 'Rival') + '</strong></span>' +
           '</div>' +
+          '<div class="player-name">' + t.equipo + '</div>' +
+          '<div class="metrics-row-4">' +
+            '<div><div class="m-lbl">Pts Proy.</div><div class="m-val" style="color:var(--accent)">' + (t.puntos_proy || '-') + '</div></div>' +
+            '<div><div class="m-lbl">Prob. Win</div><div class="m-val">' + (t.win_prob || 50) + '%</div></div>' +
+            '<div><div class="m-lbl">Pace</div><div class="m-val">' + (t.pace || '-') + '</div></div>' +
+            '<div><div class="m-lbl">Off/Def</div><div class="m-val">' + (t.off_rtg || '-') + '/' + (t.def_rtg || '-') + '</div></div>' +
+          '</div>' +
+          '<div class="reason-box">' + (t.analisis_equipo || '') + '</div>' +
+          '<div class="risk-box">' + (t.matchup_ventaja || '') + '</div>' +
           '<div><div class="m-lbl" style="margin-bottom:4px">Bajas &amp; Estado Médico</div>' + bajasHtml + '</div>' +
-          '<div><div class="m-lbl">Redistribución &amp; Jugadores Clave</div>' + benefHtml + '</div>' +
+          '<div><div class="m-lbl">Jugadores Activos, Redistribución &amp; Recomendaciones</div>' + benefHtml + '</div>' +
         '</article>';
       }).join('');
     }
