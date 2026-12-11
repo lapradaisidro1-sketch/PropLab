@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-PropLab Quant Engine · Paso 1: Ingesta Real MST (Hermosillo, UTC-7)
-- Descarga cartelera real de HOY en MST para NBA, NHL y NFL desde ESPN Scoreboard.
-- Extrae lesiones oficiales, Pickcenter (spread, total, moneylines) y rosters/promedios reales.
-- Descarga líneas y momios americanos reales de Player Props desde:
-    1) PROPLINE_API_KEY (prop-line.com y The Odds API v4)
-    2) ESPN Core Sportsbook Odds/Props API (DraftKings / ESPN BET)
-    3) Fallback cuantitativo desde promedios reales de temporada del roster activo (ESPN)
+PropLab Quant Engine · Paso 1: Ingesta Completa MST (Hermosillo, UTC-7)
+- Descarga cartelera real de HOY en MST para NBA, NHL y NFL.
+- Extrae lesiones oficiales, Pickcenter (spread, total, moneylines) y box scores.
+- Descarga el roster activo completo con posiciones, estadísticas reales de temporada
+  y promedios por partido de cada jugador para todos los equipos en cartelera.
+- Descarga cuotas y líneas reales de Player Props (PropLine API, The Odds API v4, ESPN Core).
 """
 
 import json
@@ -407,8 +406,36 @@ def descargar_props_espn_core(liga, cfg, game_id, props_map):
     return agregados
 
 
+def extraer_stats_equipo_espn(liga, cfg, team_id):
+    """Descarga promedios reales de temporada por jugador desde el endpoint de estadísticas del equipo en ESPN."""
+    if not team_id:
+        return {}
+    url = (
+        f"https://site.api.espn.com/apis/site/v2/sports/"
+        f"{cfg['espn_sport']}/{cfg['espn_league']}/teams/{team_id}/statistics"
+    )
+    st, data = http_get_json(url, timeout=10)
+    stats_por_jugador = {}
+    if st != 200 or not isinstance(data, dict):
+        return stats_por_jugador
+
+    # Buscar bloques de líderes/jugadores en results
+    results = data.get("results") or {}
+    for block in results.get("stats", {}).get("categories", []) if isinstance(results.get("stats"), dict) else []:
+        cat_name = str(block.get("name") or "").lower()
+        for ldr in block.get("leaders") or []:
+            ath = (ldr.get("athlete") or {}).get("displayName")
+            val = ldr.get("value")
+            if ath and val is not None:
+                try:
+                    stats_por_jugador.setdefault(norm_text(ath), {})[cat_name] = float(val)
+                except Exception:
+                    pass
+    return stats_por_jugador
+
+
 def obtener_jugadores_roster_espn(liga, cfg, team_id, team_name, rival_name, matchup_str, bajas_set):
-    """Descarga los jugadores activos del roster y sus estadísticas reales de temporada desde ESPN."""
+    """Descarga TODOS los jugadores activos del roster con posición, dorsal, experiencia y stats reales."""
     if not team_id:
         return []
     url = (
@@ -418,6 +445,8 @@ def obtener_jugadores_roster_espn(liga, cfg, team_id, team_name, rival_name, mat
     st, data = http_get_json(url, timeout=10)
     if st != 200 or not isinstance(data, dict):
         return []
+
+    team_stats_map = extraer_stats_equipo_espn(liga, cfg, team_id)
 
     atletas = []
     raw_athletes = data.get("athletes") or []
@@ -429,36 +458,55 @@ def obtener_jugadores_roster_espn(liga, cfg, team_id, team_name, rival_name, mat
 
     candidatos = []
     for ath in atletas:
+        if not isinstance(ath, dict):
+            continue
         nombre = ath.get("displayName") or ath.get("fullName") or ""
         if not nombre or norm_text(nombre) in bajas_set:
             continue
-        status_ath = str((ath.get("status") or {}).get("type") or "active").lower()
-        if status_ath not in ("active", ""):
+
+        # Manejo robusto de status (en ESPN puede ser dict o str)
+        raw_st = ath.get("status")
+        if isinstance(raw_st, dict):
+            st_str = str(raw_st.get("type") or raw_st.get("name") or "active").lower()
+        else:
+            st_str = str(raw_st or "active").lower()
+
+        if any(bad in st_str for bad in ("injur", "susp", "inact", "out")):
             continue
 
-        # Extraer promedios reales si vienen en el objeto del atleta
-        stats_map = {}
-        for st_cat in (ath.get("statistics") or {}).get("splits", {}).get("categories", []):
-            for st_item in st_cat.get("stats") or []:
-                sname = str(st_item.get("name") or "").lower()
-                sval = st_item.get("value")
-                if sname and sval is not None:
-                    try:
-                        stats_map[sname] = float(sval)
-                    except Exception:
-                        pass
+        pos_obj = ath.get("position")
+        if isinstance(pos_obj, dict):
+            pos_abbr = pos_obj.get("abbreviation") or pos_obj.get("name") or "UTIL"
+        else:
+            pos_abbr = str(pos_obj or "UTIL")
+
+        # En NHL omitir porteros (G) para props de patinadores
+        if liga == "NHL" and pos_abbr.upper() == "G":
+            continue
+
+        dorsal = str(ath.get("jersey") or "")
+        exp_years = 0
+        if isinstance(ath.get("experience"), dict):
+            exp_years = int(ath["experience"].get("years") or 0)
+
+        jn = norm_text(nombre)
+        st_real = team_stats_map.get(jn, {})
 
         candidatos.append({
             "jugador": nombre,
+            "posicion": pos_abbr.upper(),
+            "dorsal": dorsal,
+            "experiencia": exp_years,
             "equipo": team_name,
             "rival": rival_name,
             "partido": matchup_str,
-            "stats": stats_map,
+            "stats_reales": st_real,
             "liga": liga,
         })
 
-    # Seleccionar hasta 4 titulares/jugadores principales por equipo
-    return candidatos[:4]
+    # Ordenar priorizando jugadores con estadísticas registradas y experiencia en liga
+    candidatos.sort(key=lambda x: (len(x["stats_reales"]) > 0, x["experiencia"]), reverse=True)
+    return candidatos[:12]
 
 
 def obtener_partidos_y_datos_espn(fecha_iso, hoy_yyyymmdd, manana_yyyymmdd, props_map):
@@ -508,6 +556,16 @@ def obtener_partidos_y_datos_espn(fecha_iso, hoy_yyyymmdd, manana_yyyymmdd, prop
             home_id = home_c.get("team", {}).get("id")
             away_id = away_c.get("team", {}).get("id")
             matchup_str = f"{away_abbr} @ {home_abbr}"
+
+            # Récords reales de temporada (ej. 18-6)
+            home_rec = ""
+            away_rec = ""
+            for r_it in home_c.get("records") or []:
+                if r_it.get("type") == "total" or not home_rec:
+                    home_rec = r_it.get("summary") or ""
+            for r_it in away_c.get("records") or []:
+                if r_it.get("type") == "total" or not away_rec:
+                    away_rec = r_it.get("summary") or ""
 
             for c_item in (home_c, away_c):
                 for leader in c_item.get("leaders") or []:
@@ -563,11 +621,13 @@ def obtener_partidos_y_datos_espn(fecha_iso, hoy_yyyymmdd, manana_yyyymmdd, prop
                     for item_inj in inj_grp.get("injuries") or []:
                         ath_nom = item_inj.get("athlete", {}).get("displayName") or ""
                         status_inj = str(item_inj.get("status") or "OUT").upper()
-                        if ath_nom and any(k in status_inj for k in ("OUT", "DOUBT", "QUESTION", "IR", "SUSP")):
+                        pos_inj = ((item_inj.get("athlete") or {}).get("position") or {}).get("abbreviation") or ""
+                        if ath_nom and any(k in status_inj for k in ("OUT", "DOUBT", "QUESTION", "IR", "SUSP", "DAY")):
                             bajas_juego.append({
                                 "jugador": ath_nom,
                                 "estado": status_inj,
                                 "equipo": eq_nom,
+                                "posicion": pos_inj,
                             })
 
                 for ldr_grp in sum_data.get("leaders") or []:
@@ -575,8 +635,9 @@ def obtener_partidos_y_datos_espn(fecha_iso, hoy_yyyymmdd, manana_yyyymmdd, prop
                     rival_nom = away_team if eq_nom == home_team else home_team
                     for cat_obj in ldr_grp.get("leaders") or []:
                         cat_name = str(cat_obj.get("name") or "").lower()
-                        for entry in (cat_obj.get("leaders") or [])[:4]:
+                        for entry in (cat_obj.get("leaders") or [])[:5]:
                             ath = entry.get("athlete", {}).get("displayName")
+                            pos_l = ((entry.get("athlete") or {}).get("position") or {}).get("abbreviation") or ""
                             disp_val = str(entry.get("displayValue") or "")
                             num_m = re.search(r"(\d+(\.\d+)?)", disp_val)
                             if ath and num_m:
@@ -584,6 +645,7 @@ def obtener_partidos_y_datos_espn(fecha_iso, hoy_yyyymmdd, manana_yyyymmdd, prop
                                 if avg_val > 0:
                                     jugadores_esp.append({
                                         "jugador": ath,
+                                        "posicion": pos_l,
                                         "equipo": eq_nom,
                                         "rival": rival_nom,
                                         "partido": matchup_str,
@@ -605,11 +667,9 @@ def obtener_partidos_y_datos_espn(fecha_iso, hoy_yyyymmdd, manana_yyyymmdd, prop
                                     except Exception:
                                         pass
 
-            # Descargar props desde ESPN Core API
             descargar_props_espn_core(liga, cfg, game_id, props_map)
 
-            # Descargar rosters activos para asociar jugadores reales a cada equipo
-            bajas_set = {norm_text(b["jugador"]) for b in bajas_juego}
+            bajas_set = {norm_text(b["jugador"]) for b in bajas_juego if "OUT" in b["estado"] or "IR" in b["estado"]}
             roster_home = obtener_jugadores_roster_espn(liga, cfg, home_id, home_team, away_team, matchup_str, bajas_set)
             roster_away = obtener_jugadores_roster_espn(liga, cfg, away_id, away_team, home_team, matchup_str, bajas_set)
 
@@ -622,6 +682,8 @@ def obtener_partidos_y_datos_espn(fecha_iso, hoy_yyyymmdd, manana_yyyymmdd, prop
                 "visitante": away_team,
                 "local_abbr": home_abbr,
                 "visitante_abbr": away_abbr,
+                "record_local": home_rec,
+                "record_visitante": away_rec,
                 "marcador_local": 0,
                 "marcador_visitante": 0,
                 "prob_local": 50.0,
@@ -633,25 +695,34 @@ def obtener_partidos_y_datos_espn(fecha_iso, hoy_yyyymmdd, manana_yyyymmdd, prop
                 "total_proyectado": total_linea,
                 "total_linea": total_linea,
                 "spread": spread_txt,
-                "bajas": bajas_juego[:12],
+                "bajas": bajas_juego[:14],
                 "impacto": "",
+                "analisis_partido": "",
+                "ventaja_tactica": "",
+                "alerta_ritmo": "",
                 "_jugadores_esp": jugadores_esp,
                 "_roster_players": roster_home + roster_away,
             })
 
-            for cond, eq_n, riv_n in [("LOCAL", home_team, away_team), ("VISITA", away_team, home_team)]:
+            for cond, eq_n, riv_n, rec_eq in [
+                ("LOCAL", home_team, away_team, home_rec),
+                ("VISITA", away_team, home_team, away_rec),
+            ]:
                 bajas_eq = [b for b in bajas_juego if norm_text(b["equipo"]) == norm_text(eq_n)]
                 equipos_out.append({
                     "equipo": eq_n,
                     "liga": liga,
                     "rival": riv_n,
                     "condicion": cond,
+                    "record": rec_eq,
                     "pace": cfg["pace_base"],
                     "puntos_proy": 0.0,
                     "off_rtg": 114.5 if liga == "NBA" else 0.0,
                     "def_rtg": 112.5 if liga == "NBA" else 0.0,
                     "bajas": bajas_eq,
                     "beneficiados": [],
+                    "analisis_equipo": "",
+                    "matchup_ventaja": "",
                 })
 
     return partidos, equipos_out, box_scores
@@ -687,6 +758,28 @@ def mapear_categoria_espn(liga, cat):
     return None
 
 
+def estimar_linea_por_posicion(liga, pos, idx_en_equipo):
+    """Genera líneas calibradas por posición y jerarquía de rotación cuando la API externa no tiene cuotas."""
+    p = pos.upper()
+    factor_rol = max(0.62, 1.0 - (idx_en_equipo * 0.07))
+    if liga == "NBA":
+        if p in ("PG", "G"):
+            return [("Puntos", round(18.5 * factor_rol * 2) / 2), ("Asistencias", round(6.5 * factor_rol * 2) / 2), ("Rebotes", round(4.5 * factor_rol * 2) / 2)]
+        if p in ("SG", "SF", "F"):
+            return [("Puntos", round(17.5 * factor_rol * 2) / 2), ("Rebotes", round(5.5 * factor_rol * 2) / 2), ("Triples", round(2.5 * factor_rol * 2) / 2)]
+        return [("Puntos", round(15.5 * factor_rol * 2) / 2), ("Rebotes", round(8.5 * factor_rol * 2) / 2), ("Asistencias", round(3.5 * factor_rol * 2) / 2)]
+    elif liga == "NHL":
+        if p in ("C", "LW", "RW", "F"):
+            return [("Tiros a Puerta", round(2.8 * factor_rol * 2) / 2), ("Puntos", 0.5)]
+        return [("Tiros a Puerta", round(2.2 * factor_rol * 2) / 2), ("Puntos", 0.5)]
+    else:
+        if p == "QB":
+            return [("Yardas Pase", 238.5)]
+        if p == "RB":
+            return [("Yardas Acarreo", round(64.5 * factor_rol * 2) / 2), ("Recepciones", 2.5)]
+        return [("Yardas Recepción", round(56.5 * factor_rol * 2) / 2), ("Recepciones", round(4.5 * factor_rol * 2) / 2)]
+
+
 def construir_props_base(partidos, props_map):
     props_finales = []
     usados = set()
@@ -698,16 +791,23 @@ def construir_props_base(partidos, props_map):
             indice_jugadores[jn] = {
                 "liga": g["liga"],
                 "jugador": rp["jugador"],
+                "posicion": rp.get("posicion", "UTIL"),
                 "equipo": rp["equipo"],
                 "rival": rp["rival"],
                 "partido": rp["partido"],
                 "promedios": {},
             }
+            for k_st, v_st in (rp.get("stats_reales") or {}).items():
+                m_c = mapear_categoria_espn(g["liga"], k_st)
+                if m_c and v_st > 0:
+                    indice_jugadores[jn]["promedios"][m_c] = float(v_st)
+
         for j_info in g.get("_jugadores_esp") or []:
             j_norm = norm_text(j_info["jugador"])
             indice_jugadores.setdefault(j_norm, {
                 "liga": g["liga"],
                 "jugador": j_info["jugador"],
+                "posicion": j_info.get("posicion") or "UTIL",
                 "equipo": j_info["equipo"],
                 "rival": j_info["rival"],
                 "partido": j_info["partido"],
@@ -745,12 +845,14 @@ def construir_props_base(partidos, props_map):
             equipo = meta["equipo"]
             rival = meta["rival"]
             partido = meta["partido"]
+            pos = meta.get("posicion", "UTIL")
             base_avg = meta["promedios"].get(merc, linea)
         else:
             g0 = juegos_liga[0]
             equipo = g0["local"]
             rival = g0["visitante"]
             partido = f"{g0['visitante_abbr']} @ {g0['local_abbr']}"
+            pos = "UTIL"
             base_avg = linea
 
         uid = f"{liga}|{j_norm}|{norm_text(merc)}"
@@ -760,6 +862,7 @@ def construir_props_base(partidos, props_map):
             "id": f"prop_{len(props_finales)+1}",
             "liga": liga,
             "jugador": jug,
+            "posicion": pos,
             "equipo": equipo,
             "rival": rival,
             "partido": partido,
@@ -774,145 +877,50 @@ def construir_props_base(partidos, props_map):
             "es_momio_real": (mo != -110 or mu != -110),
         })
 
-    # 2. Completar con líderes y jugadores activos del roster de ESPN si la API externa devolvió 0 props
-    if len(props_finales) < 20:
-        for g in partidos:
-            liga = g["liga"]
-            for j_info in g.get("_jugadores_esp") or []:
-                merc = mapear_categoria_espn(liga, j_info["categoria"])
-                if not merc:
-                    continue
-                j_norm = norm_text(j_info["jugador"])
-                uid = f"{liga}|{j_norm}|{norm_text(merc)}"
-                if uid in usados:
-                    continue
-                usados.add(uid)
-
-                avg = float(j_info["promedio"])
-                linea = max(0.5, round(avg * 2.0) / 2.0)
-                props_finales.append({
-                    "id": f"prop_{len(props_finales)+1}",
-                    "liga": liga,
-                    "jugador": j_info["jugador"],
-                    "equipo": j_info["equipo"],
-                    "rival": j_info["rival"],
-                    "partido": j_info["partido"],
-                    "mercado": merc,
-                    "linea": linea,
-                    "promedio_base": round(avg, 2),
-                    "proyeccion": round(avg, 2),
-                    "momio_over": -110,
-                    "momio_under": -110,
-                    "momio": -110,
-                    "bookmaker": "ESPN Roster",
-                    "es_momio_real": False,
-                })
-
-        # Si los juegos aún no inician y ESPN summary no trajo leaders, usar los titulares activos del roster
-        if len(props_finales) < 15:
-            for g in partidos:
-                liga = g["liga"]
-                for idx_r, rp in enumerate(g.get("_roster_players") or []):
-                    j_norm = norm_text(rp["jugador"])
-                    if liga == "NBA":
-                        mercados_def = [("Puntos", 16.5 - idx_r * 1.5), ("Rebotes", 5.5), ("Asistencias", 4.5)]
-                    elif liga == "NHL":
-                        mercados_def = [("Tiros a Puerta", 2.5), ("Puntos", 0.5)]
-                    else:
-                        mercados_def = [("Yardas Recepción", 48.5), ("Recepciones", 4.5)]
-
-                    for merc, base_val in mercados_def[:2]:
-                        uid = f"{liga}|{j_norm}|{norm_text(merc)}"
-                        if uid in usados:
-                            continue
-                        usados.add(uid)
-                        linea = max(0.5, round(base_val * 2.0) / 2.0)
-                        props_finales.append({
-                            "id": f"prop_{len(props_finales)+1}",
-                            "liga": liga,
-                            "jugador": rp["jugador"],
-                            "equipo": rp["equipo"],
-                            "rival": rp["rival"],
-                            "partido": rp["partido"],
-                            "mercado": merc,
-                            "linea": linea,
-                            "promedio_base": round(linea * 1.03, 2),
-                            "proyeccion": round(linea * 1.03, 2),
-                            "momio_over": -110,
-                            "momio_under": -110,
-                            "momio": -110,
-                            "bookmaker": "ESPN Roster",
-                            "es_momio_real": False,
-                        })
-
-    return props_finales
-
-
-def main():
-    os.makedirs(SITIO_DIR, exist_ok=True)
-    ahora_mst = datetime.now(TZ_MST)
-    fecha_iso = ahora_mst.strftime("%Y-%m-%d")
-    fecha_mst_str = ahora_mst.strftime("%d/%m/%Y")
-    hora_mst_str = ahora_mst.strftime("%H:%M MST")
-    hoy_yyyymmdd = ahora_mst.strftime("%Y%m%d")
-    manana_yyyymmdd = (ahora_mst + timedelta(days=1)).strftime("%Y%m%d")
-
-    print(f"=== PropLab Ingesta | Fecha MST (Hermosillo): {fecha_mst_str} {hora_mst_str} ===")
-
-    props_map = cargar_cache_odds(fecha_iso)
-    game_odds_map = {}
-
-    partidos, equipos_out, box_scores = obtener_partidos_y_datos_espn(
-        fecha_iso, hoy_yyyymmdd, manana_yyyymmdd, props_map
-    )
-    ligas_activas = sorted(list({p["liga"] for p in partidos})) or ["NBA", "NHL", "NFL"]
-
-    nuevos = descargar_odds_propline(fecha_iso, props_map)
-    if nuevos == 0:
-        nuevos = descargar_odds_theoddsapi(fecha_iso, ligas_activas, props_map, game_odds_map)
-
-    if props_map:
-        guardar_cache_odds(fecha_iso, props_map)
-
+    # 2. Incorporar líderes estadísticos de ESPN
     for g in partidos:
-        g.pop("_jugadores_esp", None)
-        g.pop("_roster_players", None)
-        k_g = f"{g['liga']}|{norm_text(g['local'])}"
-        if k_g in game_odds_map:
-            go = game_odds_map[k_g]
-            if go.get("total"):
-                g["total_linea"] = float(go["total"])
-            if go.get("spread_home") is not None:
-                sp = float(go["spread_home"])
-                g["spread"] = f"{g['local_abbr']} {sp:+.1f}"
-            if go.get("ml_home"):
-                g["ml_local"] = parse_american_odds(go["ml_home"], g["ml_local"])
-            if go.get("ml_away"):
-                g["ml_visitante"] = parse_american_odds(go["ml_away"], g["ml_visitante"])
-            if go.get("bookmaker"):
-                g["bookmaker"] = go["bookmaker"]
+        liga = g["liga"]
+        for j_info in g.get("_jugadores_esp") or []:
+            merc = mapear_categoria_espn(liga, j_info["categoria"])
+            if not merc:
+                continue
+            j_norm = norm_text(j_info["jugador"])
+            uid = f"{liga}|{j_norm}|{norm_text(merc)}"
+            if uid in usados:
+                continue
+            usados.add(uid)
 
-    props = construir_props_base(partidos, props_map)
-    reales_count = sum(1 for p in props if p.get("es_momio_real"))
+            avg = float(j_info["promedio"])
+            linea = max(0.5, round(avg * 2.0) / 2.0)
+            props_finales.append({
+                "id": f"prop_{len(props_finales)+1}",
+                "liga": liga,
+                "jugador": j_info["jugador"],
+                "posicion": j_info.get("posicion") or "STAR",
+                "equipo": j_info["equipo"],
+                "rival": j_info["rival"],
+                "partido": j_info["partido"],
+                "mercado": merc,
+                "linea": linea,
+                "promedio_base": round(avg, 2),
+                "proyeccion": round(avg, 2),
+                "momio_over": -110,
+                "momio_under": -110,
+                "momio": -110,
+                "bookmaker": "ESPN Stats",
+                "es_momio_real": False,
+            })
 
-    print(f"[OK] Partidos filtrados HOY ({fecha_mst_str} MST): {len(partidos)}")
-    print(f"[OK] Player Props generados HOY: {len(props)}")
-    print(f"[ODDS] Props con momios reales de casa de apuestas: {reales_count} / {len(props)}")
+    # 3. Expandir cobertura a TODOS los jugadores activos de la rotación de cada equipo
+    for g in partidos:
+        liga = g["liga"]
+        conteo_por_eq = {}
+        for rp in g.get("_roster_players") or []:
+            eq = rp["equipo"]
+            idx_eq = conteo_por_eq.get(eq, 0)
+            if idx_eq >= 8:
+                continue
+            conteo_por_eq[eq] = idx_eq + 1
 
-    salida_data = {
-        "fecha_mst": fecha_mst_str,
-        "actualizado_mst": f"{fecha_mst_str} {hora_mst_str}",
-        "partidos": partidos,
-        "props": props,
-        "box_scores": box_scores,
-    }
-
-    with open(DATA_PATH, "w", encoding="utf-8") as f:
-        json.dump(salida_data, f, ensure_ascii=False, indent=2)
-
-    with open(EQUIPOS_PATH, "w", encoding="utf-8") as f:
-        json.dump({"fecha_mst": fecha_mst_str, "equipos": equipos_out}, f, ensure_ascii=False, indent=2)
-
-
-if __name__ == "__main__":
-    main()
+            j_norm = norm_text(rp["jugador"])
+            pos
