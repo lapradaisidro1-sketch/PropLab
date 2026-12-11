@@ -6,52 +6,156 @@
       "liga": "NBA",
       "rival": "San Antonio Spurs",
       "condicion": "LOCAL",
+      "record": "",
       "pace": 95.2,
       "puntos_proy": 108,
       "off_rtg": 114.5,
       "def_rtg": 112.5,
       "bajas": [],
-      "beneficiados": [],
-      "win_prob": 52.3,
-      "analisis_equipo": "Plantilla completa sin ausencias críticas. Proyección ofensiva de 108 pts frente a 107 permitidos estimados contra San Antonio Spurs (Pace 95.2).",
-      "matchup_ventaja": "DUELO PAREJO (52.3%): Se define en eficiencia de cierre y rebotes defensivos."
+      "beneficiados": [
+        {
+          "jugador": "Neemias Queta",
+          "posicion": "C",
+          "mercado": "Rebotes",
+          "lado": "UNDER",
+          "linea": 7.5,
+          "proyeccion": 7.0,
+          "edge": 0.0,
+          "minutos": 33.0,
+          "usage_delta": 0.0,
+          "fga": 4.7,
+          "pot_ast": 3.3,
+          "dvp": "NO DISPONIBLE"
+        },
+        {
+          "jugador": "Jayson Tatum",
+          "posicion": "F",
+          "mercado": "Puntos",
+          "lado": "UNDER",
+          "linea": 26.5,
+          "proyeccion": 25.17,
+          "edge": 0.0,
+          "minutos": 33.0,
+          "usage_delta": 0.0,
+          "fga": 18.6,
+          "pot_ast": 11.8,
+          "dvp": "NO DISPONIBLE"
+        },
+        {
+          "jugador": "Jayson Tatum",
+          "posicion": "F",
+          "mercado": "Asistencias",
+          "lado": "UNDER",
+          "linea": 6.5,
+          "proyeccion": 6.34,
+          "edge": 0.0,
+          "minutos": 33.0,
+          "usage_delta": 0.0,
+          "fga": 4.4,
+          "pot_ast": 10.9,
+          "dvp": "NO DISPONIBLE"
+        }
+      ],
+      "analisis_equipo": "Plantilla completa sin ausencias críticas. Proyección ofensiva de 108 pts frente a 106 permitidos estimados contra San Antonio Spurs (Pace 95.2).",
+      "matchup_ventaja": "VENTAJA CLARA (56.0%): Superioridad en eficiencia neta y ritmo ante San Antonio Spurs.",
+      "win_prob": 56.0
     },
     {
       "equipo": "San Antonio Spurs",
       "liga": "NBA",
       "rival": "Boston Celtics",
       "condicion": "VISITA",
+      "record": "",
       "pace": 95.2,
-      "puntos_proy": 107,
+      "puntos_proy": 106,
       "off_rtg": 114.5,
       "def_rtg": 112.5,
       "bajas": [
         {
+          "jugador": "Dylan Harper",
+          "estado": "DAY-TO-DAY",
+          "equipo": "San Antonio Spurs",
+          "posicion": "G"
+        },
+        {
+          "jugador": "Victor Wembanyama",
+          "estado": "DAY-TO-DAY",
+          "equipo": "San Antonio Spurs",
+          "posicion": "F"
+        },
+        {
           "jugador": "Luke Kornet",
           "estado": "OUT",
-          "equipo": "San Antonio Spurs"
+          "equipo": "San Antonio Spurs",
+          "posicion": "C"
         },
         {
           "jugador": "Tobias Harris",
           "estado": "OUT",
-          "equipo": "San Antonio Spurs"
+          "equipo": "San Antonio Spurs",
+          "posicion": "F"
         },
         {
           "jugador": "Keldon Johnson",
           "estado": "OUT",
-          "equipo": "San Antonio Spurs"
+          "equipo": "San Antonio Spurs",
+          "posicion": "F"
         }
       ],
-      "beneficiados": [],
-      "win_prob": 47.7,
-      "analisis_equipo": "Proyección de 107 pts (47.7% prob. victoria) a un ritmo de 95.2 posesiones. Con 3 baja(s) (Luke Kornet, Tobias Harris, Keldon Johnson), el volumen ofensivo se concentra en la rotación titular.",
-      "matchup_ventaja": "UNDERDOG (47.7%): Necesita ritmo alto y acierto exterior para sorprender a Boston Celtics."
+      "beneficiados": [
+        {
+          "jugador": "Victor Wembanyama",
+          "posicion": "F",
+          "mercado": "Puntos",
+          "lado": "OVER",
+          "linea": 31.5,
+          "proyeccion": 32.24,
+          "edge": 0.0,
+          "minutos": 37.5,
+          "usage_delta": 6.8,
+          "fga": 23.9,
+          "pot_ast": 14.2,
+          "dvp": "NO DISPONIBLE"
+        },
+        {
+          "jugador": "Victor Wembanyama",
+          "posicion": "F",
+          "mercado": "Rebotes",
+          "lado": "OVER",
+          "linea": 12.5,
+          "proyeccion": 12.65,
+          "edge": 0.0,
+          "minutos": 37.5,
+          "usage_delta": 6.8,
+          "fga": 8.0,
+          "pot_ast": 5.5,
+          "dvp": "NO DISPONIBLE"
+        },
+        {
+          "jugador": "Stephon Castle",
+          "posicion": "G",
+          "mercado": "Asistencias",
+          "lado": "OVER",
+          "linea": 6.5,
+          "proyeccion": 6.57,
+          "edge": 0.0,
+          "minutos": 37.5,
+          "usage_delta": 6.8,
+          "fga": 4.2,
+          "pot_ast": 11.3,
+          "dvp": "NO DISPONIBLE"
+        }
+      ],
+      "analisis_equipo": "Proyección de 106 pts (44.0% prob. victoria) a un ritmo de 95.2 posesiones. Con 5 baja(s) (Dylan Harper, Victor Wembanyama, Luke Kornet), el volumen ofensivo se concentra en Victor Wembanyama.",
+      "matchup_ventaja": "UNDERDOG (44.0%): Necesita ritmo alto y acierto exterior para sorprender a Boston Celtics.",
+      "win_prob": 44.0
     },
     {
       "equipo": "Detroit Red Wings",
       "liga": "NHL",
       "rival": "New York Rangers",
       "condicion": "LOCAL",
+      "record": "10-17-3",
       "pace": 61.2,
       "puntos_proy": 4,
       "off_rtg": 0.0,
@@ -60,34 +164,123 @@
         {
           "jugador": "Michael Rasmussen",
           "estado": "OUT",
-          "equipo": "Detroit Red Wings"
+          "equipo": "Detroit Red Wings",
+          "posicion": "C"
         }
       ],
-      "beneficiados": [],
-      "win_prob": 50.9,
-      "analisis_equipo": "Proyección de 4 pts (50.9% prob. victoria) a un ritmo de 61.2 posesiones. Con 1 baja(s) (Michael Rasmussen), el volumen ofensivo se concentra en la rotación titular.",
-      "matchup_ventaja": "DUELO PAREJO (50.9%): Se define en eficiencia de cierre y rebotes defensivos."
+      "beneficiados": [
+        {
+          "jugador": "Lucas Raymond",
+          "posicion": "LW",
+          "mercado": "Puntos",
+          "lado": "OVER",
+          "linea": 27.0,
+          "proyeccion": 27.31,
+          "edge": 0.0,
+          "minutos": 19.8,
+          "usage_delta": 1.1,
+          "fga": 20.2,
+          "pot_ast": 12.2,
+          "dvp": "NO DISPONIBLE"
+        },
+        {
+          "jugador": "Lucas Raymond",
+          "posicion": "LW",
+          "mercado": "Asistencias",
+          "lado": "OVER",
+          "linea": 16.0,
+          "proyeccion": 16.16,
+          "edge": 0.0,
+          "minutos": 19.8,
+          "usage_delta": 1.1,
+          "fga": 10.4,
+          "pot_ast": 27.8,
+          "dvp": "NO DISPONIBLE"
+        },
+        {
+          "jugador": "Lucas Raymond",
+          "posicion": "LW",
+          "mercado": "Goles",
+          "lado": "OVER",
+          "linea": 11.0,
+          "proyeccion": 11.13,
+          "edge": 0.0,
+          "minutos": 19.8,
+          "usage_delta": 1.1,
+          "fga": 7.2,
+          "pot_ast": 5.0,
+          "dvp": "NO DISPONIBLE"
+        }
+      ],
+      "analisis_equipo": "Proyección de 4 pts (50.9% prob. victoria) a un ritmo de 61.2 posesiones. Con 1 baja(s) (Michael Rasmussen), el volumen ofensivo se concentra en Lucas Raymond.",
+      "matchup_ventaja": "DUELO PAREJO (50.9%): Se define en eficiencia de cierre y rebotes defensivos.",
+      "win_prob": 50.9
     },
     {
       "equipo": "New York Rangers",
       "liga": "NHL",
       "rival": "Detroit Red Wings",
       "condicion": "VISITA",
+      "record": "15-14-2",
       "pace": 61.2,
       "puntos_proy": 3,
       "off_rtg": 0.0,
       "def_rtg": 0.0,
       "bajas": [],
-      "beneficiados": [],
-      "win_prob": 49.1,
+      "beneficiados": [
+        {
+          "jugador": "Alexis Lafreniere",
+          "posicion": "LW",
+          "mercado": "Goles",
+          "lado": "UNDER",
+          "linea": 11.0,
+          "proyeccion": 10.96,
+          "edge": 0.0,
+          "minutos": 19.2,
+          "usage_delta": 0.0,
+          "fga": 7.2,
+          "pot_ast": 5.0,
+          "dvp": "NO DISPONIBLE"
+        },
+        {
+          "jugador": "Adam Fox",
+          "posicion": "D",
+          "mercado": "Puntos",
+          "lado": "OVER",
+          "linea": 31.0,
+          "proyeccion": 31.03,
+          "edge": 0.0,
+          "minutos": 19.2,
+          "usage_delta": 0.0,
+          "fga": 23.0,
+          "pot_ast": 14.0,
+          "dvp": "NO DISPONIBLE"
+        },
+        {
+          "jugador": "Adam Fox",
+          "posicion": "D",
+          "mercado": "Asistencias",
+          "lado": "UNDER",
+          "linea": 29.0,
+          "proyeccion": 28.98,
+          "edge": 0.0,
+          "minutos": 19.2,
+          "usage_delta": 0.0,
+          "fga": 18.9,
+          "pot_ast": 49.8,
+          "dvp": "NO DISPONIBLE"
+        }
+      ],
       "analisis_equipo": "Plantilla completa sin ausencias críticas. Proyección ofensiva de 3 pts frente a 4 permitidos estimados contra Detroit Red Wings (Pace 61.2).",
-      "matchup_ventaja": "DUELO PAREJO (49.1%): Se define en eficiencia de cierre y rebotes defensivos."
+      "matchup_ventaja": "DUELO PAREJO (49.1%): Se define en eficiencia de cierre y rebotes defensivos.",
+      "win_prob": 49.1
     },
     {
       "equipo": "Philadelphia Flyers",
       "liga": "NHL",
       "rival": "Calgary Flames",
       "condicion": "LOCAL",
+      "record": "10-17-6",
       "pace": 61.2,
       "puntos_proy": 4,
       "off_rtg": 0.0,
@@ -96,49 +289,189 @@
         {
           "jugador": "Porter Martone",
           "estado": "OUT",
-          "equipo": "Philadelphia Flyers"
+          "equipo": "Philadelphia Flyers",
+          "posicion": "RW"
         }
       ],
-      "beneficiados": [],
-      "win_prob": 59.1,
-      "analisis_equipo": "Proyección de 4 pts (59.1% prob. victoria) a un ritmo de 61.2 posesiones. Con 1 baja(s) (Porter Martone), el volumen ofensivo se concentra en la rotación titular.",
-      "matchup_ventaja": "VENTAJA CLARA (59.1%): Superioridad en eficiencia neta y ritmo ante Calgary Flames."
+      "beneficiados": [
+        {
+          "jugador": "Matvei Michkov",
+          "posicion": "RW",
+          "mercado": "Puntos",
+          "lado": "OVER",
+          "linea": 24.0,
+          "proyeccion": 24.37,
+          "edge": 0.0,
+          "minutos": 19.8,
+          "usage_delta": 1.1,
+          "fga": 18.0,
+          "pot_ast": 10.8,
+          "dvp": "NO DISPONIBLE"
+        },
+        {
+          "jugador": "Jamie Drysdale",
+          "posicion": "D",
+          "mercado": "Asistencias",
+          "lado": "OVER",
+          "linea": 15.0,
+          "proyeccion": 15.16,
+          "edge": 0.0,
+          "minutos": 19.8,
+          "usage_delta": 1.1,
+          "fga": 9.8,
+          "pot_ast": 26.1,
+          "dvp": "NO DISPONIBLE"
+        },
+        {
+          "jugador": "Matvei Michkov",
+          "posicion": "RW",
+          "mercado": "Goles",
+          "lado": "OVER",
+          "linea": 14.0,
+          "proyeccion": 14.1,
+          "edge": 0.0,
+          "minutos": 19.8,
+          "usage_delta": 1.1,
+          "fga": 9.1,
+          "pot_ast": 6.3,
+          "dvp": "NO DISPONIBLE"
+        }
+      ],
+      "analisis_equipo": "Proyección de 4 pts (59.1% prob. victoria) a un ritmo de 61.2 posesiones. Con 1 baja(s) (Porter Martone), el volumen ofensivo se concentra en Matvei Michkov.",
+      "matchup_ventaja": "VENTAJA CLARA (59.1%): Superioridad en eficiencia neta y ritmo ante Calgary Flames.",
+      "win_prob": 59.1
     },
     {
       "equipo": "Calgary Flames",
       "liga": "NHL",
       "rival": "Philadelphia Flyers",
       "condicion": "VISITA",
+      "record": "14-17-2",
       "pace": 61.2,
       "puntos_proy": 3,
       "off_rtg": 0.0,
       "def_rtg": 0.0,
       "bajas": [],
-      "beneficiados": [],
-      "win_prob": 40.9,
+      "beneficiados": [
+        {
+          "jugador": "Joel Farabee",
+          "posicion": "LW",
+          "mercado": "Goles",
+          "lado": "UNDER",
+          "linea": 11.0,
+          "proyeccion": 10.98,
+          "edge": 0.0,
+          "minutos": 19.2,
+          "usage_delta": 0.0,
+          "fga": 7.2,
+          "pot_ast": 5.0,
+          "dvp": "NO DISPONIBLE"
+        },
+        {
+          "jugador": "Joel Farabee",
+          "posicion": "LW",
+          "mercado": "Asistencias",
+          "lado": "UNDER",
+          "linea": 16.0,
+          "proyeccion": 15.99,
+          "edge": 0.0,
+          "minutos": 19.2,
+          "usage_delta": 0.0,
+          "fga": 10.4,
+          "pot_ast": 27.5,
+          "dvp": "NO DISPONIBLE"
+        },
+        {
+          "jugador": "Joel Farabee",
+          "posicion": "LW",
+          "mercado": "Puntos",
+          "lado": "OVER",
+          "linea": 27.0,
+          "proyeccion": 27.03,
+          "edge": 0.0,
+          "minutos": 19.2,
+          "usage_delta": 0.0,
+          "fga": 20.0,
+          "pot_ast": 12.2,
+          "dvp": "NO DISPONIBLE"
+        }
+      ],
       "analisis_equipo": "Plantilla completa sin ausencias críticas. Proyección ofensiva de 3 pts frente a 4 permitidos estimados contra Philadelphia Flyers (Pace 61.2).",
-      "matchup_ventaja": "UNDERDOG (40.9%): Necesita ritmo alto y acierto exterior para sorprender a Philadelphia Flyers."
+      "matchup_ventaja": "UNDERDOG (40.9%): Necesita ritmo alto y acierto exterior para sorprender a Philadelphia Flyers.",
+      "win_prob": 40.9
     },
     {
       "equipo": "Carolina Hurricanes",
       "liga": "NHL",
       "rival": "New York Islanders",
       "condicion": "LOCAL",
+      "record": "23-4-3",
       "pace": 61.2,
       "puntos_proy": 4,
       "off_rtg": 0.0,
       "def_rtg": 0.0,
-      "bajas": [],
-      "beneficiados": [],
-      "win_prob": 69.6,
-      "analisis_equipo": "Plantilla completa sin ausencias críticas. Proyección ofensiva de 4 pts frente a 3 permitidos estimados contra New York Islanders (Pace 61.2).",
-      "matchup_ventaja": "VENTAJA CLARA (69.6%): Superioridad en eficiencia neta y ritmo ante New York Islanders."
+      "bajas": [
+        {
+          "jugador": "Nikolaj Ehlers",
+          "estado": "DAY-TO-DAY",
+          "equipo": "Carolina Hurricanes",
+          "posicion": "LW"
+        }
+      ],
+      "beneficiados": [
+        {
+          "jugador": "Sebastian Aho",
+          "posicion": "C",
+          "mercado": "Puntos",
+          "lado": "OVER",
+          "linea": 41.0,
+          "proyeccion": 41.41,
+          "edge": 0.0,
+          "minutos": 19.8,
+          "usage_delta": 1.1,
+          "fga": 30.6,
+          "pot_ast": 18.4,
+          "dvp": "NO DISPONIBLE"
+        },
+        {
+          "jugador": "Sebastian Aho",
+          "posicion": "C",
+          "mercado": "Asistencias",
+          "lado": "OVER",
+          "linea": 25.0,
+          "proyeccion": 25.3,
+          "edge": 0.0,
+          "minutos": 19.8,
+          "usage_delta": 1.1,
+          "fga": 16.2,
+          "pot_ast": 43.5,
+          "dvp": "NO DISPONIBLE"
+        },
+        {
+          "jugador": "Sebastian Aho",
+          "posicion": "C",
+          "mercado": "Goles",
+          "lado": "OVER",
+          "linea": 16.0,
+          "proyeccion": 16.14,
+          "edge": 0.0,
+          "minutos": 19.8,
+          "usage_delta": 1.1,
+          "fga": 10.4,
+          "pot_ast": 7.2,
+          "dvp": "NO DISPONIBLE"
+        }
+      ],
+      "analisis_equipo": "Proyección de 4 pts (68.1% prob. victoria) a un ritmo de 61.2 posesiones. Con 1 baja(s) (Nikolaj Ehlers), el volumen ofensivo se concentra en Sebastian Aho.",
+      "matchup_ventaja": "VENTAJA CLARA (68.1%): Superioridad en eficiencia neta y ritmo ante New York Islanders.",
+      "win_prob": 68.1
     },
     {
       "equipo": "New York Islanders",
       "liga": "NHL",
       "rival": "Carolina Hurricanes",
       "condicion": "VISITA",
+      "record": "14-11-6",
       "pace": 61.2,
       "puntos_proy": 3,
       "off_rtg": 0.0,
@@ -147,43 +480,175 @@
         {
           "jugador": "Ryan Pulock",
           "estado": "OUT",
-          "equipo": "New York Islanders"
+          "equipo": "New York Islanders",
+          "posicion": "D"
         }
       ],
-      "beneficiados": [],
-      "win_prob": 30.4,
-      "analisis_equipo": "Proyección de 3 pts (30.4% prob. victoria) a un ritmo de 61.2 posesiones. Con 1 baja(s) (Ryan Pulock), el volumen ofensivo se concentra en la rotación titular.",
-      "matchup_ventaja": "UNDERDOG (30.4%): Necesita ritmo alto y acierto exterior para sorprender a Carolina Hurricanes."
+      "beneficiados": [
+        {
+          "jugador": "Matthew Schaefer",
+          "posicion": "D",
+          "mercado": "Asistencias",
+          "lado": "OVER",
+          "linea": 17.0,
+          "proyeccion": 17.28,
+          "edge": 0.0,
+          "minutos": 19.8,
+          "usage_delta": 1.1,
+          "fga": 11.1,
+          "pot_ast": 29.7,
+          "dvp": "NO DISPONIBLE"
+        },
+        {
+          "jugador": "Bo Horvat",
+          "posicion": "C",
+          "mercado": "Puntos",
+          "lado": "OVER",
+          "linea": 26.0,
+          "proyeccion": 26.25,
+          "edge": 0.0,
+          "minutos": 19.8,
+          "usage_delta": 1.1,
+          "fga": 19.4,
+          "pot_ast": 11.7,
+          "dvp": "NO DISPONIBLE"
+        },
+        {
+          "jugador": "Simon Holmstrom",
+          "posicion": "RW",
+          "mercado": "Goles",
+          "lado": "OVER",
+          "linea": 11.0,
+          "proyeccion": 11.1,
+          "edge": 0.0,
+          "minutos": 19.8,
+          "usage_delta": 1.1,
+          "fga": 7.2,
+          "pot_ast": 5.0,
+          "dvp": "NO DISPONIBLE"
+        }
+      ],
+      "analisis_equipo": "Proyección de 3 pts (31.9% prob. victoria) a un ritmo de 61.2 posesiones. Con 1 baja(s) (Ryan Pulock), el volumen ofensivo se concentra en Matthew Schaefer.",
+      "matchup_ventaja": "UNDERDOG (31.9%): Necesita ritmo alto y acierto exterior para sorprender a Carolina Hurricanes.",
+      "win_prob": 31.9
     },
     {
       "equipo": "San Jose Sharks",
       "liga": "NHL",
       "rival": "Los Angeles Kings",
       "condicion": "LOCAL",
+      "record": "14-18-3",
       "pace": 61.2,
       "puntos_proy": 3,
       "off_rtg": 0.0,
       "def_rtg": 0.0,
       "bajas": [],
-      "beneficiados": [],
-      "win_prob": 46.9,
+      "beneficiados": [
+        {
+          "jugador": "Macklin Celebrini",
+          "posicion": "C",
+          "mercado": "Goles",
+          "lado": "UNDER",
+          "linea": 15.0,
+          "proyeccion": 14.97,
+          "edge": 0.0,
+          "minutos": 19.2,
+          "usage_delta": 0.0,
+          "fga": 9.8,
+          "pot_ast": 6.8,
+          "dvp": "NO DISPONIBLE"
+        },
+        {
+          "jugador": "Macklin Celebrini",
+          "posicion": "C",
+          "mercado": "Puntos",
+          "lado": "UNDER",
+          "linea": 45.0,
+          "proyeccion": 44.92,
+          "edge": 0.0,
+          "minutos": 19.2,
+          "usage_delta": 0.0,
+          "fga": 33.2,
+          "pot_ast": 20.2,
+          "dvp": "NO DISPONIBLE"
+        },
+        {
+          "jugador": "Macklin Celebrini",
+          "posicion": "C",
+          "mercado": "Asistencias",
+          "lado": "UNDER",
+          "linea": 30.0,
+          "proyeccion": 29.98,
+          "edge": 0.0,
+          "minutos": 19.2,
+          "usage_delta": 0.0,
+          "fga": 19.5,
+          "pot_ast": 51.6,
+          "dvp": "NO DISPONIBLE"
+        }
+      ],
       "analisis_equipo": "Plantilla completa sin ausencias críticas. Proyección ofensiva de 3 pts frente a 4 permitidos estimados contra Los Angeles Kings (Pace 61.2).",
-      "matchup_ventaja": "UNDERDOG (46.9%): Necesita ritmo alto y acierto exterior para sorprender a Los Angeles Kings."
+      "matchup_ventaja": "UNDERDOG (46.9%): Necesita ritmo alto y acierto exterior para sorprender a Los Angeles Kings.",
+      "win_prob": 46.9
     },
     {
       "equipo": "Los Angeles Kings",
       "liga": "NHL",
       "rival": "San Jose Sharks",
       "condicion": "VISITA",
+      "record": "13-13-2",
       "pace": 61.2,
       "puntos_proy": 4,
       "off_rtg": 0.0,
       "def_rtg": 0.0,
       "bajas": [],
-      "beneficiados": [],
-      "win_prob": 53.1,
+      "beneficiados": [
+        {
+          "jugador": "Artemi Panarin",
+          "posicion": "LW",
+          "mercado": "Goles",
+          "lado": "UNDER",
+          "linea": 12.0,
+          "proyeccion": 11.97,
+          "edge": 0.0,
+          "minutos": 19.2,
+          "usage_delta": 0.0,
+          "fga": 7.8,
+          "pot_ast": 5.4,
+          "dvp": "NO DISPONIBLE"
+        },
+        {
+          "jugador": "Artemi Panarin",
+          "posicion": "LW",
+          "mercado": "Asistencias",
+          "lado": "UNDER",
+          "linea": 18.0,
+          "proyeccion": 17.94,
+          "edge": 0.0,
+          "minutos": 19.2,
+          "usage_delta": 0.0,
+          "fga": 11.7,
+          "pot_ast": 30.9,
+          "dvp": "NO DISPONIBLE"
+        },
+        {
+          "jugador": "Artemi Panarin",
+          "posicion": "LW",
+          "mercado": "Puntos",
+          "lado": "OVER",
+          "linea": 30.0,
+          "proyeccion": 30.09,
+          "edge": 0.0,
+          "minutos": 19.2,
+          "usage_delta": 0.0,
+          "fga": 22.3,
+          "pot_ast": 13.5,
+          "dvp": "NO DISPONIBLE"
+        }
+      ],
       "analisis_equipo": "Plantilla completa sin ausencias críticas. Proyección ofensiva de 4 pts frente a 3 permitidos estimados contra San Jose Sharks (Pace 61.2).",
-      "matchup_ventaja": "DUELO PAREJO (53.1%): Se define en eficiencia de cierre y rebotes defensivos."
+      "matchup_ventaja": "DUELO PAREJO (53.1%): Se define en eficiencia de cierre y rebotes defensivos.",
+      "win_prob": 53.1
     }
   ]
 }
