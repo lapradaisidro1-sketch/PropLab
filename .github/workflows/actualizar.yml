@@ -25,6 +25,7 @@ jobs:
         env:
           PROPLINE_API_KEY: ${{ secrets.PROPLINE_API_KEY }}
         run: |
+          set -e
           python3 actualizar.py
           python3 motor_simulacion.py
           python3 picks.py
