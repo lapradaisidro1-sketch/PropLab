@@ -12,8 +12,8 @@
       "visitante_abbr": "SA",
       "marcador_local": 108,
       "marcador_visitante": 107,
-      "prob_local": 51.9,
-      "prob_visitante": 48.1,
+      "prob_local": 52.3,
+      "prob_visitante": 47.7,
       "ml_local": 112,
       "ml_visitante": -133,
       "bookmaker": "Draft Kings",
@@ -38,7 +38,10 @@
           "equipo": "San Antonio Spurs"
         }
       ],
-      "impacto": "10k Sims: Boston Celtics gana 51.9% · Ritmo (Pace): 95.2 · Total Proy: 213.7 (Línea: 213.5) · Bajas: 0 local / 3 visita."
+      "impacto": "Marcador Sim 10k: San Antonio Spurs 107 - Boston Celtics 108 · Total Proy: 213.7 (Línea 213.5) · Pace: 95.2",
+      "blowout_pct": 34.7,
+      "alerta_ritmo": "ALERTA BLOWOUT (34.7%): Riesgo de descanso en 4Q para titulares de Boston Celtics.",
+      "ventaja_tactica": "A quién le va mejor: Boston Celtics (52.3% prob. victoria, margen +1). San Antonio Spurs llega mermado sin Luke Kornet, Tobias Harris, Keldon Johnson, lo que debilita su segunda unidad y defensa."
     },
     {
       "id": "401892905",
@@ -66,7 +69,10 @@
           "equipo": "Detroit Red Wings"
         }
       ],
-      "impacto": "10k Sims: Detroit Red Wings gana 50.9% · Ritmo (Pace): 61.2 · Total Proy: 5.5 (Línea: 5.5) · Bajas: 1 local / 0 visita."
+      "impacto": "Marcador Sim 10k: New York Rangers 3 - Detroit Red Wings 4 · Total Proy: 5.5 (Línea 5.5) · Pace: 61.2",
+      "blowout_pct": 21.9,
+      "alerta_ritmo": "PROYECCIÓN TOTAL 5.5 vs Línea 5.5 · Riesgo margen amplio: 21.9%.",
+      "ventaja_tactica": "A quién le va mejor: Detroit Red Wings (50.9% prob. victoria, margen +1). Aun sin Michael Rasmussen, Detroit Red Wings mantiene mayor profundidad y eficiencia neta."
     },
     {
       "id": "401892906",
@@ -78,8 +84,8 @@
       "visitante_abbr": "CGY",
       "marcador_local": 4,
       "marcador_visitante": 3,
-      "prob_local": 58.9,
-      "prob_visitante": 41.1,
+      "prob_local": 59.1,
+      "prob_visitante": 40.9,
       "ml_local": -205,
       "ml_visitante": 170,
       "bookmaker": "Draft Kings",
@@ -94,7 +100,10 @@
           "equipo": "Philadelphia Flyers"
         }
       ],
-      "impacto": "10k Sims: Philadelphia Flyers gana 58.9% · Ritmo (Pace): 61.2 · Total Proy: 5.5 (Línea: 5.5) · Bajas: 1 local / 0 visita."
+      "impacto": "Marcador Sim 10k: Calgary Flames 3 - Philadelphia Flyers 4 · Total Proy: 5.5 (Línea 5.5) · Pace: 61.2",
+      "blowout_pct": 22.6,
+      "alerta_ritmo": "PROYECCIÓN TOTAL 5.5 vs Línea 5.5 · Riesgo margen amplio: 22.6%.",
+      "ventaja_tactica": "A quién le va mejor: Philadelphia Flyers (59.1% prob. victoria, margen +1). Aun sin Porter Martone, Philadelphia Flyers mantiene mayor profundidad y eficiencia neta."
     },
     {
       "id": "401892907",
@@ -106,8 +115,8 @@
       "visitante_abbr": "NYI",
       "marcador_local": 4,
       "marcador_visitante": 3,
-      "prob_local": 68.7,
-      "prob_visitante": 31.3,
+      "prob_local": 69.6,
+      "prob_visitante": 30.4,
       "ml_local": -395,
       "ml_visitante": 310,
       "bookmaker": "Draft Kings",
@@ -122,7 +131,10 @@
           "equipo": "New York Islanders"
         }
       ],
-      "impacto": "10k Sims: Carolina Hurricanes gana 68.7% · Ritmo (Pace): 61.2 · Total Proy: 6.5 (Línea: 6.5) · Bajas: 0 local / 1 visita."
+      "impacto": "Marcador Sim 10k: New York Islanders 3 - Carolina Hurricanes 4 · Total Proy: 6.5 (Línea 6.5) · Pace: 61.2",
+      "blowout_pct": 28.0,
+      "alerta_ritmo": "PROYECCIÓN TOTAL 6.5 vs Línea 6.5 · Riesgo margen amplio: 28.0%.",
+      "ventaja_tactica": "A quién le va mejor: Carolina Hurricanes (69.6% prob. victoria, margen +1). New York Islanders llega mermado sin Ryan Pulock, lo que debilita su segunda unidad y defensa."
     },
     {
       "id": "401892908",
@@ -134,8 +146,8 @@
       "visitante_abbr": "LA",
       "marcador_local": 3,
       "marcador_visitante": 4,
-      "prob_local": 47.0,
-      "prob_visitante": 53.0,
+      "prob_local": 46.9,
+      "prob_visitante": 53.1,
       "ml_local": 114,
       "ml_visitante": -135,
       "bookmaker": "Draft Kings",
@@ -144,7 +156,10 @@
       "total_linea": 6.5,
       "spread": "LA -135",
       "bajas": [],
-      "impacto": "10k Sims: Los Angeles Kings gana 53.0% · Ritmo (Pace): 61.2 · Total Proy: 6.5 (Línea: 6.5) · Bajas: 0 local / 0 visita."
+      "impacto": "Marcador Sim 10k: Los Angeles Kings 4 - San Jose Sharks 3 · Total Proy: 6.5 (Línea 6.5) · Pace: 61.2",
+      "blowout_pct": 22.4,
+      "alerta_ritmo": "PROYECCIÓN TOTAL 6.5 vs Línea 6.5 · Riesgo margen amplio: 22.4%.",
+      "ventaja_tactica": "A quién le va mejor: Los Angeles Kings (53.1% prob. victoria, margen +1). Ambas plantillas llegan sin bajas mayores; el factor localía y eficiencia ofensiva inclinan la balanza a Los Angeles Kings."
     }
   ],
   "props": [],
