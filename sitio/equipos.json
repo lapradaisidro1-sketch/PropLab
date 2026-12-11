@@ -212,9 +212,9 @@
           "dvp": "NO DISPONIBLE"
         }
       ],
-      "analisis_equipo": "Proyección de 4 pts (50.9% prob. victoria) a un ritmo de 61.2 posesiones. Con 1 baja(s) (Michael Rasmussen), el volumen ofensivo se concentra en Lucas Raymond.",
-      "matchup_ventaja": "DUELO PAREJO (50.9%): Se define en eficiencia de cierre y rebotes defensivos.",
-      "win_prob": 50.9
+      "analisis_equipo": "Proyección de 4 pts (51.1% prob. victoria) a un ritmo de 61.2 posesiones. Con 1 baja(s) (Michael Rasmussen), el volumen ofensivo se concentra en Lucas Raymond.",
+      "matchup_ventaja": "DUELO PAREJO (51.1%): Se define en eficiencia de cierre y rebotes defensivos.",
+      "win_prob": 51.1
     },
     {
       "equipo": "New York Rangers",
@@ -272,8 +272,8 @@
         }
       ],
       "analisis_equipo": "Plantilla completa sin ausencias críticas. Proyección ofensiva de 3 pts frente a 4 permitidos estimados contra Detroit Red Wings (Pace 61.2).",
-      "matchup_ventaja": "DUELO PAREJO (49.1%): Se define en eficiencia de cierre y rebotes defensivos.",
-      "win_prob": 49.1
+      "matchup_ventaja": "DUELO PAREJO (48.9%): Se define en eficiencia de cierre y rebotes defensivos.",
+      "win_prob": 48.9
     },
     {
       "equipo": "Philadelphia Flyers",
@@ -413,7 +413,7 @@
       "bajas": [
         {
           "jugador": "Nikolaj Ehlers",
-          "estado": "DAY-TO-DAY",
+          "estado": "OUT",
           "equipo": "Carolina Hurricanes",
           "posicion": "LW"
         }
