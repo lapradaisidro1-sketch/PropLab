@@ -1,0 +1,189 @@
+{
+  "fecha_mst": "11/12/2026",
+  "equipos": [
+    {
+      "equipo": "Boston Celtics",
+      "liga": "NBA",
+      "rival": "San Antonio Spurs",
+      "condicion": "LOCAL",
+      "pace": 95.2,
+      "puntos_proy": 108,
+      "off_rtg": 114.5,
+      "def_rtg": 112.5,
+      "bajas": [],
+      "beneficiados": [],
+      "win_prob": 52.3,
+      "analisis_equipo": "Plantilla completa sin ausencias críticas. Proyección ofensiva de 108 pts frente a 107 permitidos estimados contra San Antonio Spurs (Pace 95.2).",
+      "matchup_ventaja": "DUELO PAREJO (52.3%): Se define en eficiencia de cierre y rebotes defensivos."
+    },
+    {
+      "equipo": "San Antonio Spurs",
+      "liga": "NBA",
+      "rival": "Boston Celtics",
+      "condicion": "VISITA",
+      "pace": 95.2,
+      "puntos_proy": 107,
+      "off_rtg": 114.5,
+      "def_rtg": 112.5,
+      "bajas": [
+        {
+          "jugador": "Luke Kornet",
+          "estado": "OUT",
+          "equipo": "San Antonio Spurs"
+        },
+        {
+          "jugador": "Tobias Harris",
+          "estado": "OUT",
+          "equipo": "San Antonio Spurs"
+        },
+        {
+          "jugador": "Keldon Johnson",
+          "estado": "OUT",
+          "equipo": "San Antonio Spurs"
+        }
+      ],
+      "beneficiados": [],
+      "win_prob": 47.7,
+      "analisis_equipo": "Proyección de 107 pts (47.7% prob. victoria) a un ritmo de 95.2 posesiones. Con 3 baja(s) (Luke Kornet, Tobias Harris, Keldon Johnson), el volumen ofensivo se concentra en la rotación titular.",
+      "matchup_ventaja": "UNDERDOG (47.7%): Necesita ritmo alto y acierto exterior para sorprender a Boston Celtics."
+    },
+    {
+      "equipo": "Detroit Red Wings",
+      "liga": "NHL",
+      "rival": "New York Rangers",
+      "condicion": "LOCAL",
+      "pace": 61.2,
+      "puntos_proy": 4,
+      "off_rtg": 0.0,
+      "def_rtg": 0.0,
+      "bajas": [
+        {
+          "jugador": "Michael Rasmussen",
+          "estado": "OUT",
+          "equipo": "Detroit Red Wings"
+        }
+      ],
+      "beneficiados": [],
+      "win_prob": 50.9,
+      "analisis_equipo": "Proyección de 4 pts (50.9% prob. victoria) a un ritmo de 61.2 posesiones. Con 1 baja(s) (Michael Rasmussen), el volumen ofensivo se concentra en la rotación titular.",
+      "matchup_ventaja": "DUELO PAREJO (50.9%): Se define en eficiencia de cierre y rebotes defensivos."
+    },
+    {
+      "equipo": "New York Rangers",
+      "liga": "NHL",
+      "rival": "Detroit Red Wings",
+      "condicion": "VISITA",
+      "pace": 61.2,
+      "puntos_proy": 3,
+      "off_rtg": 0.0,
+      "def_rtg": 0.0,
+      "bajas": [],
+      "beneficiados": [],
+      "win_prob": 49.1,
+      "analisis_equipo": "Plantilla completa sin ausencias críticas. Proyección ofensiva de 3 pts frente a 4 permitidos estimados contra Detroit Red Wings (Pace 61.2).",
+      "matchup_ventaja": "DUELO PAREJO (49.1%): Se define en eficiencia de cierre y rebotes defensivos."
+    },
+    {
+      "equipo": "Philadelphia Flyers",
+      "liga": "NHL",
+      "rival": "Calgary Flames",
+      "condicion": "LOCAL",
+      "pace": 61.2,
+      "puntos_proy": 4,
+      "off_rtg": 0.0,
+      "def_rtg": 0.0,
+      "bajas": [
+        {
+          "jugador": "Porter Martone",
+          "estado": "OUT",
+          "equipo": "Philadelphia Flyers"
+        }
+      ],
+      "beneficiados": [],
+      "win_prob": 59.1,
+      "analisis_equipo": "Proyección de 4 pts (59.1% prob. victoria) a un ritmo de 61.2 posesiones. Con 1 baja(s) (Porter Martone), el volumen ofensivo se concentra en la rotación titular.",
+      "matchup_ventaja": "VENTAJA CLARA (59.1%): Superioridad en eficiencia neta y ritmo ante Calgary Flames."
+    },
+    {
+      "equipo": "Calgary Flames",
+      "liga": "NHL",
+      "rival": "Philadelphia Flyers",
+      "condicion": "VISITA",
+      "pace": 61.2,
+      "puntos_proy": 3,
+      "off_rtg": 0.0,
+      "def_rtg": 0.0,
+      "bajas": [],
+      "beneficiados": [],
+      "win_prob": 40.9,
+      "analisis_equipo": "Plantilla completa sin ausencias críticas. Proyección ofensiva de 3 pts frente a 4 permitidos estimados contra Philadelphia Flyers (Pace 61.2).",
+      "matchup_ventaja": "UNDERDOG (40.9%): Necesita ritmo alto y acierto exterior para sorprender a Philadelphia Flyers."
+    },
+    {
+      "equipo": "Carolina Hurricanes",
+      "liga": "NHL",
+      "rival": "New York Islanders",
+      "condicion": "LOCAL",
+      "pace": 61.2,
+      "puntos_proy": 4,
+      "off_rtg": 0.0,
+      "def_rtg": 0.0,
+      "bajas": [],
+      "beneficiados": [],
+      "win_prob": 69.6,
+      "analisis_equipo": "Plantilla completa sin ausencias críticas. Proyección ofensiva de 4 pts frente a 3 permitidos estimados contra New York Islanders (Pace 61.2).",
+      "matchup_ventaja": "VENTAJA CLARA (69.6%): Superioridad en eficiencia neta y ritmo ante New York Islanders."
+    },
+    {
+      "equipo": "New York Islanders",
+      "liga": "NHL",
+      "rival": "Carolina Hurricanes",
+      "condicion": "VISITA",
+      "pace": 61.2,
+      "puntos_proy": 3,
+      "off_rtg": 0.0,
+      "def_rtg": 0.0,
+      "bajas": [
+        {
+          "jugador": "Ryan Pulock",
+          "estado": "OUT",
+          "equipo": "New York Islanders"
+        }
+      ],
+      "beneficiados": [],
+      "win_prob": 30.4,
+      "analisis_equipo": "Proyección de 3 pts (30.4% prob. victoria) a un ritmo de 61.2 posesiones. Con 1 baja(s) (Ryan Pulock), el volumen ofensivo se concentra en la rotación titular.",
+      "matchup_ventaja": "UNDERDOG (30.4%): Necesita ritmo alto y acierto exterior para sorprender a Carolina Hurricanes."
+    },
+    {
+      "equipo": "San Jose Sharks",
+      "liga": "NHL",
+      "rival": "Los Angeles Kings",
+      "condicion": "LOCAL",
+      "pace": 61.2,
+      "puntos_proy": 3,
+      "off_rtg": 0.0,
+      "def_rtg": 0.0,
+      "bajas": [],
+      "beneficiados": [],
+      "win_prob": 46.9,
+      "analisis_equipo": "Plantilla completa sin ausencias críticas. Proyección ofensiva de 3 pts frente a 4 permitidos estimados contra Los Angeles Kings (Pace 61.2).",
+      "matchup_ventaja": "UNDERDOG (46.9%): Necesita ritmo alto y acierto exterior para sorprender a Los Angeles Kings."
+    },
+    {
+      "equipo": "Los Angeles Kings",
+      "liga": "NHL",
+      "rival": "San Jose Sharks",
+      "condicion": "VISITA",
+      "pace": 61.2,
+      "puntos_proy": 4,
+      "off_rtg": 0.0,
+      "def_rtg": 0.0,
+      "bajas": [],
+      "beneficiados": [],
+      "win_prob": 53.1,
+      "analisis_equipo": "Plantilla completa sin ausencias críticas. Proyección ofensiva de 4 pts frente a 3 permitidos estimados contra San Jose Sharks (Pace 61.2).",
+      "matchup_ventaja": "DUELO PAREJO (53.1%): Se define en eficiencia de cierre y rebotes defensivos."
+    }
+  ]
+}

@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PropLab · Análisis Profundo de Equipos, Bajas y Jugadores Hoy (MST)</title>
+  <style>
+:root {
+  --bg: #0b0f17;
+  --bg-card: #131a26;
+  --bg-card-2: #192233;
+  --border: #263248;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --accent: #10b981;
+  --accent-soft: rgba(16, 185, 129, 0.14);
+  --blue: #3b82f6;
+  --blue-soft: rgba(59, 130, 246, 0.14);
+  --amber: #f59e0b;
+  --amber-soft: rgba(245, 158, 11, 0.14);
+  --red: #ef4444;
+  --red-soft: rgba(239, 68, 68, 0.14);
+  --purple: #a855f7;
+  --purple-soft: rgba(168, 85, 247, 0.14);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+}
+body.light {
+  --bg: #f4f6fa;
+  --bg-card: #ffffff;
+  --bg-card-2: #f8fafc;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --accent: #059669;
+  --accent-soft: rgba(5, 150, 105, 0.12);
+  --blue: #2563eb;
+  --blue-soft: rgba(37, 99, 235, 0.12);
+  --amber: #d97706;
+  --amber-soft: rgba(217, 119, 6, 0.12);
+  --red: #dc2626;
+  --red-soft: rgba(220, 38, 38, 0.12);
+  --purple: #7e22ce;
+  --purple-soft: rgba(126, 34, 206, 0.12);
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.48;
+  padding-bottom: 96px;
+  transition: background 0.2s, color 0.2s;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 16px;
+}
+.topbar-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-logo {
+  background: linear-gradient(135deg, #10b981, #3b82f6);
+  color: #fff;
+  font-weight: 800;
+  font-size: 14px;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+.brand-title { font-weight: 800; font-size: 17px; }
+.brand-sub { font-size: 11px; color: var(--text-muted); }
+.nav-links { display: flex; align-items: center; gap: 6px; overflow-x: auto; }
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.nav-links a.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+.theme-btn {
+  background: var(--bg-card-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.container { max-width: 1220px; margin: 0 auto; padding: 16px; }
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.kpi-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow);
+}
+.kpi-label { font-size: 11px; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.5px; }
+.kpi-val { font-size: 21px; font-weight: 800; margin-top: 2px; }
+.kpi-sub { font-size: 11px; color: var(--accent); margin-top: 2px; }
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 22px 0 12px;
+}
+.section-head h2 { font-size: 18px; font-weight: 800; }
+.pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill {
+  background: var(--bg-card);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pill.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 14px;
+}
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 15px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.badge { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; }
+.badge-nba { background: rgba(249, 115, 22, 0.16); color: #fb923c; }
+.badge-nhl { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
+.badge-nfl { background: var(--purple-soft); color: #c084fc; }
+.badge-edge { background: var(--accent-soft); color: var(--accent); }
+.badge-over { background: var(--accent-soft); color: var(--accent); }
+.badge-under { background: var(--amber-soft); color: var(--amber); }
+.badge-out { background: var(--red-soft); color: var(--red); }
+.badge-book { background: var(--blue-soft); color: var(--blue); }
+.badge-dvp { background: var(--purple-soft); color: #c084fc; }
+.player-name { font-size: 16px; font-weight: 800; }
+.matchup-txt { font-size: 12px; color: var(--text-muted); }
+.metrics-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  background: var(--bg-card-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px;
+  text-align: center;
+}
+.metrics-row-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  background: var(--bg-card-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 7px;
+  text-align: center;
+}
+.m-lbl { font-size: 10px; color: var(--text-muted); text-transform: uppercase; }
+.m-val { font-size: 13px; font-weight: 800; margin-top: 1px; }
+.reason-box {
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-card-2);
+  border-left: 3px solid var(--accent);
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+.risk-box {
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--bg-card-2);
+  border-left: 3px solid var(--amber);
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+.btn-add {
+  width: 100%;
+  padding: 9px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg-card-2);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+.btn-add.added { background: var(--accent); color: #fff; border-color: var(--accent); }
+.score-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-card-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+.team-col { display: flex; flex-direction: column; gap: 2px; }
+.team-name { font-weight: 800; font-size: 15px; }
+.team-prob { font-size: 11px; color: var(--text-muted); }
+.score-num { font-size: 22px; font-weight: 900; color: var(--accent); }
+.filter-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+.input-ctrl {
+  width: 100%;
+  background: var(--bg-card-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+.table-wrap {
+  overflow-x: auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+th { font-size: 11px; text-transform: uppercase; color: var(--text-muted); background: var(--bg-card-2); }
+.boleto-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--bg-card);
+  border-top: 2px solid var(--accent);
+  padding: 10px 16px;
+  z-index: 60;
+  box-shadow: 0 -6px 20px rgba(0,0,0,0.35);
+}
+.boleto-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.empty-msg {
+  background: var(--bg-card);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-logo">PROPLAB</span>
+        <div>
+          <div class="brand-title">Análisis Táctico de Equipos</div>
+          <div class="brand-sub">Fecha MST: 11/12/2026 · Pace, Bajas, Usage Rate, FGA y Matchups</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="picks.html">Top 10 &amp; Juegos</a>
+        <a href="index.html">Todos los Jugadores &amp; Boleto</a>
+        <a href="equipos.html" class="active">Análisis Equipos</a>
+        <button id="themeBtn" class="theme-btn" onclick="toggleTheme()">Modo Claro</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="section-head">
+      <h2>Análisis Completo por Equipo Hoy (MST)</h2>
+      <div class="pill-group" id="eqLigaPills">
+        <button class="pill active" data-liga="TODOS" onclick="setEqLiga('TODOS')">TODOS</button>
+        <button class="pill" data-liga="NBA" onclick="setEqLiga('NBA')">NBA</button>
+        <button class="pill" data-liga="NHL" onclick="setEqLiga('NHL')">NHL</button>
+        <button class="pill" data-liga="NFL" onclick="setEqLiga('NFL')">NFL</button>
+      </div>
+    </div>
+    <section class="grid-cards" id="equiposGrid"></section>
+  </main>
+
+  <script id="proplab-data" type="application/json">{"fecha_mst": "11/12/2026", "actualizado_mst": "11/12/2026 14:20 MST", "partidos": [{"id": "401909456", "liga": "NBA", "hora_mst": "6:00 PM MST", "local": "Boston Celtics", "visitante": "San Antonio Spurs", "local_abbr": "BOS", "visitante_abbr": "SA", "marcador_local": 108, "marcador_visitante": 107, "prob_local": 52.3, "prob_visitante": 47.7, "ml_local": 112, "ml_visitante": -133, "bookmaker": "Draft Kings", "pace": 95.2, "total_proyectado": 213.7, "total_linea": 213.5, "spread": "SA -2.5", "bajas": [{"jugador": "Luke Kornet", "estado": "OUT", "equipo": "San Antonio Spurs"}, {"jugador": "Tobias Harris", "estado": "OUT", "equipo": "San Antonio Spurs"}, {"jugador": "Keldon Johnson", "estado": "OUT", "equipo": "San Antonio Spurs"}], "impacto": "Marcador Sim 10k: San Antonio Spurs 107 - Boston Celtics 108 · Total Proy: 213.7 (Línea 213.5) · Pace: 95.2", "blowout_pct": 34.7, "alerta_ritmo": "ALERTA BLOWOUT (34.7%): Riesgo de descanso en 4Q para titulares de Boston Celtics.", "ventaja_tactica": "A quién le va mejor: Boston Celtics (52.3% prob. victoria, margen +1). San Antonio Spurs llega mermado sin Luke Kornet, Tobias Harris, Keldon Johnson, lo que debilita su segunda unidad y defensa.", "analisis_partido": "NBA · Predicción PropLab 107-108 (213.7 puntos). Base: total de mercado 213.5 y moneyline; ritmo estimado 95.2 posesiones. Boston Celtics tiene 52.3% de probabilidad simulada y el margen previsto es 1 puntos. Riesgo de paliza: 34.7%. Récords: San Antonio Spurs N/D vs Boston Celtics N/D. Spread publicado: SA -2.5.", "mercado_total_label": "Puntos totales", "marcador_predicho": "107-108", "prediccion_total": 213.7, "prediccion_goles": null, "analisis_bajas": "Bajas reportadas: Luke Kornet (OUT), Tobias Harris (OUT), Keldon Johnson (OUT)", "modelo_metodo": "Monte Carlo 10,000 escenarios; usa moneyline/total de mercado disponibles y ajustes simples por bajas. No sustituye métricas avanzadas verificadas de eficiencia, porteros o clima."}, {"id": "401892905", "liga": "NHL", "hora_mst": "5:00 PM MST", "local": "Detroit Red Wings", "visitante": "New York Rangers", "local_abbr": "DET", "visitante_abbr": "NYR", "marcador_local": 4, "marcador_visitante": 3, "prob_local": 50.9, "prob_visitante": 49.1, "ml_local": -130, "ml_visitante": 110, "bookmaker": "Draft Kings", "pace": 61.2, "total_proyectado": 5.5, "total_linea": 5.5, "spread": "DET -130", "bajas": [{"jugador": "Michael Rasmussen", "estado": "OUT", "equipo": "Detroit Red Wings"}], "impacto": "Marcador Sim 10k: New York Rangers 3 - Detroit Red Wings 4 · Total Proy: 5.5 (Línea 5.5) · Pace: 61.2", "blowout_pct": 21.9, "alerta_ritmo": "PROYECCIÓN TOTAL 5.5 vs Línea 5.5 · Riesgo margen amplio: 21.9%.", "ventaja_tactica": "A quién le va mejor: Detroit Red Wings (50.9% prob. victoria, margen +1). Aun sin Michael Rasmussen, Detroit Red Wings mantiene mayor profundidad y eficiencia neta.", "analisis_partido": "NHL · Predicción PropLab 3-4 (5.5 goles). El entorno apunta a anotación moderada/baja; Detroit Red Wings tiene 50.9% de probabilidad simulada. Total de mercado: 5.5; moneyline New York Rangers +110 / Detroit Red Wings -130. Récords: New York Rangers N/D vs Detroit Red Wings N/D. Spread publicado: DET -130.", "mercado_total_label": "Goles totales", "marcador_predicho": "3-4", "prediccion_total": 5.5, "prediccion_goles": 5.5, "analisis_bajas": "Bajas reportadas: Michael Rasmussen (OUT)", "modelo_metodo": "Monte Carlo 10,000 escenarios; usa moneyline/total de mercado disponibles y ajustes simples por bajas. No sustituye métricas avanzadas verificadas de eficiencia, porteros o clima."}, {"id": "401892906", "liga": "NHL", "hora_mst": "5:00 PM MST", "local": "Philadelphia Flyers", "visitante": "Calgary Flames", "local_abbr": "PHI", "visitante_abbr": "CGY", "marcador_local": 4, "marcador_visitante": 3, "prob_local": 59.1, "prob_visitante": 40.9, "ml_local": -205, "ml_visitante": 170, "bookmaker": "Draft Kings", "pace": 61.2, "total_proyectado": 5.5, "total_linea": 5.5, "spread": "PHI -205", "bajas": [{"jugador": "Porter Martone", "estado": "OUT", "equipo": "Philadelphia Flyers"}], "impacto": "Marcador Sim 10k: Calgary Flames 3 - Philadelphia Flyers 4 · Total Proy: 5.5 (Línea 5.5) · Pace: 61.2", "blowout_pct": 22.6, "alerta_ritmo": "PROYECCIÓN TOTAL 5.5 vs Línea 5.5 · Riesgo margen amplio: 22.6%.", "ventaja_tactica": "A quién le va mejor: Philadelphia Flyers (59.1% prob. victoria, margen +1). Aun sin Porter Martone, Philadelphia Flyers mantiene mayor profundidad y eficiencia neta.", "analisis_partido": "NHL · Predicción PropLab 3-4 (5.5 goles). El entorno apunta a anotación moderada/baja; Philadelphia Flyers tiene 59.1% de probabilidad simulada. Total de mercado: 5.5; moneyline Calgary Flames +170 / Philadelphia Flyers -205. Récords: Calgary Flames N/D vs Philadelphia Flyers N/D. Spread publicado: PHI -205.", "mercado_total_label": "Goles totales", "marcador_predicho": "3-4", "prediccion_total": 5.5, "prediccion_goles": 5.5, "analisis_bajas": "Bajas reportadas: Porter Martone (OUT)", "modelo_metodo": "Monte Carlo 10,000 escenarios; usa moneyline/total de mercado disponibles y ajustes simples por bajas. No sustituye métricas avanzadas verificadas de eficiencia, porteros o clima."}, {"id": "401892907", "liga": "NHL", "hora_mst": "5:00 PM MST", "local": "Carolina Hurricanes", "visitante": "New York Islanders", "local_abbr": "CAR", "visitante_abbr": "NYI", "marcador_local": 4, "marcador_visitante": 3, "prob_local": 69.6, "prob_visitante": 30.4, "ml_local": -395, "ml_visitante": 310, "bookmaker": "Draft Kings", "pace": 61.2, "total_proyectado": 6.5, "total_linea": 6.5, "spread": "CAR -395", "bajas": [{"jugador": "Ryan Pulock", "estado": "OUT", "equipo": "New York Islanders"}], "impacto": "Marcador Sim 10k: New York Islanders 3 - Carolina Hurricanes 4 · Total Proy: 6.5 (Línea 6.5) · Pace: 61.2", "blowout_pct": 28.0, "alerta_ritmo": "PROYECCIÓN TOTAL 6.5 vs Línea 6.5 · Riesgo margen amplio: 28.0%.", "ventaja_tactica": "A quién le va mejor: Carolina Hurricanes (69.6% prob. victoria, margen +1). New York Islanders llega mermado sin Ryan Pulock, lo que debilita su segunda unidad y defensa.", "analisis_partido": "NHL · Predicción PropLab 3-4 (6.5 goles). El entorno apunta a anotación alta; Carolina Hurricanes tiene 69.6% de probabilidad simulada. Total de mercado: 6.5; moneyline New York Islanders +310 / Carolina Hurricanes -395. Récords: New York Islanders N/D vs Carolina Hurricanes N/D. Spread publicado: CAR -395.", "mercado_total_label": "Goles totales", "marcador_predicho": "3-4", "prediccion_total": 6.5, "prediccion_goles": 6.5, "analisis_bajas": "Bajas reportadas: Ryan Pulock (OUT)", "modelo_metodo": "Monte Carlo 10,000 escenarios; usa moneyline/total de mercado disponibles y ajustes simples por bajas. No sustituye métricas avanzadas verificadas de eficiencia, porteros o clima."}, {"id": "401892908", "liga": "NHL", "hora_mst": "8:00 PM MST", "local": "San Jose Sharks", "visitante": "Los Angeles Kings", "local_abbr": "SJ", "visitante_abbr": "LA", "marcador_local": 3, "marcador_visitante": 4, "prob_local": 46.9, "prob_visitante": 53.1, "ml_local": 114, "ml_visitante": -135, "bookmaker": "Draft Kings", "pace": 61.2, "total_proyectado": 6.5, "total_linea": 6.5, "spread": "LA -135", "bajas": [], "impacto": "Marcador Sim 10k: Los Angeles Kings 4 - San Jose Sharks 3 · Total Proy: 6.5 (Línea 6.5) · Pace: 61.2", "blowout_pct": 22.4, "alerta_ritmo": "PROYECCIÓN TOTAL 6.5 vs Línea 6.5 · Riesgo margen amplio: 22.4%.", "ventaja_tactica": "A quién le va mejor: Los Angeles Kings (53.1% prob. victoria, margen +1). Ambas plantillas llegan sin bajas mayores; el factor localía y eficiencia ofensiva inclinan la balanza a Los Angeles Kings.", "analisis_partido": "NHL · Predicción PropLab 4-3 (6.5 goles). El entorno apunta a anotación alta; Los Angeles Kings tiene 53.1% de probabilidad simulada. Total de mercado: 6.5; moneyline Los Angeles Kings -135 / San Jose Sharks +114. Récords: Los Angeles Kings N/D vs San Jose Sharks N/D. Spread publicado: LA -135.", "mercado_total_label": "Goles totales", "marcador_predicho": "4-3", "prediccion_total": 6.5, "prediccion_goles": 6.5, "analisis_bajas": "No hay bajas relevantes registradas en el feed consultado.", "modelo_metodo": "Monte Carlo 10,000 escenarios; usa moneyline/total de mercado disponibles y ajustes simples por bajas. No sustituye métricas avanzadas verificadas de eficiencia, porteros o clima."}], "props": [], "top10": [], "equipos": [{"equipo": "Boston Celtics", "liga": "NBA", "rival": "San Antonio Spurs", "condicion": "LOCAL", "pace": 95.2, "puntos_proy": 108, "off_rtg": 114.5, "def_rtg": 112.5, "bajas": [], "beneficiados": [], "win_prob": 52.3, "analisis_equipo": "Plantilla completa sin ausencias críticas. Proyección ofensiva de 108 pts frente a 107 permitidos estimados contra San Antonio Spurs (Pace 95.2).", "matchup_ventaja": "DUELO PAREJO (52.3%): Se define en eficiencia de cierre y rebotes defensivos."}, {"equipo": "San Antonio Spurs", "liga": "NBA", "rival": "Boston Celtics", "condicion": "VISITA", "pace": 95.2, "puntos_proy": 107, "off_rtg": 114.5, "def_rtg": 112.5, "bajas": [{"jugador": "Luke Kornet", "estado": "OUT", "equipo": "San Antonio Spurs"}, {"jugador": "Tobias Harris", "estado": "OUT", "equipo": "San Antonio Spurs"}, {"jugador": "Keldon Johnson", "estado": "OUT", "equipo": "San Antonio Spurs"}], "beneficiados": [], "win_prob": 47.7, "analisis_equipo": "Proyección de 107 pts (47.7% prob. victoria) a un ritmo de 95.2 posesiones. Con 3 baja(s) (Luke Kornet, Tobias Harris, Keldon Johnson), el volumen ofensivo se concentra en la rotación titular.", "matchup_ventaja": "UNDERDOG (47.7%): Necesita ritmo alto y acierto exterior para sorprender a Boston Celtics."}, {"equipo": "Detroit Red Wings", "liga": "NHL", "rival": "New York Rangers", "condicion": "LOCAL", "pace": 61.2, "puntos_proy": 4, "off_rtg": 0.0, "def_rtg": 0.0, "bajas": [{"jugador": "Michael Rasmussen", "estado": "OUT", "equipo": "Detroit Red Wings"}], "beneficiados": [], "win_prob": 50.9, "analisis_equipo": "Proyección de 4 pts (50.9% prob. victoria) a un ritmo de 61.2 posesiones. Con 1 baja(s) (Michael Rasmussen), el volumen ofensivo se concentra en la rotación titular.", "matchup_ventaja": "DUELO PAREJO (50.9%): Se define en eficiencia de cierre y rebotes defensivos."}, {"equipo": "New York Rangers", "liga": "NHL", "rival": "Detroit Red Wings", "condicion": "VISITA", "pace": 61.2, "puntos_proy": 3, "off_rtg": 0.0, "def_rtg": 0.0, "bajas": [], "beneficiados": [], "win_prob": 49.1, "analisis_equipo": "Plantilla completa sin ausencias críticas. Proyección ofensiva de 3 pts frente a 4 permitidos estimados contra Detroit Red Wings (Pace 61.2).", "matchup_ventaja": "DUELO PAREJO (49.1%): Se define en eficiencia de cierre y rebotes defensivos."}, {"equipo": "Philadelphia Flyers", "liga": "NHL", "rival": "Calgary Flames", "condicion": "LOCAL", "pace": 61.2, "puntos_proy": 4, "off_rtg": 0.0, "def_rtg": 0.0, "bajas": [{"jugador": "Porter Martone", "estado": "OUT", "equipo": "Philadelphia Flyers"}], "beneficiados": [], "win_prob": 59.1, "analisis_equipo": "Proyección de 4 pts (59.1% prob. victoria) a un ritmo de 61.2 posesiones. Con 1 baja(s) (Porter Martone), el volumen ofensivo se concentra en la rotación titular.", "matchup_ventaja": "VENTAJA CLARA (59.1%): Superioridad en eficiencia neta y ritmo ante Calgary Flames."}, {"equipo": "Calgary Flames", "liga": "NHL", "rival": "Philadelphia Flyers", "condicion": "VISITA", "pace": 61.2, "puntos_proy": 3, "off_rtg": 0.0, "def_rtg": 0.0, "bajas": [], "beneficiados": [], "win_prob": 40.9, "analisis_equipo": "Plantilla completa sin ausencias críticas. Proyección ofensiva de 3 pts frente a 4 permitidos estimados contra Philadelphia Flyers (Pace 61.2).", "matchup_ventaja": "UNDERDOG (40.9%): Necesita ritmo alto y acierto exterior para sorprender a Philadelphia Flyers."}, {"equipo": "Carolina Hurricanes", "liga": "NHL", "rival": "New York Islanders", "condicion": "LOCAL", "pace": 61.2, "puntos_proy": 4, "off_rtg": 0.0, "def_rtg": 0.0, "bajas": [], "beneficiados": [], "win_prob": 69.6, "analisis_equipo": "Plantilla completa sin ausencias críticas. Proyección ofensiva de 4 pts frente a 3 permitidos estimados contra New York Islanders (Pace 61.2).", "matchup_ventaja": "VENTAJA CLARA (69.6%): Superioridad en eficiencia neta y ritmo ante New York Islanders."}, {"equipo": "New York Islanders", "liga": "NHL", "rival": "Carolina Hurricanes", "condicion": "VISITA", "pace": 61.2, "puntos_proy": 3, "off_rtg": 0.0, "def_rtg": 0.0, "bajas": [{"jugador": "Ryan Pulock", "estado": "OUT", "equipo": "New York Islanders"}], "beneficiados": [], "win_prob": 30.4, "analisis_equipo": "Proyección de 3 pts (30.4% prob. victoria) a un ritmo de 61.2 posesiones. Con 1 baja(s) (Ryan Pulock), el volumen ofensivo se concentra en la rotación titular.", "matchup_ventaja": "UNDERDOG (30.4%): Necesita ritmo alto y acierto exterior para sorprender a Carolina Hurricanes."}, {"equipo": "San Jose Sharks", "liga": "NHL", "rival": "Los Angeles Kings", "condicion": "LOCAL", "pace": 61.2, "puntos_proy": 3, "off_rtg": 0.0, "def_rtg": 0.0, "bajas": [], "beneficiados": [], "win_prob": 46.9, "analisis_equipo": "Plantilla completa sin ausencias críticas. Proyección ofensiva de 3 pts frente a 4 permitidos estimados contra Los Angeles Kings (Pace 61.2).", "matchup_ventaja": "UNDERDOG (46.9%): Necesita ritmo alto y acierto exterior para sorprender a Los Angeles Kings."}, {"equipo": "Los Angeles Kings", "liga": "NHL", "rival": "San Jose Sharks", "condicion": "VISITA", "pace": 61.2, "puntos_proy": 4, "off_rtg": 0.0, "def_rtg": 0.0, "bajas": [], "beneficiados": [], "win_prob": 53.1, "analisis_equipo": "Plantilla completa sin ausencias críticas. Proyección ofensiva de 4 pts frente a 3 permitidos estimados contra San Jose Sharks (Pace 61.2).", "matchup_ventaja": "DUELO PAREJO (53.1%): Se define en eficiencia de cierre y rebotes defensivos."}], "historial": [{"id": "11/12/2026_De'Aaron Fox_Puntos_OVER", "fecha": "11/12/2026", "liga": "NBA", "jugador": "De'Aaron Fox", "partido": "BOS @ SA", "mercado": "Puntos", "lado": "OVER", "linea": 20.5, "proyeccion": 20.5, "momio": -110, "edge": -0.38, "probabilidad": 52.0, "resultado_real": null, "estado": "PENDIENTE"}, {"id": "11/12/2026_De'Aaron Fox_Rebotes_OVER", "fecha": "11/12/2026", "liga": "NBA", "jugador": "De'Aaron Fox", "partido": "BOS @ SA", "mercado": "Rebotes", "lado": "OVER", "linea": 6.5, "proyeccion": 6.5, "momio": -110, "edge": -0.38, "probabilidad": 52.0, "resultado_real": null, "estado": "PENDIENTE"}, {"id": "11/12/2026_Bo Horvat_Tiros a Portería_OVER", "fecha": "11/12/2026", "liga": "NHL", "jugador": "Bo Horvat", "partido": "CAR @ NYI", "mercado": "Tiros a Portería", "lado": "OVER", "linea": 2.5, "proyeccion": 2.5, "momio": -110, "edge": -0.38, "probabilidad": 52.0, "resultado_real": null, "estado": "PENDIENTE"}, {"id": "11/12/2026_Vladimir Tarasenko_Tiros a Portería_OVER", "fecha": "11/12/2026", "liga": "NHL", "jugador": "Vladimir Tarasenko", "partido": "DET @ NYR", "mercado": "Tiros a Portería", "lado": "OVER", "linea": 3.5, "proyeccion": 3.5, "momio": -110, "edge": -0.38, "probabilidad": 52.0, "resultado_real": null, "estado": "PENDIENTE"}, {"id": "11/12/2026_Casey Cizikas_Tiros a Portería_OVER", "fecha": "11/12/2026", "liga": "NHL", "jugador": "Casey Cizikas", "partido": "CAR @ NYI", "mercado": "Tiros a Portería", "lado": "OVER", "linea": 3.5, "proyeccion": 3.5, "momio": -110, "edge": -0.38, "probabilidad": 52.0, "resultado_real": null, "estado": "PENDIENTE"}]}</script>
+  <script>
+    
+function initTheme() {
+  const saved = localStorage.getItem('proplab_theme');
+  if (saved === 'light') document.body.classList.add('light');
+  updateThemeBtn();
+}
+function toggleTheme() {
+  document.body.classList.toggle('light');
+  localStorage.setItem('proplab_theme', document.body.classList.contains('light') ? 'light' : 'dark');
+  updateThemeBtn();
+}
+function updateThemeBtn() {
+  const btn = document.getElementById('themeBtn');
+  if (btn) btn.textContent = document.body.classList.contains('light') ? 'Modo Oscuro' : 'Modo Claro';
+}
+function getBoleto() {
+  try { return JSON.parse(localStorage.getItem('proplab_boleto') || '[]'); }
+  catch (e) { return []; }
+}
+function saveBoleto(arr) {
+  localStorage.setItem('proplab_boleto', JSON.stringify(arr));
+  renderBoletoBar();
+}
+function togglePickBoleto(pickObj) {
+  const list = getBoleto();
+  const idx = list.findIndex(x => x.id === pickObj.id);
+  if (idx >= 0) list.splice(idx, 1);
+  else list.push(pickObj);
+  saveBoleto(list);
+  if (typeof renderAll === 'function') renderAll();
+}
+function americanToDecimal(odds) {
+  const o = Number(odds) || -110;
+  return o > 0 ? (o / 100) + 1 : (100 / Math.abs(o)) + 1;
+}
+function decimalToAmerican(dec) {
+  if (dec <= 1.01) return -10000;
+  if (dec >= 2.0) return '+' + Math.round((dec - 1) * 100);
+  return Math.round(-100 / (dec - 1));
+}
+function renderBoletoBar() {
+  const bar = document.getElementById('boletoBar');
+  if (!bar) return;
+  const list = getBoleto();
+  if (list.length === 0) { bar.style.display = 'none'; return; }
+  bar.style.display = 'block';
+  let decTotal = 1, probTotal = 1;
+  list.forEach(item => {
+    decTotal *= americanToDecimal(item.momio);
+    probTotal *= ((Number(item.probabilidad) || 55) / 100);
+  });
+  const amTotal = decimalToAmerican(decTotal);
+  const stake = Number((document.getElementById('stakeInput') || {}).value || 200);
+  const payout = (stake * decTotal).toFixed(2);
+  const summaryEl = document.getElementById('boletoSummary');
+  if (summaryEl) {
+    summaryEl.innerHTML = '<strong>Mi Boleto (' + list.length + ' legs)</strong> · Momio Parlay: <span style="color:var(--accent);font-weight:800">' + amTotal + '</span> · Prob. Sim: <strong>' + (probTotal * 100).toFixed(1) + '%</strong> · Cobro est. ($' + stake + ' MXN): <strong style="color:var(--accent)">$' + payout + '</strong>';
+  }
+}
+function leagueBadge(liga) {
+  const l = (liga || 'NBA').toUpperCase();
+  const cls = l === 'NHL' ? 'badge-nhl' : (l === 'NFL' ? 'badge-nfl' : 'badge-nba');
+  return '<span class="badge ' + cls + '">' + l + '</span>';
+}
+function formatOdds(o) {
+  const n = Number(o) || -110;
+  return n > 0 ? '+' + n : '' + n;
+}
+function buildPropCard(p, rankIdx) {
+  const boleto = getBoleto();
+  const added = boleto.some(x => x.id === p.id);
+  const sideCls = p.lado === 'OVER' ? 'badge-over' : 'badge-under';
+  const dataStr = encodeURIComponent(JSON.stringify(p));
+  const rankHtml = (typeof rankIdx === 'number')
+    ? '<span class="badge" style="background:var(--blue-soft);color:var(--blue)">#' + (rankIdx + 1) + '</span>'
+    : '';
+  const posHtml = p.posicion ? ' <span class="badge badge-book">' + p.posicion + '</span>' : '';
+
+  return '<article class="card">' +
+    '<div class="card-top">' +
+      '<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">' +
+        rankHtml + leagueBadge(p.liga) + posHtml +
+        '<span class="badge badge-book">' + (p.bookmaker || 'Book') + '</span>' +
+      '</div>' +
+      '<span class="badge ' + (p.es_momio_real ? 'badge-edge' : 'badge-book') + '">' + (p.es_momio_real ? 'EDGE ' + (p.edge >= 0 ? '+' : '') + p.edge + '%' : 'SIN CUOTA REAL') + ' · Prob ' + p.probabilidad + '%</span>' +
+    '</div>' +
+    '<div>' +
+      '<div class="player-name">' + p.jugador + '</div>' +
+      '<div class="matchup-txt">' + p.partido + ' · <strong>' + p.mercado + '</strong> · <span style="color:#c084fc">' + (p.dvp_label || '') + '</span></div>' +
+    '</div>' +
+    '<div class="metrics-row">' +
+      '<div><div class="m-lbl">Recomendación</div><div class="m-val"><span class="badge ' + sideCls + '">' + p.lado + ' ' + p.linea + '</span></div></div>' +
+      '<div><div class="m-lbl">Proy. 10k Sims</div><div class="m-val" style="color:var(--accent)">' + p.proyeccion + '</div></div>' +
+      '<div><div class="m-lbl">Momio Pick</div><div class="m-val">' + formatOdds(p.momio) + '</div></div>' +
+    '</div>' +
+    '<div class="metrics-row-4">' +
+      '<div><div class="m-lbl">Prom. L5</div><div class="m-val">' + (p.l5_avg || '-') + '</div></div>' +
+      '<div><div class="m-lbl">Hit L10</div><div class="m-val">' + (p.hit_l10 || 60) + '%</div></div>' +
+      '<div><div class="m-lbl">Min / USG</div><div class="m-val">' + (p.minutos || '-') + 'm / +' + (p.usage_delta || 0) + '%</div></div>' +
+      '<div><div class="m-lbl">Kelly 1/4</div><div class="m-val" style="color:var(--accent)">' + (p.kelly || 0) + '%</div></div>' +
+    '</div>' +
+    '<div class="reason-box">' + (p.tesis || p.razon || '') + '</div>' +
+    '<div class="risk-box">' + (p.fuente_linea || '') + ' · ' + (p.riesgo || '') + '</div>' +
+    '<button class="btn-add ' + (added ? 'added' : '') + '" onclick="togglePickBoleto(JSON.parse(decodeURIComponent(\'' + dataStr + '\')))">' +
+      (added ? 'En Mi Boleto ✓' : '+ Agregar a Mi Boleto') +
+    '</button>' +
+  '</article>';
+}
+
+    const DB = JSON.parse(document.getElementById('proplab-data').textContent);
+    let eqLiga = 'TODOS';
+
+    function setEqLiga(l) {
+      eqLiga = l;
+      document.querySelectorAll('#eqLigaPills .pill').forEach(b => b.classList.toggle('active', b.dataset.liga === l));
+      renderEquipos();
+    }
+
+    function renderEquipos() {
+      const grid = document.getElementById('equiposGrid');
+      let teams = DB.equipos || [];
+      if (eqLiga !== 'TODOS') teams = teams.filter(t => t.liga === eqLiga);
+      if (teams.length === 0) {
+        grid.innerHTML = '<div class="empty-msg">No hay datos de equipos disponibles para hoy (MST).</div>';
+        return;
+      }
+
+      grid.innerHTML = teams.map(t => {
+        const bajasHtml = (t.bajas && t.bajas.length > 0)
+          ? t.bajas.map(b => '<span class="badge badge-out" style="margin:2px 4px 2px 0;display:inline-block">' + (b.jugador || 'Baja') + ' (' + (b.estado || 'OUT') + ')</span>').join('')
+          : '<span style="font-size:12px;color:var(--text-muted)">Plantilla completa / sin bajas clave</span>';
+
+        const benefHtml = (t.beneficiados && t.beneficiados.length > 0)
+          ? t.beneficiados.map(p => {
+              const extra = [];
+              if (p.posicion) extra.push(p.posicion);
+              if (p.minutos) extra.push('Min: ' + p.minutos);
+              if (p.usage_delta) extra.push('USG: +' + p.usage_delta + '%');
+              if (p.fga) extra.push('FGA: ' + p.fga);
+              if (p.pot_ast) extra.push('PotAst: ' + p.pot_ast);
+              const sideBadge = p.lado ? '<span class="badge ' + (p.lado === 'OVER' ? 'badge-over' : 'badge-under') + '">' + p.lado + ' ' + p.linea + '</span> ' : '';
+              return '<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 9px;background:var(--bg-card-2);border-radius:7px;font-size:12px;margin-top:5px;gap:6px">' +
+                '<div><strong>' + p.jugador + '</strong><br><span class="matchup-txt">' + extra.join(' · ') + '</span></div>' +
+                '<div style="text-align:right">' + sideBadge + '<span class="badge badge-edge">' + p.mercado + ': ' + p.proyeccion + '</span></div>' +
+              '</div>';
+            }).join('')
+          : '<div class="matchup-txt" style="margin-top:4px">Sin ajustes individuales destacados</div>';
+
+        return '<article class="card">' +
+          '<div class="card-top">' +
+            '<div style="display:flex;gap:6px;align-items:center">' + leagueBadge(t.liga) + (t.record ? '<span class="badge badge-book">' + t.record + '</span>' : '') + '</div>' +
+            '<span class="matchup-txt">' + t.condicion + ' vs <strong>' + (t.rival || 'Rival') + '</strong></span>' +
+          '</div>' +
+          '<div class="player-name">' + t.equipo + '</div>' +
+          '<div class="metrics-row-4">' +
+            '<div><div class="m-lbl">Pts Proy.</div><div class="m-val" style="color:var(--accent)">' + (t.puntos_proy || '-') + '</div></div>' +
+            '<div><div class="m-lbl">Prob. Win</div><div class="m-val">' + (t.win_prob || 50) + '%</div></div>' +
+            '<div><div class="m-lbl">Pace</div><div class="m-val">' + (t.pace || '-') + '</div></div>' +
+            '<div><div class="m-lbl">Off/Def</div><div class="m-val">' + (t.off_rtg || '-') + '/' + (t.def_rtg || '-') + '</div></div>' +
+          '</div>' +
+          '<div class="reason-box">' + (t.analisis_equipo || '') + '</div>' +
+          '<div class="risk-box">' + (t.matchup_ventaja || '') + '</div>' +
+          '<div><div class="m-lbl" style="margin-bottom:4px">Bajas &amp; Estado Médico</div>' + bajasHtml + '</div>' +
+          '<div><div class="m-lbl">Jugadores Activos, Redistribución &amp; Recomendaciones</div>' + benefHtml + '</div>' +
+        '</article>';
+      }).join('');
+    }
+
+    initTheme();
+    renderEquipos();
+  </script>
+</body>
+</html>

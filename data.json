@@ -1,0 +1,267 @@
+{
+  "fecha_mst": "11/12/2026",
+  "actualizado_mst": "11/12/2026 13:48 MST",
+  "partidos": [
+    {
+      "id": "401909456",
+      "liga": "NBA",
+      "hora_mst": "6:00 PM MST",
+      "local": "Boston Celtics",
+      "visitante": "San Antonio Spurs",
+      "local_abbr": "BOS",
+      "visitante_abbr": "SA",
+      "marcador_local": 108,
+      "marcador_visitante": 107,
+      "prob_local": 52.3,
+      "prob_visitante": 47.7,
+      "ml_local": 112,
+      "ml_visitante": -133,
+      "bookmaker": "Draft Kings",
+      "pace": 95.2,
+      "total_proyectado": 213.7,
+      "total_linea": 213.5,
+      "spread": "SA -2.5",
+      "bajas": [
+        {
+          "jugador": "Luke Kornet",
+          "estado": "OUT",
+          "equipo": "San Antonio Spurs"
+        },
+        {
+          "jugador": "Tobias Harris",
+          "estado": "OUT",
+          "equipo": "San Antonio Spurs"
+        },
+        {
+          "jugador": "Keldon Johnson",
+          "estado": "OUT",
+          "equipo": "San Antonio Spurs"
+        }
+      ],
+      "impacto": "Marcador Sim 10k: San Antonio Spurs 107 - Boston Celtics 108 · Total Proy: 213.7 (Línea 213.5) · Pace: 95.2",
+      "blowout_pct": 34.7,
+      "alerta_ritmo": "ALERTA BLOWOUT (34.7%): Riesgo de descanso en 4Q para titulares de Boston Celtics.",
+      "ventaja_tactica": "A quién le va mejor: Boston Celtics (52.3% prob. victoria, margen +1). San Antonio Spurs llega mermado sin Luke Kornet, Tobias Harris, Keldon Johnson, lo que debilita su segunda unidad y defensa.",
+      "analisis_partido": "NBA · Predicción PropLab 107-108 (213.7 puntos). Base: total de mercado 213.5 y moneyline; ritmo estimado 95.2 posesiones. Boston Celtics tiene 52.3% de probabilidad simulada y el margen previsto es 1 puntos. Riesgo de paliza: 34.7%. Récords: San Antonio Spurs N/D vs Boston Celtics N/D. Spread publicado: SA -2.5.",
+      "mercado_total_label": "Puntos totales",
+      "marcador_predicho": "107-108",
+      "prediccion_total": 213.7,
+      "prediccion_goles": null,
+      "analisis_bajas": "Bajas reportadas: Luke Kornet (OUT), Tobias Harris (OUT), Keldon Johnson (OUT)",
+      "modelo_metodo": "Monte Carlo 10,000 escenarios; usa moneyline/total de mercado disponibles y ajustes simples por bajas. No sustituye métricas avanzadas verificadas de eficiencia, porteros o clima."
+    },
+    {
+      "id": "401892905",
+      "liga": "NHL",
+      "hora_mst": "5:00 PM MST",
+      "local": "Detroit Red Wings",
+      "visitante": "New York Rangers",
+      "local_abbr": "DET",
+      "visitante_abbr": "NYR",
+      "marcador_local": 4,
+      "marcador_visitante": 3,
+      "prob_local": 50.9,
+      "prob_visitante": 49.1,
+      "ml_local": -130,
+      "ml_visitante": 110,
+      "bookmaker": "Draft Kings",
+      "pace": 61.2,
+      "total_proyectado": 5.5,
+      "total_linea": 5.5,
+      "spread": "DET -130",
+      "bajas": [
+        {
+          "jugador": "Michael Rasmussen",
+          "estado": "OUT",
+          "equipo": "Detroit Red Wings"
+        }
+      ],
+      "impacto": "Marcador Sim 10k: New York Rangers 3 - Detroit Red Wings 4 · Total Proy: 5.5 (Línea 5.5) · Pace: 61.2",
+      "blowout_pct": 21.9,
+      "alerta_ritmo": "PROYECCIÓN TOTAL 5.5 vs Línea 5.5 · Riesgo margen amplio: 21.9%.",
+      "ventaja_tactica": "A quién le va mejor: Detroit Red Wings (50.9% prob. victoria, margen +1). Aun sin Michael Rasmussen, Detroit Red Wings mantiene mayor profundidad y eficiencia neta.",
+      "analisis_partido": "NHL · Predicción PropLab 3-4 (5.5 goles). El entorno apunta a anotación moderada/baja; Detroit Red Wings tiene 50.9% de probabilidad simulada. Total de mercado: 5.5; moneyline New York Rangers +110 / Detroit Red Wings -130. Récords: New York Rangers N/D vs Detroit Red Wings N/D. Spread publicado: DET -130.",
+      "mercado_total_label": "Goles totales",
+      "marcador_predicho": "3-4",
+      "prediccion_total": 5.5,
+      "prediccion_goles": 5.5,
+      "analisis_bajas": "Bajas reportadas: Michael Rasmussen (OUT)",
+      "modelo_metodo": "Monte Carlo 10,000 escenarios; usa moneyline/total de mercado disponibles y ajustes simples por bajas. No sustituye métricas avanzadas verificadas de eficiencia, porteros o clima."
+    },
+    {
+      "id": "401892906",
+      "liga": "NHL",
+      "hora_mst": "5:00 PM MST",
+      "local": "Philadelphia Flyers",
+      "visitante": "Calgary Flames",
+      "local_abbr": "PHI",
+      "visitante_abbr": "CGY",
+      "marcador_local": 4,
+      "marcador_visitante": 3,
+      "prob_local": 59.1,
+      "prob_visitante": 40.9,
+      "ml_local": -205,
+      "ml_visitante": 170,
+      "bookmaker": "Draft Kings",
+      "pace": 61.2,
+      "total_proyectado": 5.5,
+      "total_linea": 5.5,
+      "spread": "PHI -205",
+      "bajas": [
+        {
+          "jugador": "Porter Martone",
+          "estado": "OUT",
+          "equipo": "Philadelphia Flyers"
+        }
+      ],
+      "impacto": "Marcador Sim 10k: Calgary Flames 3 - Philadelphia Flyers 4 · Total Proy: 5.5 (Línea 5.5) · Pace: 61.2",
+      "blowout_pct": 22.6,
+      "alerta_ritmo": "PROYECCIÓN TOTAL 5.5 vs Línea 5.5 · Riesgo margen amplio: 22.6%.",
+      "ventaja_tactica": "A quién le va mejor: Philadelphia Flyers (59.1% prob. victoria, margen +1). Aun sin Porter Martone, Philadelphia Flyers mantiene mayor profundidad y eficiencia neta.",
+      "analisis_partido": "NHL · Predicción PropLab 3-4 (5.5 goles). El entorno apunta a anotación moderada/baja; Philadelphia Flyers tiene 59.1% de probabilidad simulada. Total de mercado: 5.5; moneyline Calgary Flames +170 / Philadelphia Flyers -205. Récords: Calgary Flames N/D vs Philadelphia Flyers N/D. Spread publicado: PHI -205.",
+      "mercado_total_label": "Goles totales",
+      "marcador_predicho": "3-4",
+      "prediccion_total": 5.5,
+      "prediccion_goles": 5.5,
+      "analisis_bajas": "Bajas reportadas: Porter Martone (OUT)",
+      "modelo_metodo": "Monte Carlo 10,000 escenarios; usa moneyline/total de mercado disponibles y ajustes simples por bajas. No sustituye métricas avanzadas verificadas de eficiencia, porteros o clima."
+    },
+    {
+      "id": "401892907",
+      "liga": "NHL",
+      "hora_mst": "5:00 PM MST",
+      "local": "Carolina Hurricanes",
+      "visitante": "New York Islanders",
+      "local_abbr": "CAR",
+      "visitante_abbr": "NYI",
+      "marcador_local": 4,
+      "marcador_visitante": 3,
+      "prob_local": 69.6,
+      "prob_visitante": 30.4,
+      "ml_local": -395,
+      "ml_visitante": 310,
+      "bookmaker": "Draft Kings",
+      "pace": 61.2,
+      "total_proyectado": 6.5,
+      "total_linea": 6.5,
+      "spread": "CAR -395",
+      "bajas": [
+        {
+          "jugador": "Ryan Pulock",
+          "estado": "OUT",
+          "equipo": "New York Islanders"
+        }
+      ],
+      "impacto": "Marcador Sim 10k: New York Islanders 3 - Carolina Hurricanes 4 · Total Proy: 6.5 (Línea 6.5) · Pace: 61.2",
+      "blowout_pct": 28.0,
+      "alerta_ritmo": "PROYECCIÓN TOTAL 6.5 vs Línea 6.5 · Riesgo margen amplio: 28.0%.",
+      "ventaja_tactica": "A quién le va mejor: Carolina Hurricanes (69.6% prob. victoria, margen +1). New York Islanders llega mermado sin Ryan Pulock, lo que debilita su segunda unidad y defensa.",
+      "analisis_partido": "NHL · Predicción PropLab 3-4 (6.5 goles). El entorno apunta a anotación alta; Carolina Hurricanes tiene 69.6% de probabilidad simulada. Total de mercado: 6.5; moneyline New York Islanders +310 / Carolina Hurricanes -395. Récords: New York Islanders N/D vs Carolina Hurricanes N/D. Spread publicado: CAR -395.",
+      "mercado_total_label": "Goles totales",
+      "marcador_predicho": "3-4",
+      "prediccion_total": 6.5,
+      "prediccion_goles": 6.5,
+      "analisis_bajas": "Bajas reportadas: Ryan Pulock (OUT)",
+      "modelo_metodo": "Monte Carlo 10,000 escenarios; usa moneyline/total de mercado disponibles y ajustes simples por bajas. No sustituye métricas avanzadas verificadas de eficiencia, porteros o clima."
+    },
+    {
+      "id": "401892908",
+      "liga": "NHL",
+      "hora_mst": "8:00 PM MST",
+      "local": "San Jose Sharks",
+      "visitante": "Los Angeles Kings",
+      "local_abbr": "SJ",
+      "visitante_abbr": "LA",
+      "marcador_local": 3,
+      "marcador_visitante": 4,
+      "prob_local": 46.9,
+      "prob_visitante": 53.1,
+      "ml_local": 114,
+      "ml_visitante": -135,
+      "bookmaker": "Draft Kings",
+      "pace": 61.2,
+      "total_proyectado": 6.5,
+      "total_linea": 6.5,
+      "spread": "LA -135",
+      "bajas": [],
+      "impacto": "Marcador Sim 10k: Los Angeles Kings 4 - San Jose Sharks 3 · Total Proy: 6.5 (Línea 6.5) · Pace: 61.2",
+      "blowout_pct": 22.4,
+      "alerta_ritmo": "PROYECCIÓN TOTAL 6.5 vs Línea 6.5 · Riesgo margen amplio: 22.4%.",
+      "ventaja_tactica": "A quién le va mejor: Los Angeles Kings (53.1% prob. victoria, margen +1). Ambas plantillas llegan sin bajas mayores; el factor localía y eficiencia ofensiva inclinan la balanza a Los Angeles Kings.",
+      "analisis_partido": "NHL · Predicción PropLab 4-3 (6.5 goles). El entorno apunta a anotación alta; Los Angeles Kings tiene 53.1% de probabilidad simulada. Total de mercado: 6.5; moneyline Los Angeles Kings -135 / San Jose Sharks +114. Récords: Los Angeles Kings N/D vs San Jose Sharks N/D. Spread publicado: LA -135.",
+      "mercado_total_label": "Goles totales",
+      "marcador_predicho": "4-3",
+      "prediccion_total": 6.5,
+      "prediccion_goles": 6.5,
+      "analisis_bajas": "No hay bajas relevantes registradas en el feed consultado.",
+      "modelo_metodo": "Monte Carlo 10,000 escenarios; usa moneyline/total de mercado disponibles y ajustes simples por bajas. No sustituye métricas avanzadas verificadas de eficiencia, porteros o clima."
+    }
+  ],
+  "props": [],
+  "box_scores": {
+    "Jayson Tatum": {
+      "pointsPerGame": 26.31818199157715,
+      "assistsPerGame": 6.681818008422852,
+      "rating": 43.984092712402344
+    },
+    "Neemias Queta": {
+      "reboundsPerGame": 7.26086950302124
+    },
+    "Victor Wembanyama": {
+      "pointsPerGame": 31.565217971801758,
+      "reboundsPerGame": 12.260869979858398,
+      "rating": 57.971736907958984
+    },
+    "Stephon Castle": {
+      "assistsPerGame": 6.416666507720947
+    },
+    "Lucas Raymond": {
+      "goals": 11.0,
+      "assists": 16.0,
+      "points": 27.0
+    },
+    "Alexis Lafreniere": {
+      "goals": 11.0
+    },
+    "Adam Fox": {
+      "assists": 29.0,
+      "points": 31.0
+    },
+    "Matvei Michkov": {
+      "goals": 14.0,
+      "points": 24.0
+    },
+    "Jamie Drysdale": {
+      "assists": 15.0
+    },
+    "Joel Farabee": {
+      "goals": 11.0,
+      "assists": 16.0,
+      "points": 27.0
+    },
+    "Sebastian Aho": {
+      "goals": 16.0,
+      "assists": 25.0,
+      "points": 41.0
+    },
+    "Simon Holmstrom": {
+      "goals": 11.0
+    },
+    "Matthew Schaefer": {
+      "assists": 17.0
+    },
+    "Bo Horvat": {
+      "points": 26.0
+    },
+    "Macklin Celebrini": {
+      "goals": 15.0,
+      "assists": 30.0,
+      "points": 45.0
+    },
+    "Artemi Panarin": {
+      "goals": 12.0,
+      "assists": 18.0,
+      "points": 30.0
+    }
+  }
+}
