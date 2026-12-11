@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PropLab · Top 10 Picks, Juegos Hoy e Historial (MST)</title>
+  <style>
+:root {
+  --bg: #0b0f17;
+  --bg-card: #131a26;
+  --bg-card-2: #192233;
+  --border: #263248;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --accent: #10b981;
+  --accent-soft: rgba(16, 185, 129, 0.14);
+  --blue: #3b82f6;
+  --blue-soft: rgba(59, 130, 246, 0.14);
+  --amber: #f59e0b;
+  --amber-soft: rgba(245, 158, 11, 0.14);
+  --red: #ef4444;
+  --red-soft: rgba(239, 68, 68, 0.14);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+}
+body.light {
+  --bg: #f4f6fa;
+  --bg-card: #ffffff;
+  --bg-card-2: #f8fafc;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --accent: #059669;
+  --accent-soft: rgba(5, 150, 105, 0.12);
+  --blue: #2563eb;
+  --blue-soft: rgba(37, 99, 235, 0.12);
+  --amber: #d97706;
+  --amber-soft: rgba(217, 119, 6, 0.12);
+  --red: #dc2626;
+  --red-soft: rgba(220, 38, 38, 0.12);
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.45;
+  padding-bottom: 92px;
+  transition: background 0.2s, color 0.2s;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 16px;
+}
+.topbar-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-logo {
+  background: linear-gradient(135deg, #10b981, #3b82f6);
+  color: #fff;
+  font-weight: 800;
+  font-size: 14px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  letter-spacing: 0.5px;
+}
+.brand-title { font-weight: 800; font-size: 17px; }
+.brand-sub { font-size: 11px; color: var(--text-muted); }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.nav-links a.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+.theme-btn {
+  background: var(--bg-card-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 16px;
+}
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.kpi-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow);
+}
+.kpi-label { font-size: 11px; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.5px; }
+.kpi-val { font-size: 21px; font-weight: 800; margin-top: 2px; }
+.kpi-sub { font-size: 11px; color: var(--accent); margin-top: 2px; }
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 20px 0 12px;
+}
+.section-head h2 { font-size: 18px; font-weight: 800; }
+.pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill {
+  background: var(--bg-card);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pill.active {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+}
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 12px;
+}
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.badge {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 6px;
+  letter-spacing: 0.3px;
+}
+.badge-nba { background: rgba(249, 115, 22, 0.16); color: #fb923c; }
+.badge-nhl { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
+.badge-nfl { background: rgba(168, 85, 247, 0.16); color: #c084fc; }
+.badge-edge { background: var(--accent-soft); color: var(--accent); }
+.badge-over { background: var(--accent-soft); color: var(--accent); }
+.badge-under { background: var(--amber-soft); color: var(--amber); }
+.badge-out { background: var(--red-soft); color: var(--red); }
+.player-name { font-size: 16px; font-weight: 800; }
+.matchup-txt { font-size: 12px; color: var(--text-muted); }
+.metrics-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  background: var(--bg-card-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px;
+  text-align: center;
+}
+.m-lbl { font-size: 10px; color: var(--text-muted); text-transform: uppercase; }
+.m-val { font-size: 14px; font-weight: 800; margin-top: 1px; }
+.reason-box {
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--bg-card-2);
+  border-left: 3px solid var(--accent);
+  padding: 7px 10px;
+  border-radius: 6px;
+}
+.btn-add {
+  width: 100%;
+  padding: 9px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg-card-2);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+.btn-add.added {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.score-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-card-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+.team-col { display: flex; flex-direction: column; gap: 2px; }
+.team-name { font-weight: 800; font-size: 15px; }
+.team-prob { font-size: 11px; color: var(--text-muted); }
+.score-num { font-size: 22px; font-weight: 900; color: var(--accent); }
+.filter-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+.input-ctrl {
+  width: 100%;
+  background: var(--bg-card-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+.table-wrap {
+  overflow-x: auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+th { font-size: 11px; text-transform: uppercase; color: var(--text-muted); background: var(--bg-card-2); }
+.boleto-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--bg-card);
+  border-top: 2px solid var(--accent);
+  padding: 10px 16px;
+  z-index: 60;
+  box-shadow: 0 -6px 20px rgba(0,0,0,0.35);
+}
+.boleto-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.empty-msg {
+  background: var(--bg-card);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-logo">PROPLAB</span>
+        <div>
+          <div class="brand-title">Dashboard Cuantitativo</div>
+          <div class="brand-sub">Fecha MST: 11/12/2026 · Act: 11/12/2026 13:29 MST · 10,000 Sims</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="picks.html" class="active">Top 10 &amp; Juegos</a>
+        <a href="index.html">Props &amp; Boleto</a>
+        <a href="equipos.html">Equipos Hoy</a>
+        <button id="themeBtn" class="theme-btn" onclick="toggleTheme()">Modo Claro</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <div class="section-head">
+      <h2>Top 10 Mejores Apuestas Hoy (Por Edge %)</h2>
+      <div class="pill-group" id="ligaPills">
+        <button class="pill active" data-liga="TODOS" onclick="setLiga('TODOS')">TODOS</button>
+        <button class="pill" data-liga="NBA" onclick="setLiga('NBA')">NBA</button>
+        <button class="pill" data-liga="NHL" onclick="setLiga('NHL')">NHL</button>
+        <button class="pill" data-liga="NFL" onclick="setLiga('NFL')">NFL</button>
+      </div>
+    </div>
+    <section class="grid-cards" id="top10Grid"></section>
+
+    <div class="section-head">
+      <h2>Juegos Hoy (Horario MST · Marcador Pronosticado &amp; Bajas)</h2>
+    </div>
+    <section class="grid-cards" id="juegosGrid"></section>
+
+    <div class="section-head">
+      <h2>Historial Calificado</h2>
+      <div class="pill-group" id="histPills">
+        <button class="pill active" data-est="TODOS" onclick="setHistFilter('TODOS')">Todos</button>
+        <button class="pill" data-est="GANADO" onclick="setHistFilter('GANADO')">Ganados</button>
+        <button class="pill" data-est="PERDIDO" onclick="setHistFilter('PERDIDO')">Perdidos</button>
+        <button class="pill" data-est="PENDIENTE" onclick="setHistFilter('PENDIENTE')">Pendientes</button>
+      </div>
+    </div>
+    <section class="table-wrap" id="historialWrap"></section>
+  </main>
+
+  <div class="boleto-bar" id="boletoBar" style="display:none">
+    <div class="boleto-inner">
+      <div id="boletoSummary" style="font-size:13px"></div>
+      <div style="display:flex;gap:8px">
+        <a href="index.html" class="pill active" style="text-decoration:none">Ver / Armar Parlay</a>
+        <button class="pill" onclick="saveBoleto([]);renderAll()">Limpiar</button>
+      </div>
+    </div>
+  </div>
+
+  <script id="proplab-data" type="application/json">{"fecha_mst": "11/12/2026", "actualizado_mst": "11/12/2026 13:29 MST", "partidos": [{"id": "game_0", "liga": "NBA", "hora_mst": "05:00 PM MST", "local": "{'id': '5', 'deporte': 'NHL', 'nombre': 'Detroit Red Wings', 'nombre_corto': 'Red Wings', 'abreviatura': 'DET', 'logo': 'https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/det.png', 'record': '10-20', 'racha': ['P', 'P', 'P', 'P', 'P'], 'pf_temp': 2.47, 'pc_temp': 3.17, 'pf_l5': 1.4, 'pc_l5': 4.6, 'pf_l10': 1.9, 'pc_l10': 3.1, 'over_rate_l10': 20.0, 'ats_rate_l10': 60.0, 'h2h_pf': 0.0, 'h2h_juegos': 1, 'juegos_recientes': [{'fecha': '2026-10-25T02:00Z', 'pts_favor': 1.0, 'pts_contra': 4.0, 'total': 5.0, 'margen': -3.0, 'gano': False, 'es_local': False, 'rival_id': '3'}, {'fecha': '2026-10-27T01:30Z', 'pts_favor': 4.0, 'pts_contra': 3.0, 'total': 7.0, 'margen': 1.0, 'gano': True, 'es_local': False, 'rival_id': '6'}, {'fecha': '2026-10-29T23:30Z', 'pts_favor': 4.0, 'pts_contra': 1.0, 'total': 5.0, 'margen': 3.0, 'gano': True, 'es_local': True, 'rival_id': '4'}, {'fecha': '2026-10-31T17:00Z', 'pts_favor': 4.0, 'pts_contra': 5.0, 'total': 9.0, 'margen': -1.0, 'gano': False, 'es_local': True, 'rival_id': '19'}, {'fecha': '2026-11-03T00:00Z', 'pts_favor': 5.0, 'pts_contra': 3.0, 'total': 8.0, 'margen': 2.0, 'gano': True, 'es_local': False, 'rival_id': '26'}, {'fecha': '2026-11-04T00:00Z', 'pts_favor': 2.0, 'pts_contra': 4.0, 'total': 6.0, 'margen': -2.0, 'gano': False, 'es_local': False, 'rival_id': '20'}, {'fecha': '2026-11-06T00:00Z', 'pts_favor': 1.0, 'pts_contra': 2.0, 'total': 3.0, 'margen': -1.0, 'gano': False, 'es_local': True, 'rival_id': '37'}, {'fecha': '2026-11-08T02:00Z', 'pts_favor': 0.0, 'pts_contra': 4.0, 'total': 4.0, 'margen': -4.0, 'gano': False, 'es_local': False, 'rival_id': '17'}, {'fecha': '2026-11-11T01:00Z', 'pts_favor': 2.0, 'pts_contra': 3.0, 'total': 5.0, 'margen': -1.0, 'gano': False, 'es_local': False, 'rival_id': '19'}, {'fecha': '2026-11-13T00:30Z', 'pts_favor': 4.0, 'pts_contra': 5.0, 'total': 9.0, 'margen': -1.0, 'gano': False, 'es_local': False, 'rival_id': '26'}, {'fecha': '2026-11-15T00:00Z', 'pts_favor': 2.0, 'pts_contra': 0.0, 'total': 2.0, 'margen': 2.0, 'gano': True, 'es_local': False, 'rival_id': '20'}, {'fecha': '2026-11-19T00:30Z', 'pts_favor': 1.0, 'pts_contra': 4.0, 'total': 5.0, 'margen': -3.0, 'gano': False, 'es_local': True, 'rival_id': '1'}, {'fecha': '2026-11-22T00:00Z', 'pts_favor': 2.0, 'pts_contra': 3.0, 'total': 5.0, 'margen': -1.0, 'gano': False, 'es_local': True, 'rival_id': '12'}, {'fecha': '2026-11-26T00:30Z', 'pts_favor': 5.0, 'pts_contra': 1.0, 'total': 6.0, 'margen': 4.0, 'gano': True, 'es_local': True, 'rival_id': '22'}, {'fecha': '2026-11-27T20:00Z', 'pts_favor': 2.0, 'pts_contra': 0.0, 'total': 2.0, 'margen': 2.0, 'gano': True, 'es_local': False, 'rival_id': '29'}, {'fecha': '2026-11-29T00:00Z', 'pts_favor': 2.0, 'pts_contra': 3.0, 'total': 5.0, 'margen': -1.0, 'gano': False, 'es_local': True, 'rival_id': '27'}, {'fecha': '2026-12-02T00:00Z', 'pts_favor': 1.0, 'pts_contra': 3.0, 'total': 4.0, 'margen': -2.0, 'gano': False, 'es_local': True, 'rival_id': '3'}, {'fecha': '2026-12-04T00:00Z', 'pts_favor': 0.0, 'pts_contra': 4.0, 'total': 4.0, 'margen': -4.0, 'gano': False, 'es_local': True, 'rival_id': '17'}, {'fecha': '2026-12-05T18:00Z', 'pts_favor': 3.0, 'pts_contra': 6.0, 'total': 9.0, 'margen': -3.0, 'gano': False, 'es_local': False, 'rival_id': '1'}, {'fecha': '2026-12-10T00:00Z', 'pts_favor': 1.0, 'pts_contra': 7.0, 'total': 8.0, 'margen': -6.0, 'gano': False, 'es_local': False, 'rival_id': '11'}]}", "visitante": "Visitante", "marcador_local": 0, "marcador_visitante": 0, "prob_local": 50.0, "prob_visitante": 50.0, "pace": 0.0, "total_proyectado": 0, "total_linea": 0.0, "spread": "N/D", "bajas": [], "impacto": "{'penalizacion_local': 0.0, 'penalizacion_visita': 0.0, 'boost_local': {'factor_stat': 1.0, 'delta_min': 0.0, 'delta_usg': 0.0, 'delta_fga': 0.0, 'delta_ast': 0.0, 'bajas_count': 0, 'bajas_nombres': []}, 'boost_visita': {'factor_stat': 1.0, 'delta_min': 0.0, 'delta_usg': 0.0, 'delta_fga': 0.0, 'delta_ast': 0.0, 'bajas_count': 0, 'bajas_nombres': []}, 'alertas': []}"}, {"id": "game_1", "liga": "NBA", "hora_mst": "05:00 PM MST", "local": "{'id': '15', 'deporte': 'NHL', 'nombre': 'Philadelphia Flyers', 'nombre_corto': 'Flyers', 'abreviatura': 'PHI', 'logo': 'https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/phi.png', 'record': '10-23', 'racha': ['P', 'P', 'P', 'P', 'P'], 'pf_temp': 2.55, 'pc_temp': 3.36, 'pf_l5': 1.8, 'pc_l5': 2.8, 'pf_l10': 3.1, 'pc_l10': 3.4, 'over_rate_l10': 60.0, 'ats_rate_l10': 90.0, 'h2h_pf': 3.0, 'h2h_juegos': 1, 'juegos_recientes': [{'fecha': '2026-10-27T23:00Z', 'pts_favor': 3.0, 'pts_contra': 4.0, 'total': 7.0, 'margen': -1.0, 'gano': False, 'es_local': True, 'rival_id': '29'}, {'fecha': '2026-10-28T23:30Z', 'pts_favor': 2.0, 'pts_contra': 5.0, 'total': 7.0, 'margen': -3.0, 'gano': False, 'es_local': False, 'rival_id': '23'}, {'fecha': '2026-11-01T21:00Z', 'pts_favor': 6.0, 'pts_contra': 3.0, 'total': 9.0, 'margen': 3.0, 'gano': True, 'es_local': True, 'rival_id': '129764'}, {'fecha': '2026-11-04T00:00Z', 'pts_favor': 2.0, 'pts_contra': 4.0, 'total': 6.0, 'margen': -2.0, 'gano': False, 'es_local': True, 'rival_id': '30'}, {'fecha': '2026-11-06T00:00Z', 'pts_favor': 2.0, 'pts_contra': 3.0, 'total': 5.0, 'margen': -1.0, 'gano': False, 'es_local': False, 'rival_id': '13'}, {'fecha': '2026-11-09T00:00Z', 'pts_favor': 3.0, 'pts_contra': 4.0, 'total': 7.0, 'margen': -1.0, 'gano': False, 'es_local': False, 'rival_id': '3'}, {'fecha': '2026-11-10T02:30Z', 'pts_favor': 3.0, 'pts_contra': 1.0, 'total': 4.0, 'margen': 2.0, 'gano': True, 'es_local': False, 'rival_id': '22'}, {'fecha': '2026-11-12T02:00Z', 'pts_favor': 2.0, 'pts_contra': 3.0, 'total': 5.0, 'margen': -1.0, 'gano': False, 'es_local': False, 'rival_id': '6'}, {'fecha': '2026-11-15T00:00Z', 'pts_favor': 4.0, 'pts_contra': 3.0, 'total': 7.0, 'margen': 1.0, 'gano': True, 'es_local': False, 'rival_id': '29'}, {'fecha': '2026-11-16T00:30Z', 'pts_favor': 2.0, 'pts_contra': 5.0, 'total': 7.0, 'margen': -3.0, 'gano': False, 'es_local': True, 'rival_id': '6'}, {'fecha': '2026-11-18T00:00Z', 'pts_favor': 4.0, 'pts_contra': 3.0, 'total': 7.0, 'margen': 1.0, 'gano': True, 'es_local': True, 'rival_id': '2'}, {'fecha': '2026-11-20T00:00Z', 'pts_favor': 6.0, 'pts_contra': 5.0, 'total': 11.0, 'margen': 1.0, 'gano': True, 'es_local': False, 'rival_id': '14'}, {'fecha': '2026-11-22T00:00Z', 'pts_favor': 4.0, 'pts_contra': 3.0, 'total': 7.0, 'margen': 1.0, 'gano': True, 'es_local': False, 'rival_id': '10'}, {'fecha': '2026-11-26T00:00Z', 'pts_favor': 3.0, 'pts_contra': 7.0, 'total': 10.0, 'margen': -4.0, 'gano': False, 'es_local': False, 'rival_id': '23'}, {'fecha': '2026-11-27T20:00Z', 'pts_favor': 5.0, 'pts_contra': 2.0, 'total': 7.0, 'margen': 3.0, 'gano': True, 'es_local': True, 'rival_id': '22'}, {'fecha': '2026-11-29T00:30Z', 'pts_favor': 1.0, 'pts_contra': 2.0, 'total': 3.0, 'margen': -1.0, 'gano': False, 'es_local': True, 'rival_id': '12'}, {'fecha': '2026-12-01T00:30Z', 'pts_favor': 2.0, 'pts_contra': 3.0, 'total': 5.0, 'margen': -1.0, 'gano': False, 'es_local': False, 'rival_id': '21'}, {'fecha': '2026-12-04T00:30Z', 'pts_favor': 2.0, 'pts_contra': 3.0, 'total': 5.0, 'margen': -1.0, 'gano': False, 'es_local': True, 'rival_id': '12'}, {'fecha': '2026-12-06T01:00Z', 'pts_favor': 1.0, 'pts_contra': 2.0, 'total': 3.0, 'margen': -1.0, 'gano': False, 'es_local': False, 'rival_id': '30'}, {'fecha': '2026-12-09T00:00Z', 'pts_favor': 3.0, 'pts_contra': 4.0, 'total': 7.0, 'margen': -1.0, 'gano': False, 'es_local': False, 'rival_id': '28'}]}", "visitante": "Visitante", "marcador_local": 0, "marcador_visitante": 0, "prob_local": 50.0, "prob_visitante": 50.0, "pace": 0.0, "total_proyectado": 0, "total_linea": 0.0, "spread": "N/D", "bajas": [], "impacto": "{'penalizacion_local': 0.0, 'penalizacion_visita': 0.0, 'boost_local': {'factor_stat': 1.0, 'delta_min': 0.0, 'delta_usg': 0.0, 'delta_fga': 0.0, 'delta_ast': 0.0, 'bajas_count': 0, 'bajas_nombres': []}, 'boost_visita': {'factor_stat': 1.0, 'delta_min': 0.0, 'delta_usg': 0.0, 'delta_fga': 0.0, 'delta_ast': 0.0, 'bajas_count': 0, 'bajas_nombres': []}, 'alertas': []}"}, {"id": "game_2", "liga": "NBA", "hora_mst": "05:00 PM MST", "local": "{'id': '7', 'deporte': 'NHL', 'nombre': 'Carolina Hurricanes', 'nombre_corto': 'Hurricanes', 'abreviatura': 'CAR', 'logo': 'https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/car.png', 'record': '23-7', 'racha': ['G', 'G', 'P', 'G', 'G'], 'pf_temp': 4.1, 'pc_temp': 2.13, 'pf_l5': 4.0, 'pc_l5': 1.6, 'pf_l10': 4.1, 'pc_l10': 1.8, 'over_rate_l10': 30.0, 'ats_rate_l10': 100.0, 'h2h_pf': 5.0, 'h2h_juegos': 1, 'juegos_recientes': [{'fecha': '2026-10-21T02:00Z', 'pts_favor': 6.0, 'pts_contra': 3.0, 'total': 9.0, 'margen': 3.0, 'gano': True, 'es_local': False, 'rival_id': '22'}, {'fecha': '2026-10-23T01:00Z', 'pts_favor': 5.0, 'pts_contra': 6.0, 'total': 11.0, 'margen': -1.0, 'gano': False, 'es_local': False, 'rival_id': '6'}, {'fecha': '2026-10-24T23:00Z', 'pts_favor': 4.0, 'pts_contra': 0.0, 'total': 4.0, 'margen': 4.0, 'gano': True, 'es_local': False, 'rival_id': '19'}, {'fecha': '2026-10-28T00:00Z', 'pts_favor': 2.0, 'pts_contra': 1.0, 'total': 3.0, 'margen': 1.0, 'gano': True, 'es_local': True, 'rival_id': '1'}, {'fecha': '2026-10-29T23:00Z', 'pts_favor': 3.0, 'pts_contra': 2.0, 'total': 5.0, 'margen': 1.0, 'gano': True, 'es_local': True, 'rival_id': '29'}, {'fecha': '2026-11-01T18:00Z', 'pts_favor': 7.0, 'pts_contra': 0.0, 'total': 7.0, 'margen': 7.0, 'gano': True, 'es_local': True, 'rival_id': '28'}, {'fecha': '2026-11-04T01:00Z', 'pts_favor': 1.0, 'pts_contra': 4.0, 'total': 5.0, 'margen': -3.0, 'gano': False, 'es_local': False, 'rival_id': '27'}, {'fecha': '2026-11-06T00:00Z', 'pts_favor': 5.0, 'pts_contra': 3.0, 'total': 8.0, 'margen': 2.0, 'gano': True, 'es_local': False, 'rival_id': '12'}, {'fecha': '2026-11-08T01:00Z', 'pts_favor': 9.0, 'pts_contra': 2.0, 'total': 11.0, 'margen': 7.0, 'gano': True, 'es_local': True, 'rival_id': '4'}, {'fecha': '2026-11-12T17:00Z', 'pts_favor': 4.0, 'pts_contra': 1.0, 'total': 5.0, 'margen': 3.0, 'gano': True, 'es_local': False, 'rival_id': '124292'}, {'fecha': '2026-11-14T18:00Z', 'pts_favor': 5.0, 'pts_contra': 1.0, 'total': 6.0, 'margen': 4.0, 'gano': True, 'es_local': True, 'rival_id': '124292'}, {'fecha': '2026-11-20T00:00Z', 'pts_favor': 1.0, 'pts_contra': 2.0, 'total': 3.0, 'margen': -1.0, 'gano': False, 'es_local': True, 'rival_id': '10'}, {'fecha': '2026-11-21T18:00Z', 'pts_favor': 7.0, 'pts_contra': 4.0, 'total': 11.0, 'margen': 3.0, 'gano': True, 'es_local': True, 'rival_id': '6'}, {'fecha': '2026-11-22T17:30Z', 'pts_favor': 5.0, 'pts_contra': 2.0, 'total': 7.0, 'margen': 3.0, 'gano': True, 'es_local': False, 'rival_id': '13'}, {'fecha': '2026-11-26T00:00Z', 'pts_favor': 3.0, 'pts_contra': 1.0, 'total': 4.0, 'margen': 2.0, 'gano': True, 'es_local': False, 'rival_id': '20'}, {'fecha': '2026-11-29T00:00Z', 'pts_favor': 3.0, 'pts_contra': 2.0, 'total': 5.0, 'margen': 1.0, 'gano': True, 'es_local': True, 'rival_id': '14'}, {'fecha': '2026-12-01T00:00Z', 'pts_favor': 5.0, 'pts_contra': 0.0, 'total': 5.0, 'margen': 5.0, 'gano': True, 'es_local': False, 'rival_id': '13'}, {'fecha': '2026-12-04T00:00Z', 'pts_favor': 2.0, 'pts_contra': 3.0, 'total': 5.0, 'margen': -1.0, 'gano': False, 'es_local': True, 'rival_id': '29'}, {'fecha': '2026-12-06T00:00Z', 'pts_favor': 4.0, 'pts_contra': 3.0, 'total': 7.0, 'margen': 1.0, 'gano': True, 'es_local': True, 'rival_id': '21'}, {'fecha': '2026-12-09T00:00Z', 'pts_favor': 6.0, 'pts_contra': 0.0, 'total': 6.0, 'margen': 6.0, 'gano': True, 'es_local': True, 'rival_id': '13'}]}", "visitante": "Visitante", "marcador_local": 0, "marcador_visitante": 0, "prob_local": 50.0, "prob_visitante": 50.0, "pace": 0.0, "total_proyectado": 0, "total_linea": 0.0, "spread": "N/D", "bajas": [], "impacto": "{'penalizacion_local': 0.0, 'penalizacion_visita': 0.0, 'boost_local': {'factor_stat': 1.0, 'delta_min': 0.0, 'delta_usg': 0.0, 'delta_fga': 0.0, 'delta_ast': 0.0, 'bajas_count': 0, 'bajas_nombres': []}, 'boost_visita': {'factor_stat': 1.0, 'delta_min': 0.0, 'delta_usg': 0.0, 'delta_fga': 0.0, 'delta_ast': 0.0, 'bajas_count': 0, 'bajas_nombres': []}, 'alertas': []}"}, {"id": "game_3", "liga": "NBA", "hora_mst": "06:00 PM MST", "local": "{'id': '2', 'deporte': 'NBA', 'nombre': 'Boston Celtics', 'nombre_corto': 'Celtics', 'abreviatura': 'BOS', 'logo': 'https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png', 'record': '16-8', 'racha': ['P', 'G', 'G', 'G', 'G'], 'pf_temp': 111.29, 'pc_temp': 102.71, 'pf_l5': 112.6, 'pc_l5': 105.2, 'pf_l10': 106.4, 'pc_l10': 101.9, 'over_rate_l10': 20.0, 'ats_rate_l10': 80.0, 'h2h_pf': 105.0, 'h2h_juegos': 1, 'juegos_recientes': [{'fecha': '2026-10-30T23:30Z', 'pts_favor': 125.0, 'pts_contra': 111.0, 'total': 236.0, 'margen': 14.0, 'gano': True, 'es_local': True, 'rival_id': '4'}, {'fecha': '2026-11-01T20:30Z', 'pts_favor': 108.0, 'pts_contra': 97.0, 'total': 205.0, 'margen': 11.0, 'gano': True, 'es_local': False, 'rival_id': '19'}, {'fecha': '2026-11-03T01:30Z', 'pts_favor': 93.0, 'pts_contra': 109.0, 'total': 202.0, 'margen': -16.0, 'gano': False, 'es_local': False, 'rival_id': '10'}, {'fecha': '2026-11-05T00:30Z', 'pts_favor': 109.0, 'pts_contra': 102.0, 'total': 211.0, 'margen': 7.0, 'gano': True, 'es_local': True, 'rival_id': '15'}, {'fecha': '2026-11-07T00:00Z', 'pts_favor': 119.0, 'pts_contra': 80.0, 'total': 199.0, 'margen': 39.0, 'gano': True, 'es_local': False, 'rival_id': '30'}, {'fecha': '2026-11-09T01:00Z', 'pts_favor': 117.0, 'pts_contra': 97.0, 'total': 214.0, 'margen': 20.0, 'gano': True, 'es_local': False, 'rival_id': '15'}, {'fecha': '2026-11-11T01:00Z', 'pts_favor': 123.0, 'pts_contra': 101.0, 'total': 224.0, 'margen': 22.0, 'gano': True, 'es_local': False, 'rival_id': '20'}, {'fecha': '2026-11-12T00:00Z', 'pts_favor': 98.0, 'pts_contra': 93.0, 'total': 191.0, 'margen': 5.0, 'gano': True, 'es_local': False, 'rival_id': '28'}, {'fecha': '2026-11-15T23:00Z', 'pts_favor': 131.0, 'pts_contra': 94.0, 'total': 225.0, 'margen': 37.0, 'gano': True, 'es_local': True, 'rival_id': '6'}, {'fecha': '2026-11-17T00:00Z', 'pts_favor': 105.0, 'pts_contra': 115.0, 'total': 220.0, 'margen': -10.0, 'gano': False, 'es_local': True, 'rival_id': '19'}, {'fecha': '2026-11-19T02:30Z', 'pts_favor': 101.0, 'pts_contra': 105.0, 'total': 206.0, 'margen': -4.0, 'gano': False, 'es_local': False, 'rival_id': '7'}, {'fecha': '2026-11-22T03:00Z', 'pts_favor': 96.0, 'pts_contra': 97.0, 'total': 193.0, 'margen': -1.0, 'gano': False, 'es_local': False, 'rival_id': '23'}, {'fecha': '2026-11-23T01:30Z', 'pts_favor': 87.0, 'pts_contra': 88.0, 'total': 175.0, 'margen': -1.0, 'gano': False, 'es_local': False, 'rival_id': '9'}, {'fecha': '2026-11-25T01:00Z', 'pts_favor': 131.0, 'pts_contra': 116.0, 'total': 247.0, 'margen': 15.0, 'gano': True, 'es_local': False, 'rival_id': '27'}, {'fecha': '2026-11-28T01:00Z', 'pts_favor': 86.0, 'pts_contra': 87.0, 'total': 173.0, 'margen': -1.0, 'gano': False, 'es_local': True, 'rival_id': '1'}, {'fecha': '2026-11-29T21:00Z', 'pts_favor': 105.0, 'pts_contra': 126.0, 'total': 231.0, 'margen': -21.0, 'gano': False, 'es_local': False, 'rival_id': '24'}, {'fecha': '2026-12-01T01:00Z', 'pts_favor': 125.0, 'pts_contra': 101.0, 'total': 226.0, 'margen': 24.0, 'gano': True, 'es_local': False, 'rival_id': '6'}, {'fecha': '2026-12-03T00:30Z', 'pts_favor': 105.0, 'pts_contra': 99.0, 'total': 204.0, 'margen': 6.0, 'gano': True, 'es_local': True, 'rival_id': '30'}, {'fecha': '2026-12-06T00:30Z', 'pts_favor': 117.0, 'pts_contra': 103.0, 'total': 220.0, 'margen': 14.0, 'gano': True, 'es_local': False, 'rival_id': '8'}, {'fecha': '2026-12-09T00:00Z', 'pts_favor': 111.0, 'pts_contra': 97.0, 'total': 208.0, 'margen': 14.0, 'gano': True, 'es_local': False, 'rival_id': '1'}]}", "visitante": "Visitante", "marcador_local": 0, "marcador_visitante": 0, "prob_local": 50.0, "prob_visitante": 50.0, "pace": 0.0, "total_proyectado": 0, "total_linea": 0.0, "spread": "N/D", "bajas": [], "impacto": "{'penalizacion_local': 0.0, 'penalizacion_visita': 0.0, 'boost_local': {'factor_stat': 1.0, 'delta_min': 0.0, 'delta_usg': 0.0, 'delta_fga': 0.0, 'delta_ast': 0.0, 'bajas_count': 0, 'bajas_nombres': []}, 'boost_visita': {'factor_stat': 1.0, 'delta_min': 0.0, 'delta_usg': 0.0, 'delta_fga': 0.0, 'delta_ast': 0.0, 'bajas_count': 0, 'bajas_nombres': []}, 'alertas': []}"}, {"id": "game_4", "liga": "NBA", "hora_mst": "08:00 PM MST", "local": "{'id': '18', 'deporte': 'NHL', 'nombre': 'San Jose Sharks', 'nombre_corto': 'Sharks', 'abreviatura': 'SJ', 'logo': 'https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/sj.png', 'record': '14-21', 'racha': ['P', 'G', 'P', 'G', 'P'], 'pf_temp': 2.74, 'pc_temp': 3.94, 'pf_l5': 3.2, 'pc_l5': 5.0, 'pf_l10': 2.7, 'pc_l10': 4.9, 'over_rate_l10': 70.0, 'ats_rate_l10': 40.0, 'h2h_pf': 3.33, 'h2h_juegos': 3, 'juegos_recientes': [{'fecha': '2026-11-03T02:00Z', 'pts_favor': 1.0, 'pts_contra': 2.0, 'total': 3.0, 'margen': -1.0, 'gano': False, 'es_local': True, 'rival_id': '3'}, {'fecha': '2026-11-05T03:00Z', 'pts_favor': 2.0, 'pts_contra': 7.0, 'total': 9.0, 'margen': -5.0, 'gano': False, 'es_local': False, 'rival_id': '8'}, {'fecha': '2026-11-07T01:00Z', 'pts_favor': 1.0, 'pts_contra': 4.0, 'total': 5.0, 'margen': -3.0, 'gano': False, 'es_local': False, 'rival_id': '30'}, {'fecha': '2026-11-08T01:00Z', 'pts_favor': 3.0, 'pts_contra': 4.0, 'total': 7.0, 'margen': -1.0, 'gano': False, 'es_local': False, 'rival_id': '9'}, {'fecha': '2026-11-10T03:00Z', 'pts_favor': 3.0, 'pts_contra': 2.0, 'total': 5.0, 'margen': 1.0, 'gano': True, 'es_local': True, 'rival_id': '12'}, {'fecha': '2026-11-12T03:00Z', 'pts_favor': 2.0, 'pts_contra': 3.0, 'total': 5.0, 'margen': -1.0, 'gano': False, 'es_local': True, 'rival_id': '16'}, {'fecha': '2026-11-15T02:00Z', 'pts_favor': 6.0, 'pts_contra': 5.0, 'total': 11.0, 'margen': 1.0, 'gano': True, 'es_local': False, 'rival_id': '129764'}, {'fecha': '2026-11-16T02:00Z', 'pts_favor': 4.0, 'pts_contra': 2.0, 'total': 6.0, 'margen': 2.0, 'gano': True, 'es_local': True, 'rival_id': '27'}, {'fecha': '2026-11-18T03:00Z', 'pts_favor': 2.0, 'pts_contra': 5.0, 'total': 7.0, 'margen': -3.0, 'gano': False, 'es_local': True, 'rival_id': '3'}, {'fecha': '2026-11-22T03:00Z', 'pts_favor': 4.0, 'pts_contra': 3.0, 'total': 7.0, 'margen': 1.0, 'gano': True, 'es_local': True, 'rival_id': '124292'}, {'fecha': '2026-11-24T03:00Z', 'pts_favor': 2.0, 'pts_contra': 5.0, 'total': 7.0, 'margen': -3.0, 'gano': False, 'es_local': True, 'rival_id': '30'}, {'fecha': '2026-11-26T03:00Z', 'pts_favor': 0.0, 'pts_contra': 7.0, 'total': 7.0, 'margen': -7.0, 'gano': False, 'es_local': False, 'rival_id': '25'}, {'fecha': '2026-11-27T21:00Z', 'pts_favor': 4.0, 'pts_contra': 1.0, 'total': 5.0, 'margen': 3.0, 'gano': True, 'es_local': True, 'rival_id': '37'}, {'fecha': '2026-11-29T02:00Z', 'pts_favor': 3.0, 'pts_contra': 6.0, 'total': 9.0, 'margen': -3.0, 'gano': False, 'es_local': False, 'rival_id': '17'}, {'fecha': '2026-12-02T00:30Z', 'pts_favor': 2.0, 'pts_contra': 5.0, 'total': 7.0, 'margen': -3.0, 'gano': False, 'es_local': False, 'rival_id': '11'}, {'fecha': '2026-12-04T00:00Z', 'pts_favor': 3.0, 'pts_contra': 10.0, 'total': 13.0, 'margen': -7.0, 'gano': False, 'es_local': False, 'rival_id': '13'}, {'fecha': '2026-12-05T00:00Z', 'pts_favor': 3.0, 'pts_contra': 2.0, 'total': 5.0, 'margen': 1.0, 'gano': True, 'es_local': False, 'rival_id': '12'}, {'fecha': '2026-12-06T20:00Z', 'pts_favor': 2.0, 'pts_contra': 3.0, 'total': 5.0, 'margen': -1.0, 'gano': False, 'es_local': False, 'rival_id': '16'}, {'fecha': '2026-12-09T03:00Z', 'pts_favor': 5.0, 'pts_contra': 4.0, 'total': 9.0, 'margen': 1.0, 'gano': True, 'es_local': True, 'rival_id': '124292'}, {'fecha': '2026-12-10T02:30Z', 'pts_favor': 3.0, 'pts_contra': 6.0, 'total': 9.0, 'margen': -3.0, 'gano': False, 'es_local': False, 'rival_id': '8'}]}", "visitante": "Visitante", "marcador_local": 0, "marcador_visitante": 0, "prob_local": 50.0, "prob_visitante": 50.0, "pace": 0.0, "total_proyectado": 0, "total_linea": 0.0, "spread": "N/D", "bajas": [], "impacto": "{'penalizacion_local': 0.0, 'penalizacion_visita': 0.0, 'boost_local': {'factor_stat': 1.0, 'delta_min': 0.0, 'delta_usg': 0.0, 'delta_fga': 0.0, 'delta_ast': 0.0, 'bajas_count': 0, 'bajas_nombres': []}, 'boost_visita': {'factor_stat': 1.0, 'delta_min': 0.0, 'delta_usg': 0.0, 'delta_fga': 0.0, 'delta_ast': 0.0, 'bajas_count': 0, 'bajas_nombres': []}, 'alertas': []}"}], "props": [{"id": "prop_0_Casey Cizikas_Tiros a Portería", "liga": "NBA", "jugador": "Casey Cizikas", "equipo": "NYI", "rival": "CAR", "partido": "CAR @ NYI", "mercado": "Tiros a Portería", "linea": 3.5, "proyeccion": 3.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 3.5 vs línea 3.5 (OVER)"}, {"id": "prop_1_Vladimir Tarasenko_Tiros a Portería", "liga": "NBA", "jugador": "Vladimir Tarasenko", "equipo": "NYR", "rival": "DET", "partido": "DET @ NYR", "mercado": "Tiros a Portería", "linea": 3.5, "proyeccion": 3.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 3.5 vs línea 3.5 (OVER)"}, {"id": "prop_2_Bo Horvat_Tiros a Portería", "liga": "NBA", "jugador": "Bo Horvat", "equipo": "NYI", "rival": "CAR", "partido": "CAR @ NYI", "mercado": "Tiros a Portería", "linea": 2.5, "proyeccion": 2.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 2.5 vs línea 2.5 (OVER)"}, {"id": "prop_3_De'Aaron Fox_Rebotes", "liga": "NBA", "jugador": "De'Aaron Fox", "equipo": "SA", "rival": "BOS", "partido": "BOS @ SA", "mercado": "Rebotes", "linea": 6.5, "proyeccion": 6.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 6.5 vs línea 6.5 (OVER)"}, {"id": "prop_4_De'Aaron Fox_Puntos", "liga": "NBA", "jugador": "De'Aaron Fox", "equipo": "SA", "rival": "BOS", "partido": "BOS @ SA", "mercado": "Puntos", "linea": 20.5, "proyeccion": 20.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 20.5 vs línea 20.5 (OVER)"}, {"id": "prop_5_Tobias Harris_Rebotes", "liga": "NBA", "jugador": "Tobias Harris", "equipo": "SA", "rival": "BOS", "partido": "BOS @ SA", "mercado": "Rebotes", "linea": 7.5, "proyeccion": 7.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 7.5 vs línea 7.5 (OVER)"}, {"id": "prop_6_Jaccob Slavin_Tiros a Portería", "liga": "NBA", "jugador": "Jaccob Slavin", "equipo": "CAR", "rival": "NYI", "partido": "NYI @ CAR", "mercado": "Tiros a Portería", "linea": 2.5, "proyeccion": 2.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 2.5 vs línea 2.5 (OVER)"}, {"id": "prop_7_Ryan Strome_Tiros a Portería", "liga": "NBA", "jugador": "Ryan Strome", "equipo": "CGY", "rival": "PHI", "partido": "PHI @ CGY", "mercado": "Tiros a Portería", "linea": 3.5, "proyeccion": 3.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 3.5 vs línea 3.5 (OVER)"}, {"id": "prop_8_Nicolas Deslauriers_Tiros a Portería", "liga": "NBA", "jugador": "Nicolas Deslauriers", "equipo": "CAR", "rival": "NYI", "partido": "NYI @ CAR", "mercado": "Tiros a Portería", "linea": 3.5, "proyeccion": 3.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 3.5 vs línea 3.5 (OVER)"}, {"id": "prop_9_Brayden Schenn_Puntos", "liga": "NBA", "jugador": "Brayden Schenn", "equipo": "NYI", "rival": "CAR", "partido": "CAR @ NYI", "mercado": "Puntos", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_10_Corey Perry_Tiros a Portería", "liga": "NBA", "jugador": "Corey Perry", "equipo": "LA", "rival": "SJ", "partido": "SJ @ LA", "mercado": "Tiros a Portería", "linea": 3.5, "proyeccion": 3.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 3.5 vs línea 3.5 (OVER)"}, {"id": "prop_11_Oliver Bjorkstrand_Tiros a Portería", "liga": "NBA", "jugador": "Oliver Bjorkstrand", "equipo": "NYR", "rival": "DET", "partido": "DET @ NYR", "mercado": "Tiros a Portería", "linea": 2.5, "proyeccion": 2.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 2.5 vs línea 2.5 (OVER)"}, {"id": "prop_12_Jordan Martinook_Puntos", "liga": "NBA", "jugador": "Jordan Martinook", "equipo": "CAR", "rival": "NYI", "partido": "NYI @ CAR", "mercado": "Puntos", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_13_Semyon Varlamov_Asistencias", "liga": "NBA", "jugador": "Semyon Varlamov", "equipo": "NYI", "rival": "CAR", "partido": "CAR @ NYI", "mercado": "Asistencias", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_14_Viktor Arvidsson_Tiros a Portería", "liga": "NBA", "jugador": "Viktor Arvidsson", "equipo": "DET", "rival": "NYR", "partido": "NYR @ DET", "mercado": "Tiros a Portería", "linea": 2.5, "proyeccion": 2.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 2.5 vs línea 2.5 (OVER)"}, {"id": "prop_15_Joonas Korpisalo_Puntos", "liga": "NBA", "jugador": "Joonas Korpisalo", "equipo": "NYR", "rival": "DET", "partido": "DET @ NYR", "mercado": "Puntos", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_16_Jordan Staal_Asistencias", "liga": "NBA", "jugador": "Jordan Staal", "equipo": "CAR", "rival": "NYI", "partido": "NYI @ CAR", "mercado": "Asistencias", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_17_Mika Zibanejad_Asistencias", "liga": "NBA", "jugador": "Mika Zibanejad", "equipo": "NYR", "rival": "DET", "partido": "DET @ NYR", "mercado": "Asistencias", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_18_Casey Cizikas_Puntos", "liga": "NBA", "jugador": "Casey Cizikas", "equipo": "NYI", "rival": "CAR", "partido": "CAR @ NYI", "mercado": "Puntos", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_19_Justin Faulk_Asistencias", "liga": "NBA", "jugador": "Justin Faulk", "equipo": "DET", "rival": "NYR", "partido": "NYR @ DET", "mercado": "Asistencias", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_20_Ben Chiarot_Puntos", "liga": "NBA", "jugador": "Ben Chiarot", "equipo": "DET", "rival": "NYR", "partido": "NYR @ DET", "mercado": "Puntos", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_21_Noel Acciari_Puntos", "liga": "NBA", "jugador": "Noel Acciari", "equipo": "PHI", "rival": "CGY", "partido": "CGY @ PHI", "mercado": "Puntos", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_22_Dmitry Orlov_Asistencias", "liga": "NBA", "jugador": "Dmitry Orlov", "equipo": "SJ", "rival": "LA", "partido": "LA @ SJ", "mercado": "Asistencias", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_23_Bo Horvat_Puntos", "liga": "NBA", "jugador": "Bo Horvat", "equipo": "NYI", "rival": "CAR", "partido": "CAR @ NYI", "mercado": "Puntos", "linea": 16.5, "proyeccion": 16.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 16.5 vs línea 16.5 (OVER)"}, {"id": "prop_24_Tobias Harris_Puntos", "liga": "NBA", "jugador": "Tobias Harris", "equipo": "SA", "rival": "BOS", "partido": "BOS @ SA", "mercado": "Puntos", "linea": 22.5, "proyeccion": 22.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 22.5 vs línea 22.5 (OVER)"}, {"id": "prop_25_Jacob Trouba_Puntos", "liga": "NBA", "jugador": "Jacob Trouba", "equipo": "SJ", "rival": "LA", "partido": "LA @ SJ", "mercado": "Puntos", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_26_Nicolas Deslauriers_Puntos", "liga": "NBA", "jugador": "Nicolas Deslauriers", "equipo": "CAR", "rival": "NYI", "partido": "NYI @ CAR", "mercado": "Puntos", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_27_Mikael Backlund_Asistencias", "liga": "NBA", "jugador": "Mikael Backlund", "equipo": "CGY", "rival": "PHI", "partido": "PHI @ CGY", "mercado": "Asistencias", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_28_Taylor Hall_Tiros a Portería", "liga": "NBA", "jugador": "Taylor Hall", "equipo": "CAR", "rival": "NYI", "partido": "NYI @ CAR", "mercado": "Tiros a Portería", "linea": 3.5, "proyeccion": 3.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 3.5 vs línea 3.5 (OVER)"}, {"id": "prop_29_Darcy Kuemper_Tiros a Portería", "liga": "NBA", "jugador": "Darcy Kuemper", "equipo": "LA", "rival": "SJ", "partido": "SJ @ LA", "mercado": "Tiros a Portería", "linea": 2.5, "proyeccion": 2.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 2.5 vs línea 2.5 (OVER)"}, {"id": "prop_30_Joel Hanley_Puntos", "liga": "NBA", "jugador": "Joel Hanley", "equipo": "CGY", "rival": "PHI", "partido": "PHI @ CGY", "mercado": "Puntos", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_31_Rasmus Ristolainen_Asistencias", "liga": "NBA", "jugador": "Rasmus Ristolainen", "equipo": "PHI", "rival": "CGY", "partido": "CGY @ PHI", "mercado": "Asistencias", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_32_Vladimir Tarasenko_Puntos", "liga": "NBA", "jugador": "Vladimir Tarasenko", "equipo": "NYR", "rival": "DET", "partido": "DET @ NYR", "mercado": "Puntos", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_33_Taylor Hall_Puntos", "liga": "NBA", "jugador": "Taylor Hall", "equipo": "CAR", "rival": "NYI", "partido": "NYI @ CAR", "mercado": "Puntos", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_34_Ryan Strome_Puntos", "liga": "NBA", "jugador": "Ryan Strome", "equipo": "CGY", "rival": "PHI", "partido": "PHI @ CGY", "mercado": "Puntos", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_35_Darcy Kuemper_Puntos", "liga": "NBA", "jugador": "Darcy Kuemper", "equipo": "LA", "rival": "SJ", "partido": "SJ @ LA", "mercado": "Puntos", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_36_Kyle Palmieri_Puntos", "liga": "NBA", "jugador": "Kyle Palmieri", "equipo": "NYI", "rival": "CAR", "partido": "CAR @ NYI", "mercado": "Puntos", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_37_Jordan Martinook_Tiros a Portería", "liga": "NBA", "jugador": "Jordan Martinook", "equipo": "CAR", "rival": "NYI", "partido": "NYI @ CAR", "mercado": "Tiros a Portería", "linea": 2.5, "proyeccion": 2.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 2.5 vs línea 2.5 (OVER)"}, {"id": "prop_38_Barclay Goodrow_Tiros a Portería", "liga": "NBA", "jugador": "Barclay Goodrow", "equipo": "SJ", "rival": "LA", "partido": "LA @ SJ", "mercado": "Tiros a Portería", "linea": 2.5, "proyeccion": 2.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 2.5 vs línea 2.5 (OVER)"}, {"id": "prop_39_Andrew Copp_Puntos", "liga": "NBA", "jugador": "Andrew Copp", "equipo": "DET", "rival": "NYR", "partido": "NYR @ DET", "mercado": "Puntos", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_40_Kyle Palmieri_Tiros a Portería", "liga": "NBA", "jugador": "Kyle Palmieri", "equipo": "NYI", "rival": "CAR", "partido": "CAR @ NYI", "mercado": "Tiros a Portería", "linea": 3.5, "proyeccion": 3.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 3.5 vs línea 3.5 (OVER)"}, {"id": "prop_41_J.T. Miller_Puntos", "liga": "NBA", "jugador": "J.T. Miller", "equipo": "NYR", "rival": "DET", "partido": "DET @ NYR", "mercado": "Puntos", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_42_Rasmus Ristolainen_Tiros a Portería", "liga": "NBA", "jugador": "Rasmus Ristolainen", "equipo": "PHI", "rival": "CGY", "partido": "CGY @ PHI", "mercado": "Tiros a Portería", "linea": 3.5, "proyeccion": 3.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 3.5 vs línea 3.5 (OVER)"}, {"id": "prop_43_Corey Perry_Asistencias", "liga": "NBA", "jugador": "Corey Perry", "equipo": "LA", "rival": "SJ", "partido": "SJ @ LA", "mercado": "Asistencias", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_44_Alexander Wennberg_Puntos", "liga": "NBA", "jugador": "Alexander Wennberg", "equipo": "SJ", "rival": "LA", "partido": "LA @ SJ", "mercado": "Puntos", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_45_Brayden Schenn_Tiros a Portería", "liga": "NBA", "jugador": "Brayden Schenn", "equipo": "NYI", "rival": "CAR", "partido": "CAR @ NYI", "mercado": "Tiros a Portería", "linea": 2.5, "proyeccion": 2.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 2.5 vs línea 2.5 (OVER)"}, {"id": "prop_46_Mikael Backlund_Tiros a Portería", "liga": "NBA", "jugador": "Mikael Backlund", "equipo": "CGY", "rival": "PHI", "partido": "PHI @ CGY", "mercado": "Tiros a Portería", "linea": 3.5, "proyeccion": 3.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 3.5 vs línea 3.5 (OVER)"}, {"id": "prop_47_Travis Konecny_Tiros a Portería", "liga": "NBA", "jugador": "Travis Konecny", "equipo": "PHI", "rival": "CGY", "partido": "CGY @ PHI", "mercado": "Tiros a Portería", "linea": 2.5, "proyeccion": 2.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 2.5 vs línea 2.5 (OVER)"}, {"id": "prop_48_Alexander Wennberg_Tiros a Portería", "liga": "NBA", "jugador": "Alexander Wennberg", "equipo": "SJ", "rival": "LA", "partido": "LA @ SJ", "mercado": "Tiros a Portería", "linea": 3.5, "proyeccion": 3.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 3.5 vs línea 3.5 (OVER)"}, {"id": "prop_49_Zach Whitecloud_Tiros a Portería", "liga": "NBA", "jugador": "Zach Whitecloud", "equipo": "CGY", "rival": "PHI", "partido": "PHI @ CGY", "mercado": "Tiros a Portería", "linea": 2.5, "proyeccion": 2.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 2.5 vs línea 2.5 (OVER)"}, {"id": "prop_50_Andrew Copp_Tiros a Portería", "liga": "NBA", "jugador": "Andrew Copp", "equipo": "DET", "rival": "NYR", "partido": "NYR @ DET", "mercado": "Tiros a Portería", "linea": 3.5, "proyeccion": 3.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 3.5 vs línea 3.5 (OVER)"}, {"id": "prop_51_Semyon Varlamov_Puntos", "liga": "NBA", "jugador": "Semyon Varlamov", "equipo": "NYI", "rival": "CAR", "partido": "CAR @ NYI", "mercado": "Puntos", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_52_Christian Dvorak_Puntos", "liga": "NBA", "jugador": "Christian Dvorak", "equipo": "PHI", "rival": "CGY", "partido": "CGY @ PHI", "mercado": "Puntos", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_53_Dmitry Orlov_Tiros a Portería", "liga": "NBA", "jugador": "Dmitry Orlov", "equipo": "SJ", "rival": "LA", "partido": "LA @ SJ", "mercado": "Tiros a Portería", "linea": 3.5, "proyeccion": 3.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 3.5 vs línea 3.5 (OVER)"}, {"id": "prop_54_Mika Zibanejad_Puntos", "liga": "NBA", "jugador": "Mika Zibanejad", "equipo": "NYR", "rival": "DET", "partido": "DET @ NYR", "mercado": "Puntos", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_55_John Gibson_Puntos", "liga": "NBA", "jugador": "John Gibson", "equipo": "DET", "rival": "NYR", "partido": "NYR @ DET", "mercado": "Puntos", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_56_Jordan Staal_Puntos", "liga": "NBA", "jugador": "Jordan Staal", "equipo": "CAR", "rival": "NYI", "partido": "NYI @ CAR", "mercado": "Puntos", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_57_Mats Zuccarello_Puntos", "liga": "NBA", "jugador": "Mats Zuccarello", "equipo": "LA", "rival": "SJ", "partido": "SJ @ LA", "mercado": "Puntos", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_58_Tobias Harris_Asistencias", "liga": "NBA", "jugador": "Tobias Harris", "equipo": "SA", "rival": "BOS", "partido": "BOS @ SA", "mercado": "Asistencias", "linea": 5.5, "proyeccion": 5.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 5.5 vs línea 5.5 (OVER)"}, {"id": "prop_59_J.T. Miller_Tiros a Portería", "liga": "NBA", "jugador": "J.T. Miller", "equipo": "NYR", "rival": "DET", "partido": "DET @ NYR", "mercado": "Tiros a Portería", "linea": 3.5, "proyeccion": 3.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 3.5 vs línea 3.5 (OVER)"}, {"id": "prop_60_Tyler Toffoli_Puntos", "liga": "NBA", "jugador": "Tyler Toffoli", "equipo": "SJ", "rival": "LA", "partido": "LA @ SJ", "mercado": "Puntos", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_61_Jonathan Huberdeau_Puntos", "liga": "NBA", "jugador": "Jonathan Huberdeau", "equipo": "CGY", "rival": "PHI", "partido": "PHI @ CGY", "mercado": "Puntos", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_62_Sean Couturier_Puntos", "liga": "NBA", "jugador": "Sean Couturier", "equipo": "PHI", "rival": "CGY", "partido": "CGY @ PHI", "mercado": "Puntos", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_63_Christian Dvorak_Tiros a Portería", "liga": "NBA", "jugador": "Christian Dvorak", "equipo": "PHI", "rival": "CGY", "partido": "CGY @ PHI", "mercado": "Tiros a Portería", "linea": 3.5, "proyeccion": 3.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 3.5 vs línea 3.5 (OVER)"}, {"id": "prop_64_Semyon Varlamov_Tiros a Portería", "liga": "NBA", "jugador": "Semyon Varlamov", "equipo": "NYI", "rival": "CAR", "partido": "CAR @ NYI", "mercado": "Tiros a Portería", "linea": 3.5, "proyeccion": 3.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 3.5 vs línea 3.5 (OVER)"}, {"id": "prop_65_Drew Doughty_Tiros a Portería", "liga": "NBA", "jugador": "Drew Doughty", "equipo": "LA", "rival": "SJ", "partido": "SJ @ LA", "mercado": "Tiros a Portería", "linea": 3.5, "proyeccion": 3.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 3.5 vs línea 3.5 (OVER)"}, {"id": "prop_66_Harrison Barnes_Rebotes", "liga": "NBA", "jugador": "Harrison Barnes", "equipo": "SA", "rival": "BOS", "partido": "BOS @ SA", "mercado": "Rebotes", "linea": 8.5, "proyeccion": 8.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 8.5 vs línea 8.5 (OVER)"}, {"id": "prop_67_Justin Faulk_Puntos", "liga": "NBA", "jugador": "Justin Faulk", "equipo": "DET", "rival": "NYR", "partido": "NYR @ DET", "mercado": "Puntos", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_68_Keldon Johnson_Puntos", "liga": "NBA", "jugador": "Keldon Johnson", "equipo": "SA", "rival": "BOS", "partido": "BOS @ SA", "mercado": "Puntos", "linea": 14.5, "proyeccion": 14.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 14.5 vs línea 14.5 (OVER)"}, {"id": "prop_69_Mike Conley_Rebotes", "liga": "NBA", "jugador": "Mike Conley", "equipo": "BOS", "rival": "SA", "partido": "SA @ BOS", "mercado": "Rebotes", "linea": 8.5, "proyeccion": 8.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 8.5 vs línea 8.5 (OVER)"}, {"id": "prop_70_Justin Faulk_Tiros a Portería", "liga": "NBA", "jugador": "Justin Faulk", "equipo": "DET", "rival": "NYR", "partido": "NYR @ DET", "mercado": "Tiros a Portería", "linea": 3.5, "proyeccion": 3.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 3.5 vs línea 3.5 (OVER)"}, {"id": "prop_71_Dmitry Orlov_Puntos", "liga": "NBA", "jugador": "Dmitry Orlov", "equipo": "SJ", "rival": "LA", "partido": "LA @ SJ", "mercado": "Puntos", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_72_Mikael Backlund_Puntos", "liga": "NBA", "jugador": "Mikael Backlund", "equipo": "CGY", "rival": "PHI", "partido": "PHI @ CGY", "mercado": "Puntos", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_73_Joonas Korpisalo_Tiros a Portería", "liga": "NBA", "jugador": "Joonas Korpisalo", "equipo": "NYR", "rival": "DET", "partido": "DET @ NYR", "mercado": "Tiros a Portería", "linea": 2.5, "proyeccion": 2.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 2.5 vs línea 2.5 (OVER)"}, {"id": "prop_74_Drew Doughty_Puntos", "liga": "NBA", "jugador": "Drew Doughty", "equipo": "LA", "rival": "SJ", "partido": "SJ @ LA", "mercado": "Puntos", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_75_Luke Kornet_Puntos", "liga": "NBA", "jugador": "Luke Kornet", "equipo": "SA", "rival": "BOS", "partido": "BOS @ SA", "mercado": "Puntos", "linea": 17.5, "proyeccion": 17.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 17.5 vs línea 17.5 (OVER)"}, {"id": "prop_76_Jayson Tatum_Rebotes", "liga": "NBA", "jugador": "Jayson Tatum", "equipo": "BOS", "rival": "SA", "partido": "SA @ BOS", "mercado": "Rebotes", "linea": 6.5, "proyeccion": 6.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 6.5 vs línea 6.5 (OVER)"}, {"id": "prop_77_Rasmus Ristolainen_Puntos", "liga": "NBA", "jugador": "Rasmus Ristolainen", "equipo": "PHI", "rival": "CGY", "partido": "CGY @ PHI", "mercado": "Puntos", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_78_Luke Kornet_Rebotes", "liga": "NBA", "jugador": "Luke Kornet", "equipo": "SA", "rival": "BOS", "partido": "BOS @ SA", "mercado": "Rebotes", "linea": 5.5, "proyeccion": 5.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 5.5 vs línea 5.5 (OVER)"}, {"id": "prop_79_Keldon Johnson_Rebotes", "liga": "NBA", "jugador": "Keldon Johnson", "equipo": "SA", "rival": "BOS", "partido": "BOS @ SA", "mercado": "Rebotes", "linea": 4.5, "proyeccion": 4.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 4.5 vs línea 4.5 (OVER)"}, {"id": "prop_80_Paul George_Asistencias", "liga": "NBA", "jugador": "Paul George", "equipo": "BOS", "rival": "SA", "partido": "SA @ BOS", "mercado": "Asistencias", "linea": 5.5, "proyeccion": 5.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 5.5 vs línea 5.5 (OVER)"}, {"id": "prop_81_Harrison Barnes_Asistencias", "liga": "NBA", "jugador": "Harrison Barnes", "equipo": "SA", "rival": "BOS", "partido": "BOS @ SA", "mercado": "Asistencias", "linea": 6.5, "proyeccion": 6.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 6.5 vs línea 6.5 (OVER)"}, {"id": "prop_82_Corey Perry_Puntos", "liga": "NBA", "jugador": "Corey Perry", "equipo": "LA", "rival": "SJ", "partido": "SJ @ LA", "mercado": "Puntos", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}, {"id": "prop_83_Harrison Barnes_Puntos", "liga": "NBA", "jugador": "Harrison Barnes", "equipo": "SA", "rival": "BOS", "partido": "BOS @ SA", "mercado": "Puntos", "linea": 25.5, "proyeccion": 25.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 25.5 vs línea 25.5 (OVER)"}, {"id": "prop_84_Noel Acciari_Tiros a Portería", "liga": "NBA", "jugador": "Noel Acciari", "equipo": "PHI", "rival": "CGY", "partido": "CGY @ PHI", "mercado": "Tiros a Portería", "linea": 2.5, "proyeccion": 2.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 2.5 vs línea 2.5 (OVER)"}, {"id": "prop_85_Joel Hanley_Tiros a Portería", "liga": "NBA", "jugador": "Joel Hanley", "equipo": "CGY", "rival": "PHI", "partido": "PHI @ CGY", "mercado": "Tiros a Portería", "linea": 2.5, "proyeccion": 2.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 2.5 vs línea 2.5 (OVER)"}, {"id": "prop_86_Cody Ceci_Tiros a Portería", "liga": "NBA", "jugador": "Cody Ceci", "equipo": "LA", "rival": "SJ", "partido": "SJ @ LA", "mercado": "Tiros a Portería", "linea": 2.5, "proyeccion": 2.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 2.5 vs línea 2.5 (OVER)"}, {"id": "prop_87_Jaccob Slavin_Puntos", "liga": "NBA", "jugador": "Jaccob Slavin", "equipo": "CAR", "rival": "NYI", "partido": "NYI @ CAR", "mercado": "Puntos", "linea": 0.5, "proyeccion": 0.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 0.5 vs línea 0.5 (OVER)"}, {"id": "prop_88_Tyler Toffoli_Tiros a Portería", "liga": "NBA", "jugador": "Tyler Toffoli", "equipo": "SJ", "rival": "LA", "partido": "LA @ SJ", "mercado": "Tiros a Portería", "linea": 3.5, "proyeccion": 3.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 3.5 vs línea 3.5 (OVER)"}, {"id": "prop_89_Mika Zibanejad_Tiros a Portería", "liga": "NBA", "jugador": "Mika Zibanejad", "equipo": "NYR", "rival": "DET", "partido": "DET @ NYR", "mercado": "Tiros a Portería", "linea": 3.5, "proyeccion": 3.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 3.5 vs línea 3.5 (OVER)"}, {"id": "prop_90_Sean Couturier_Tiros a Portería", "liga": "NBA", "jugador": "Sean Couturier", "equipo": "PHI", "rival": "CGY", "partido": "CGY @ PHI", "mercado": "Tiros a Portería", "linea": 3.5, "proyeccion": 3.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 3.5 vs línea 3.5 (OVER)"}, {"id": "prop_91_Paul George_Puntos", "liga": "NBA", "jugador": "Paul George", "equipo": "BOS", "rival": "SA", "partido": "SA @ BOS", "mercado": "Puntos", "linea": 22.5, "proyeccion": 22.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 22.5 vs línea 22.5 (OVER)"}, {"id": "prop_92_Mike Conley_Asistencias", "liga": "NBA", "jugador": "Mike Conley", "equipo": "BOS", "rival": "SA", "partido": "SA @ BOS", "mercado": "Asistencias", "linea": 6.5, "proyeccion": 6.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 6.5 vs línea 6.5 (OVER)"}, {"id": "prop_93_Drew Doughty_Asistencias", "liga": "NBA", "jugador": "Drew Doughty", "equipo": "LA", "rival": "SJ", "partido": "SJ @ LA", "mercado": "Asistencias", "linea": 0.5, "proyeccion": 0.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 0.5 vs línea 0.5 (OVER)"}, {"id": "prop_94_Derrick White_Puntos", "liga": "NBA", "jugador": "Derrick White", "equipo": "BOS", "rival": "SA", "partido": "SA @ BOS", "mercado": "Puntos", "linea": 14.5, "proyeccion": 14.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 14.5 vs línea 14.5 (OVER)"}, {"id": "prop_95_Oliver Bjorkstrand_Puntos", "liga": "NBA", "jugador": "Oliver Bjorkstrand", "equipo": "NYR", "rival": "DET", "partido": "DET @ NYR", "mercado": "Puntos", "linea": 0.5, "proyeccion": 0.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 0.5 vs línea 0.5 (OVER)"}, {"id": "prop_96_John Gibson_Tiros a Portería", "liga": "NBA", "jugador": "John Gibson", "equipo": "DET", "rival": "NYR", "partido": "NYR @ DET", "mercado": "Tiros a Portería", "linea": 3.5, "proyeccion": 3.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 3.5 vs línea 3.5 (OVER)"}, {"id": "prop_97_Jordan Staal_Tiros a Portería", "liga": "NBA", "jugador": "Jordan Staal", "equipo": "CAR", "rival": "NYI", "partido": "NYI @ CAR", "mercado": "Tiros a Portería", "linea": 3.5, "proyeccion": 3.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 3.5 vs línea 3.5 (OVER)"}, {"id": "prop_98_Kyle Palmieri_Asistencias", "liga": "NBA", "jugador": "Kyle Palmieri", "equipo": "NYI", "rival": "CAR", "partido": "CAR @ NYI", "mercado": "Asistencias", "linea": 0.5, "proyeccion": 0.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 0.5 vs línea 0.5 (OVER)"}, {"id": "prop_99_Viktor Arvidsson_Puntos", "liga": "NBA", "jugador": "Viktor Arvidsson", "equipo": "DET", "rival": "NYR", "partido": "NYR @ DET", "mercado": "Puntos", "linea": 0.5, "proyeccion": 0.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 0.5 vs línea 0.5 (OVER)"}, {"id": "prop_100_Taylor Hall_Asistencias", "liga": "NBA", "jugador": "Taylor Hall", "equipo": "CAR", "rival": "NYI", "partido": "NYI @ CAR", "mercado": "Asistencias", "linea": 0.5, "proyeccion": 0.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 0.5 vs línea 0.5 (OVER)"}, {"id": "prop_101_Derrick White_Rebotes", "liga": "NBA", "jugador": "Derrick White", "equipo": "BOS", "rival": "SA", "partido": "SA @ BOS", "mercado": "Rebotes", "linea": 4.5, "proyeccion": 4.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 4.5 vs línea 4.5 (OVER)"}, {"id": "prop_102_Mats Zuccarello_Tiros a Portería", "liga": "NBA", "jugador": "Mats Zuccarello", "equipo": "LA", "rival": "SJ", "partido": "SJ @ LA", "mercado": "Tiros a Portería", "linea": 3.5, "proyeccion": 3.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 3.5 vs línea 3.5 (OVER)"}, {"id": "prop_103_Jacob Trouba_Tiros a Portería", "liga": "NBA", "jugador": "Jacob Trouba", "equipo": "SJ", "rival": "LA", "partido": "LA @ SJ", "mercado": "Tiros a Portería", "linea": 2.5, "proyeccion": 2.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 2.5 vs línea 2.5 (OVER)"}, {"id": "prop_104_Paul George_Rebotes", "liga": "NBA", "jugador": "Paul George", "equipo": "BOS", "rival": "SA", "partido": "SA @ BOS", "mercado": "Rebotes", "linea": 7.5, "proyeccion": 7.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 7.5 vs línea 7.5 (OVER)"}, {"id": "prop_105_Jonathan Huberdeau_Asistencias", "liga": "NBA", "jugador": "Jonathan Huberdeau", "equipo": "CGY", "rival": "PHI", "partido": "PHI @ CGY", "mercado": "Asistencias", "linea": 0.5, "proyeccion": 0.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 0.5 vs línea 0.5 (OVER)"}, {"id": "prop_106_J.T. Miller_Asistencias", "liga": "NBA", "jugador": "J.T. Miller", "equipo": "NYR", "rival": "DET", "partido": "DET @ NYR", "mercado": "Asistencias", "linea": 0.5, "proyeccion": 0.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 0.5 vs línea 0.5 (OVER)"}, {"id": "prop_107_Ben Chiarot_Tiros a Portería", "liga": "NBA", "jugador": "Ben Chiarot", "equipo": "DET", "rival": "NYR", "partido": "NYR @ DET", "mercado": "Tiros a Portería", "linea": 2.5, "proyeccion": 2.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 2.5 vs línea 2.5 (OVER)"}, {"id": "prop_108_Tyler Toffoli_Asistencias", "liga": "NBA", "jugador": "Tyler Toffoli", "equipo": "SJ", "rival": "LA", "partido": "LA @ SJ", "mercado": "Asistencias", "linea": 0.5, "proyeccion": 0.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 0.5 vs línea 0.5 (OVER)"}, {"id": "prop_109_Sean Couturier_Asistencias", "liga": "NBA", "jugador": "Sean Couturier", "equipo": "PHI", "rival": "CGY", "partido": "CGY @ PHI", "mercado": "Asistencias", "linea": 0.5, "proyeccion": 0.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 0.5 vs línea 0.5 (OVER)"}, {"id": "prop_110_Travis Konecny_Puntos", "liga": "NBA", "jugador": "Travis Konecny", "equipo": "PHI", "rival": "CGY", "partido": "CGY @ PHI", "mercado": "Puntos", "linea": 0.5, "proyeccion": 0.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 0.5 vs línea 0.5 (OVER)"}, {"id": "prop_111_Zach Whitecloud_Puntos", "liga": "NBA", "jugador": "Zach Whitecloud", "equipo": "CGY", "rival": "PHI", "partido": "PHI @ CGY", "mercado": "Puntos", "linea": 0.5, "proyeccion": 0.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 0.5 vs línea 0.5 (OVER)"}, {"id": "prop_112_Barclay Goodrow_Puntos", "liga": "NBA", "jugador": "Barclay Goodrow", "equipo": "SJ", "rival": "LA", "partido": "LA @ SJ", "mercado": "Puntos", "linea": 0.5, "proyeccion": 0.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 0.5 vs línea 0.5 (OVER)"}, {"id": "prop_113_Cody Ceci_Puntos", "liga": "NBA", "jugador": "Cody Ceci", "equipo": "LA", "rival": "SJ", "partido": "SJ @ LA", "mercado": "Puntos", "linea": 0.5, "proyeccion": 0.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 0.5 vs línea 0.5 (OVER)"}, {"id": "prop_114_Mike Conley_Puntos", "liga": "NBA", "jugador": "Mike Conley", "equipo": "BOS", "rival": "SA", "partido": "SA @ BOS", "mercado": "Puntos", "linea": 25.5, "proyeccion": 25.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 25.5 vs línea 25.5 (OVER)"}, {"id": "prop_115_Mitchell Robinson_Puntos", "liga": "NBA", "jugador": "Mitchell Robinson", "equipo": "BOS", "rival": "SA", "partido": "SA @ BOS", "mercado": "Puntos", "linea": 17.5, "proyeccion": 17.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 17.5 vs línea 17.5 (OVER)"}, {"id": "prop_116_John Gibson_Asistencias", "liga": "NBA", "jugador": "John Gibson", "equipo": "DET", "rival": "NYR", "partido": "NYR @ DET", "mercado": "Asistencias", "linea": 0.5, "proyeccion": 0.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 0.5 vs línea 0.5 (OVER)"}, {"id": "prop_117_Jonathan Huberdeau_Tiros a Portería", "liga": "NBA", "jugador": "Jonathan Huberdeau", "equipo": "CGY", "rival": "PHI", "partido": "PHI @ CGY", "mercado": "Tiros a Portería", "linea": 3.5, "proyeccion": 3.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 3.5 vs línea 3.5 (OVER)"}, {"id": "prop_118_Jayson Tatum_Puntos", "liga": "NBA", "jugador": "Jayson Tatum", "equipo": "BOS", "rival": "SA", "partido": "SA @ BOS", "mercado": "Puntos", "linea": 23.5, "proyeccion": 23.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 23.5 vs línea 23.5 (OVER)"}, {"id": "prop_119_Mitchell Robinson_Rebotes", "liga": "NBA", "jugador": "Mitchell Robinson", "equipo": "BOS", "rival": "SA", "partido": "SA @ BOS", "mercado": "Rebotes", "linea": 5.5, "proyeccion": 5.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 5.5 vs línea 5.5 (OVER)"}], "top10": [{"id": "prop_0_Casey Cizikas_Tiros a Portería", "liga": "NBA", "jugador": "Casey Cizikas", "equipo": "NYI", "rival": "CAR", "partido": "CAR @ NYI", "mercado": "Tiros a Portería", "linea": 3.5, "proyeccion": 3.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 3.5 vs línea 3.5 (OVER)"}, {"id": "prop_1_Vladimir Tarasenko_Tiros a Portería", "liga": "NBA", "jugador": "Vladimir Tarasenko", "equipo": "NYR", "rival": "DET", "partido": "DET @ NYR", "mercado": "Tiros a Portería", "linea": 3.5, "proyeccion": 3.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 3.5 vs línea 3.5 (OVER)"}, {"id": "prop_2_Bo Horvat_Tiros a Portería", "liga": "NBA", "jugador": "Bo Horvat", "equipo": "NYI", "rival": "CAR", "partido": "CAR @ NYI", "mercado": "Tiros a Portería", "linea": 2.5, "proyeccion": 2.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 2.5 vs línea 2.5 (OVER)"}, {"id": "prop_3_De'Aaron Fox_Rebotes", "liga": "NBA", "jugador": "De'Aaron Fox", "equipo": "SA", "rival": "BOS", "partido": "BOS @ SA", "mercado": "Rebotes", "linea": 6.5, "proyeccion": 6.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 6.5 vs línea 6.5 (OVER)"}, {"id": "prop_4_De'Aaron Fox_Puntos", "liga": "NBA", "jugador": "De'Aaron Fox", "equipo": "SA", "rival": "BOS", "partido": "BOS @ SA", "mercado": "Puntos", "linea": 20.5, "proyeccion": 20.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 20.5 vs línea 20.5 (OVER)"}, {"id": "prop_5_Tobias Harris_Rebotes", "liga": "NBA", "jugador": "Tobias Harris", "equipo": "SA", "rival": "BOS", "partido": "BOS @ SA", "mercado": "Rebotes", "linea": 7.5, "proyeccion": 7.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 7.5 vs línea 7.5 (OVER)"}, {"id": "prop_6_Jaccob Slavin_Tiros a Portería", "liga": "NBA", "jugador": "Jaccob Slavin", "equipo": "CAR", "rival": "NYI", "partido": "NYI @ CAR", "mercado": "Tiros a Portería", "linea": 2.5, "proyeccion": 2.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 2.5 vs línea 2.5 (OVER)"}, {"id": "prop_7_Ryan Strome_Tiros a Portería", "liga": "NBA", "jugador": "Ryan Strome", "equipo": "CGY", "rival": "PHI", "partido": "PHI @ CGY", "mercado": "Tiros a Portería", "linea": 3.5, "proyeccion": 3.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 3.5 vs línea 3.5 (OVER)"}, {"id": "prop_8_Nicolas Deslauriers_Tiros a Portería", "liga": "NBA", "jugador": "Nicolas Deslauriers", "equipo": "CAR", "rival": "NYI", "partido": "NYI @ CAR", "mercado": "Tiros a Portería", "linea": 3.5, "proyeccion": 3.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 3.5 vs línea 3.5 (OVER)"}, {"id": "prop_9_Brayden Schenn_Puntos", "liga": "NBA", "jugador": "Brayden Schenn", "equipo": "NYI", "rival": "CAR", "partido": "CAR @ NYI", "mercado": "Puntos", "linea": 1.5, "proyeccion": 1.5, "lado": "OVER", "probabilidad": 52.0, "momio": -110, "edge": -0.38, "kelly": 0.0, "minutos": 0.0, "usage_delta": 0.0, "fga_proy": 0.0, "pot_ast": 0.0, "razon": "Proy. 1.5 vs línea 1.5 (OVER)"}], "equipos": [{"equipo": "meta", "liga": "NBA", "rival": "", "condicion": "HOY", "pace": 0.0, "puntos_proy": 0.0, "off_rtg": 0.0, "def_rtg": 0.0, "bajas": [], "beneficiados": []}, {"equipo": "equipos", "liga": "NBA", "rival": "", "condicion": "HOY", "pace": 0.0, "puntos_proy": 0.0, "off_rtg": 0.0, "def_rtg": 0.0, "bajas": [], "beneficiados": []}, {"equipo": "dvp", "liga": "NBA", "rival": "", "condicion": "HOY", "pace": 0.0, "puntos_proy": 0.0, "off_rtg": 0.0, "def_rtg": 0.0, "bajas": [], "beneficiados": []}], "historial": [{"id": "11/12/2026_De'Aaron Fox_Puntos_OVER", "fecha": "11/12/2026", "liga": "NBA", "jugador": "De'Aaron Fox", "partido": "BOS @ SA", "mercado": "Puntos", "lado": "OVER", "linea": 20.5, "proyeccion": 20.5, "momio": -110, "edge": -0.38, "probabilidad": 52.0, "resultado_real": null, "estado": "PENDIENTE"}, {"id": "11/12/2026_De'Aaron Fox_Rebotes_OVER", "fecha": "11/12/2026", "liga": "NBA", "jugador": "De'Aaron Fox", "partido": "BOS @ SA", "mercado": "Rebotes", "lado": "OVER", "linea": 6.5, "proyeccion": 6.5, "momio": -110, "edge": -0.38, "probabilidad": 52.0, "resultado_real": null, "estado": "PENDIENTE"}, {"id": "11/12/2026_Bo Horvat_Tiros a Portería_OVER", "fecha": "11/12/2026", "liga": "NBA", "jugador": "Bo Horvat", "partido": "CAR @ NYI", "mercado": "Tiros a Portería", "lado": "OVER", "linea": 2.5, "proyeccion": 2.5, "momio": -110, "edge": -0.38, "probabilidad": 52.0, "resultado_real": null, "estado": "PENDIENTE"}, {"id": "11/12/2026_Vladimir Tarasenko_Tiros a Portería_OVER", "fecha": "11/12/2026", "liga": "NBA", "jugador": "Vladimir Tarasenko", "partido": "DET @ NYR", "mercado": "Tiros a Portería", "lado": "OVER", "linea": 3.5, "proyeccion": 3.5, "momio": -110, "edge": -0.38, "probabilidad": 52.0, "resultado_real": null, "estado": "PENDIENTE"}, {"id": "11/12/2026_Casey Cizikas_Tiros a Portería_OVER", "fecha": "11/12/2026", "liga": "NBA", "jugador": "Casey Cizikas", "partido": "CAR @ NYI", "mercado": "Tiros a Portería", "lado": "OVER", "linea": 3.5, "proyeccion": 3.5, "momio": -110, "edge": -0.38, "probabilidad": 52.0, "resultado_real": null, "estado": "PENDIENTE"}]}</script>
+  <script>
+    
+function initTheme() {
+  const saved = localStorage.getItem('proplab_theme');
+  if (saved === 'light') document.body.classList.add('light');
+  updateThemeBtn();
+}
+function toggleTheme() {
+  document.body.classList.toggle('light');
+  localStorage.setItem('proplab_theme', document.body.classList.contains('light') ? 'light' : 'dark');
+  updateThemeBtn();
+}
+function updateThemeBtn() {
+  const btn = document.getElementById('themeBtn');
+  if (btn) btn.textContent = document.body.classList.contains('light') ? 'Modo Oscuro' : 'Modo Claro';
+}
+function getBoleto() {
+  try {
+    return JSON.parse(localStorage.getItem('proplab_boleto') || '[]');
+  } catch (e) {
+    return [];
+  }
+}
+function saveBoleto(arr) {
+  localStorage.setItem('proplab_boleto', JSON.stringify(arr));
+  renderBoletoBar();
+}
+function togglePickBoleto(pickObj) {
+  const list = getBoleto();
+  const idx = list.findIndex(x => x.id === pickObj.id);
+  if (idx >= 0) {
+    list.splice(idx, 1);
+  } else {
+    list.push(pickObj);
+  }
+  saveBoleto(list);
+  if (typeof renderAll === 'function') renderAll();
+}
+function americanToDecimal(odds) {
+  const o = Number(odds) || -110;
+  return o > 0 ? (o / 100) + 1 : (100 / Math.abs(o)) + 1;
+}
+function decimalToAmerican(dec) {
+  if (dec <= 1.01) return -10000;
+  if (dec >= 2.0) return '+' + Math.round((dec - 1) * 100);
+  return Math.round(-100 / (dec - 1));
+}
+function renderBoletoBar() {
+  const bar = document.getElementById('boletoBar');
+  if (!bar) return;
+  const list = getBoleto();
+  if (list.length === 0) {
+    bar.style.display = 'none';
+    return;
+  }
+  bar.style.display = 'block';
+  let decTotal = 1;
+  let probTotal = 1;
+  list.forEach(item => {
+    decTotal *= americanToDecimal(item.momio);
+    probTotal *= ((Number(item.probabilidad) || 55) / 100);
+  });
+  const amTotal = decimalToAmerican(decTotal);
+  const stake = Number((document.getElementById('stakeInput') || {}).value || 200);
+  const payout = (stake * decTotal).toFixed(2);
+  const summaryEl = document.getElementById('boletoSummary');
+  if (summaryEl) {
+    summaryEl.innerHTML = '<strong>Mi Boleto (' + list.length + ' legs)</strong> · Momio Parlay: <span style="color:var(--accent);font-weight:800">' + amTotal + '</span> · Prob. Sim: <strong>' + (probTotal * 100).toFixed(1) + '%</strong> · Cobro est. ($' + stake + '): <strong style="color:var(--accent)">$' + payout + '</strong>';
+  }
+}
+function leagueBadge(liga) {
+  const l = (liga || 'NBA').toUpperCase();
+  const cls = l === 'NHL' ? 'badge-nhl' : (l === 'NFL' ? 'badge-nfl' : 'badge-nba');
+  return '<span class="badge ' + cls + '">' + l + '</span>';
+}
+function formatOdds(o) {
+  const n = Number(o) || -110;
+  return n > 0 ? '+' + n : '' + n;
+}
+
+    const DB = JSON.parse(document.getElementById('proplab-data').textContent);
+    let ligaFiltro = 'TODOS';
+    let histFiltro = 'TODOS';
+
+    function setLiga(l) {
+      ligaFiltro = l;
+      document.querySelectorAll('#ligaPills .pill').forEach(b => {
+        b.classList.toggle('active', b.dataset.liga === l);
+      });
+      renderAll();
+    }
+
+    function setHistFilter(e) {
+      histFiltro = e;
+      document.querySelectorAll('#histPills .pill').forEach(b => {
+        b.classList.toggle('active', b.dataset.est === e);
+      });
+      renderHistorial();
+    }
+
+    function renderKPIs() {
+      const hist = DB.historial || [];
+      const ganados = hist.filter(x => x.estado === 'GANADO').length;
+      const perdidos = hist.filter(x => x.estado === 'PERDIDO').length;
+      const totalDec = ganados + perdidos;
+      const winRate = totalDec > 0 ? ((ganados / totalDec) * 100).toFixed(1) + '%' : 'N/D';
+      const topEdge = (DB.top10 && DB.top10.length > 0) ? '+' + DB.top10[0].edge + '%' : '0.0%';
+
+      document.getElementById('kpiGrid').innerHTML =
+        '<div class="kpi-card"><div class="kpi-label">Juegos Hoy (MST)</div><div class="kpi-val">' + DB.partidos.length + '</div><div class="kpi-sub">NBA · NHL · NFL</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">Props Simulados</div><div class="kpi-val">' + DB.props.length + '</div><div class="kpi-sub">10,000 escenarios c/u</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">Mejor Edge Hoy</div><div class="kpi-val" style="color:var(--accent)">' + topEdge + '</div><div class="kpi-sub">Valor esperado +EV</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">Récord Historial</div><div class="kpi-val">' + ganados + '-' + perdidos + '</div><div class="kpi-sub">Efectividad: ' + winRate + '</div></div>';
+    }
+
+    function renderTop10() {
+      const grid = document.getElementById('top10Grid');
+      const boleto = getBoleto();
+      let items = (DB.props || []).slice();
+      if (ligaFiltro !== 'TODOS') {
+        items = items.filter(p => p.liga === ligaFiltro);
+      }
+      items.sort((a, b) => (b.edge - a.edge) || (b.probabilidad - a.probabilidad));
+      items = items.slice(0, 10);
+
+      if (items.length === 0) {
+        grid.innerHTML = '<div class="empty-msg">No hay player props disponibles para este filtro en la cartelera de hoy (MST).</div>';
+        return;
+      }
+
+      grid.innerHTML = items.map((p, idx) => {
+        const added = boleto.some(x => x.id === p.id);
+        const sideCls = p.lado === 'OVER' ? 'badge-over' : 'badge-under';
+        const dataStr = encodeURIComponent(JSON.stringify(p));
+        return '<article class="card">' +
+          '<div class="card-top">' +
+            '<div style="display:flex;align-items:center;gap:6px">' +
+              '<span class="badge" style="background:var(--blue-soft);color:var(--blue)">#' + (idx + 1) + '</span>' +
+              leagueBadge(p.liga) +
+            '</div>' +
+            '<span class="badge badge-edge">EDGE +' + p.edge + '% · Prob ' + p.probabilidad + '%</span>' +
+          '</div>' +
+          '<div>' +
+            '<div class="player-name">' + p.jugador + '</div>' +
+            '<div class="matchup-txt">' + p.partido + ' · <strong>' + p.mercado + '</strong></div>' +
+          '</div>' +
+          '<div class="metrics-row">' +
+            '<div><div class="m-lbl">Pick &amp; Línea</div><div class="m-val"><span class="badge ' + sideCls + '">' + p.lado + ' ' + p.linea + '</span></div></div>' +
+            '<div><div class="m-lbl">Proy. Sim</div><div class="m-val" style="color:var(--accent)">' + p.proyeccion + '</div></div>' +
+            '<div><div class="m-lbl">Momio</div><div class="m-val">' + formatOdds(p.momio) + '</div></div>' +
+          '</div>' +
+          '<div class="reason-box">' + p.razon + '</div>' +
+          '<button class="btn-add ' + (added ? 'added' : '') + '" onclick="togglePickBoleto(JSON.parse(decodeURIComponent(\'' + dataStr + '\')))">' +
+            (added ? 'En Mi Boleto ✓' : '+ Agregar a Mi Boleto') +
+          '</button>' +
+        '</article>';
+      }).join('');
+    }
+
+    function renderJuegos() {
+      const grid = document.getElementById('juegosGrid');
+      let games = DB.partidos || [];
+      if (ligaFiltro !== 'TODOS') {
+        games = games.filter(g => g.liga === ligaFiltro);
+      }
+      if (games.length === 0) {
+        grid.innerHTML = '<div class="empty-msg">Sin partidos programados para hoy (MST) en esta liga.</div>';
+        return;
+      }
+
+      grid.innerHTML = games.map(g => {
+        const bajasHtml = (g.bajas && g.bajas.length > 0)
+          ? g.bajas.map(b => '<span class="badge badge-out" style="margin:2px 4px 2px 0;display:inline-block">' + b.jugador + ' (' + b.estado + ')</span>').join('')
+          : '<span style="font-size:12px;color:var(--text-muted)">Sin bajas mayores reportadas</span>';
+
+        return '<article class="card">' +
+          '<div class="card-top">' +
+            leagueBadge(g.liga) +
+            '<span class="matchup-txt"><strong>' + g.hora_mst + '</strong> · Total Proy: ' + g.total_proyectado + '</span>' +
+          '</div>' +
+          '<div class="score-box">' +
+            '<div class="team-col"><span class="team-name">' + g.visitante + '</span><span class="team-prob">Prob: ' + g.prob_visitante + '%</span></div>' +
+            '<div class="score-num">' + g.marcador_visitante + ' - ' + g.marcador_local + '</div>' +
+            '<div class="team-col" style="text-align:right"><span class="team-name">' + g.local + '</span><span class="team-prob">Prob: ' + g.prob_local + '%</span></div>' +
+          '</div>' +
+          '<div><div class="m-lbl" style="margin-bottom:4px">Reporte de Bajas</div>' + bajasHtml + '</div>' +
+          '<div class="reason-box">' + g.impacto + '</div>' +
+        '</article>';
+      }).join('');
+    }
+
+    function renderHistorial() {
+      const wrap = document.getElementById('historialWrap');
+      let hist = DB.historial || [];
+      if (histFiltro !== 'TODOS') {
+        hist = hist.filter(h => h.estado === histFiltro);
+      }
+      if (hist.length === 0) {
+        wrap.innerHTML = '<div class="empty-msg">Aún no hay registros en esta categoría del historial.</div>';
+        return;
+      }
+      const rows = hist.slice(0, 40).map(h => {
+        const stCls = h.estado === 'GANADO' ? 'badge-over' : (h.estado === 'PERDIDO' ? 'badge-out' : 'badge-under');
+        const realTxt = (h.resultado_real !== null && h.resultado_real !== undefined) ? h.resultado_real : '-';
+        return '<tr>' +
+          '<td>' + h.fecha + '</td>' +
+          '<td>' + leagueBadge(h.liga) + '</td>' +
+          '<td><strong>' + h.jugador + '</strong><br><span class="matchup-txt">' + h.partido + '</span></td>' +
+          '<td>' + h.mercado + ' <strong>' + h.lado + ' ' + h.linea + '</strong></td>' +
+          '<td>' + h.proyeccion + '</td>' +
+          '<td>' + realTxt + '</td>' +
+          '<td>+' + h.edge + '%</td>' +
+          '<td><span class="badge ' + stCls + '">' + h.estado + '</span></td>' +
+        '</tr>';
+      }).join('');
+
+      wrap.innerHTML = '<table><thead><tr><th>Fecha</th><th>Liga</th><th>Jugador</th><th>Pick</th><th>Proy</th><th>Real</th><th>Edge</th><th>Estado</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    }
+
+    function renderAll() {
+      renderKPIs();
+      renderTop10();
+      renderJuegos();
+      renderHistorial();
+      renderBoletoBar();
+    }
+
+    initTheme();
+    renderAll();
+  </script>
+</body>
+</html>

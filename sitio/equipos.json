@@ -1,0 +1,5324 @@
+{
+  "meta": {
+    "plataforma": "PropLab",
+    "zona_horaria": "America/Hermosillo (MST / UTC-7)",
+    "fecha_hoy": "11/12/2026",
+    "dd_mm": "11/12",
+    "actualizado_mst": "11/12/2026 01:29 PM MST",
+    "total_juegos_hoy": 5,
+    "total_props_hoy": 120
+  },
+  "equipos": {
+    "NBA_2": {
+      "id": "2",
+      "deporte": "NBA",
+      "nombre": "Boston Celtics",
+      "nombre_corto": "Celtics",
+      "abreviatura": "BOS",
+      "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
+      "record": "16-8",
+      "racha": [
+        "P",
+        "G",
+        "G",
+        "G",
+        "G"
+      ],
+      "pf_temp": 111.29,
+      "pc_temp": 102.71,
+      "pf_l5": 112.6,
+      "pc_l5": 105.2,
+      "pf_l10": 106.4,
+      "pc_l10": 101.9,
+      "over_rate_l10": 20.0,
+      "ats_rate_l10": 80.0,
+      "h2h_pf": 105.0,
+      "h2h_juegos": 1,
+      "juegos_recientes": [
+        {
+          "fecha": "2026-10-30T23:30Z",
+          "pts_favor": 125.0,
+          "pts_contra": 111.0,
+          "total": 236.0,
+          "margen": 14.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "4"
+        },
+        {
+          "fecha": "2026-11-01T20:30Z",
+          "pts_favor": 108.0,
+          "pts_contra": 97.0,
+          "total": 205.0,
+          "margen": 11.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "19"
+        },
+        {
+          "fecha": "2026-11-03T01:30Z",
+          "pts_favor": 93.0,
+          "pts_contra": 109.0,
+          "total": 202.0,
+          "margen": -16.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "10"
+        },
+        {
+          "fecha": "2026-11-05T00:30Z",
+          "pts_favor": 109.0,
+          "pts_contra": 102.0,
+          "total": 211.0,
+          "margen": 7.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "15"
+        },
+        {
+          "fecha": "2026-11-07T00:00Z",
+          "pts_favor": 119.0,
+          "pts_contra": 80.0,
+          "total": 199.0,
+          "margen": 39.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "30"
+        },
+        {
+          "fecha": "2026-11-09T01:00Z",
+          "pts_favor": 117.0,
+          "pts_contra": 97.0,
+          "total": 214.0,
+          "margen": 20.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "15"
+        },
+        {
+          "fecha": "2026-11-11T01:00Z",
+          "pts_favor": 123.0,
+          "pts_contra": 101.0,
+          "total": 224.0,
+          "margen": 22.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "20"
+        },
+        {
+          "fecha": "2026-11-12T00:00Z",
+          "pts_favor": 98.0,
+          "pts_contra": 93.0,
+          "total": 191.0,
+          "margen": 5.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "28"
+        },
+        {
+          "fecha": "2026-11-15T23:00Z",
+          "pts_favor": 131.0,
+          "pts_contra": 94.0,
+          "total": 225.0,
+          "margen": 37.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "6"
+        },
+        {
+          "fecha": "2026-11-17T00:00Z",
+          "pts_favor": 105.0,
+          "pts_contra": 115.0,
+          "total": 220.0,
+          "margen": -10.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "19"
+        },
+        {
+          "fecha": "2026-11-19T02:30Z",
+          "pts_favor": 101.0,
+          "pts_contra": 105.0,
+          "total": 206.0,
+          "margen": -4.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "7"
+        },
+        {
+          "fecha": "2026-11-22T03:00Z",
+          "pts_favor": 96.0,
+          "pts_contra": 97.0,
+          "total": 193.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "23"
+        },
+        {
+          "fecha": "2026-11-23T01:30Z",
+          "pts_favor": 87.0,
+          "pts_contra": 88.0,
+          "total": 175.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "9"
+        },
+        {
+          "fecha": "2026-11-25T01:00Z",
+          "pts_favor": 131.0,
+          "pts_contra": 116.0,
+          "total": 247.0,
+          "margen": 15.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "27"
+        },
+        {
+          "fecha": "2026-11-28T01:00Z",
+          "pts_favor": 86.0,
+          "pts_contra": 87.0,
+          "total": 173.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "1"
+        },
+        {
+          "fecha": "2026-11-29T21:00Z",
+          "pts_favor": 105.0,
+          "pts_contra": 126.0,
+          "total": 231.0,
+          "margen": -21.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "24"
+        },
+        {
+          "fecha": "2026-12-01T01:00Z",
+          "pts_favor": 125.0,
+          "pts_contra": 101.0,
+          "total": 226.0,
+          "margen": 24.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "6"
+        },
+        {
+          "fecha": "2026-12-03T00:30Z",
+          "pts_favor": 105.0,
+          "pts_contra": 99.0,
+          "total": 204.0,
+          "margen": 6.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "30"
+        },
+        {
+          "fecha": "2026-12-06T00:30Z",
+          "pts_favor": 117.0,
+          "pts_contra": 103.0,
+          "total": 220.0,
+          "margen": 14.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "8"
+        },
+        {
+          "fecha": "2026-12-09T00:00Z",
+          "pts_favor": 111.0,
+          "pts_contra": 97.0,
+          "total": 208.0,
+          "margen": 14.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "1"
+        }
+      ]
+    },
+    "NBA_24": {
+      "id": "24",
+      "deporte": "NBA",
+      "nombre": "San Antonio Spurs",
+      "nombre_corto": "Spurs",
+      "abreviatura": "SA",
+      "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+      "record": "20-5",
+      "racha": [
+        "G",
+        "P",
+        "G",
+        "G",
+        "G"
+      ],
+      "pf_temp": 117.44,
+      "pc_temp": 106.76,
+      "pf_l5": 121.8,
+      "pc_l5": 111.8,
+      "pf_l10": 118.0,
+      "pc_l10": 108.1,
+      "over_rate_l10": 70.0,
+      "ats_rate_l10": 80.0,
+      "h2h_pf": 126.0,
+      "h2h_juegos": 1,
+      "juegos_recientes": [
+        {
+          "fecha": "2026-11-01T00:00Z",
+          "pts_favor": 121.0,
+          "pts_contra": 111.0,
+          "total": 232.0,
+          "margen": 10.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "16"
+        },
+        {
+          "fecha": "2026-11-03T01:30Z",
+          "pts_favor": 119.0,
+          "pts_contra": 97.0,
+          "total": 216.0,
+          "margen": 22.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "26"
+        },
+        {
+          "fecha": "2026-11-05T02:30Z",
+          "pts_favor": 112.0,
+          "pts_contra": 111.0,
+          "total": 223.0,
+          "margen": 1.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "6"
+        },
+        {
+          "fecha": "2026-11-07T03:00Z",
+          "pts_favor": 124.0,
+          "pts_contra": 109.0,
+          "total": 233.0,
+          "margen": 15.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "23"
+        },
+        {
+          "fecha": "2026-11-08T03:00Z",
+          "pts_favor": 125.0,
+          "pts_contra": 103.0,
+          "total": 228.0,
+          "margen": 22.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "22"
+        },
+        {
+          "fecha": "2026-11-10T02:00Z",
+          "pts_favor": 122.0,
+          "pts_contra": 96.0,
+          "total": 218.0,
+          "margen": 26.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "21"
+        },
+        {
+          "fecha": "2026-11-12T01:00Z",
+          "pts_favor": 124.0,
+          "pts_contra": 119.0,
+          "total": 243.0,
+          "margen": 5.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "4"
+        },
+        {
+          "fecha": "2026-11-14T02:30Z",
+          "pts_favor": 123.0,
+          "pts_contra": 85.0,
+          "total": 208.0,
+          "margen": 38.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "9"
+        },
+        {
+          "fecha": "2026-11-15T22:00Z",
+          "pts_favor": 110.0,
+          "pts_contra": 102.0,
+          "total": 212.0,
+          "margen": 8.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "26"
+        },
+        {
+          "fecha": "2026-11-18T01:00Z",
+          "pts_favor": 93.0,
+          "pts_contra": 105.0,
+          "total": 198.0,
+          "margen": -12.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "8"
+        },
+        {
+          "fecha": "2026-11-20T01:00Z",
+          "pts_favor": 124.0,
+          "pts_contra": 112.0,
+          "total": 236.0,
+          "margen": 12.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "12"
+        },
+        {
+          "fecha": "2026-11-22T01:00Z",
+          "pts_favor": 114.0,
+          "pts_contra": 91.0,
+          "total": 205.0,
+          "margen": 23.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "3"
+        },
+        {
+          "fecha": "2026-11-24T03:00Z",
+          "pts_favor": 123.0,
+          "pts_contra": 107.0,
+          "total": 230.0,
+          "margen": 16.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "23"
+        },
+        {
+          "fecha": "2026-11-26T03:00Z",
+          "pts_favor": 111.0,
+          "pts_contra": 116.0,
+          "total": 227.0,
+          "margen": -5.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "22"
+        },
+        {
+          "fecha": "2026-11-28T02:30Z",
+          "pts_favor": 99.0,
+          "pts_contra": 96.0,
+          "total": 195.0,
+          "margen": 3.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "13"
+        },
+        {
+          "fecha": "2026-11-29T21:00Z",
+          "pts_favor": 126.0,
+          "pts_contra": 105.0,
+          "total": 231.0,
+          "margen": 21.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "2"
+        },
+        {
+          "fecha": "2026-12-01T01:00Z",
+          "pts_favor": 125.0,
+          "pts_contra": 132.0,
+          "total": 257.0,
+          "margen": -7.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "15"
+        },
+        {
+          "fecha": "2026-12-03T01:00Z",
+          "pts_favor": 120.0,
+          "pts_contra": 109.0,
+          "total": 229.0,
+          "margen": 11.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "28"
+        },
+        {
+          "fecha": "2026-12-05T02:30Z",
+          "pts_favor": 129.0,
+          "pts_contra": 122.0,
+          "total": 251.0,
+          "margen": 7.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "6"
+        },
+        {
+          "fecha": "2026-12-09T02:30Z",
+          "pts_favor": 109.0,
+          "pts_contra": 91.0,
+          "total": 200.0,
+          "margen": 18.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "29"
+        }
+      ]
+    },
+    "NHL_5": {
+      "id": "5",
+      "deporte": "NHL",
+      "nombre": "Detroit Red Wings",
+      "nombre_corto": "Red Wings",
+      "abreviatura": "DET",
+      "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/det.png",
+      "record": "10-20",
+      "racha": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "pf_temp": 2.47,
+      "pc_temp": 3.17,
+      "pf_l5": 1.4,
+      "pc_l5": 4.6,
+      "pf_l10": 1.9,
+      "pc_l10": 3.1,
+      "over_rate_l10": 20.0,
+      "ats_rate_l10": 60.0,
+      "h2h_pf": 0.0,
+      "h2h_juegos": 1,
+      "juegos_recientes": [
+        {
+          "fecha": "2026-10-25T02:00Z",
+          "pts_favor": 1.0,
+          "pts_contra": 4.0,
+          "total": 5.0,
+          "margen": -3.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "3"
+        },
+        {
+          "fecha": "2026-10-27T01:30Z",
+          "pts_favor": 4.0,
+          "pts_contra": 3.0,
+          "total": 7.0,
+          "margen": 1.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "6"
+        },
+        {
+          "fecha": "2026-10-29T23:30Z",
+          "pts_favor": 4.0,
+          "pts_contra": 1.0,
+          "total": 5.0,
+          "margen": 3.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "4"
+        },
+        {
+          "fecha": "2026-10-31T17:00Z",
+          "pts_favor": 4.0,
+          "pts_contra": 5.0,
+          "total": 9.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "19"
+        },
+        {
+          "fecha": "2026-11-03T00:00Z",
+          "pts_favor": 5.0,
+          "pts_contra": 3.0,
+          "total": 8.0,
+          "margen": 2.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "26"
+        },
+        {
+          "fecha": "2026-11-04T00:00Z",
+          "pts_favor": 2.0,
+          "pts_contra": 4.0,
+          "total": 6.0,
+          "margen": -2.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "20"
+        },
+        {
+          "fecha": "2026-11-06T00:00Z",
+          "pts_favor": 1.0,
+          "pts_contra": 2.0,
+          "total": 3.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "37"
+        },
+        {
+          "fecha": "2026-11-08T02:00Z",
+          "pts_favor": 0.0,
+          "pts_contra": 4.0,
+          "total": 4.0,
+          "margen": -4.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "17"
+        },
+        {
+          "fecha": "2026-11-11T01:00Z",
+          "pts_favor": 2.0,
+          "pts_contra": 3.0,
+          "total": 5.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "19"
+        },
+        {
+          "fecha": "2026-11-13T00:30Z",
+          "pts_favor": 4.0,
+          "pts_contra": 5.0,
+          "total": 9.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "26"
+        },
+        {
+          "fecha": "2026-11-15T00:00Z",
+          "pts_favor": 2.0,
+          "pts_contra": 0.0,
+          "total": 2.0,
+          "margen": 2.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "20"
+        },
+        {
+          "fecha": "2026-11-19T00:30Z",
+          "pts_favor": 1.0,
+          "pts_contra": 4.0,
+          "total": 5.0,
+          "margen": -3.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "1"
+        },
+        {
+          "fecha": "2026-11-22T00:00Z",
+          "pts_favor": 2.0,
+          "pts_contra": 3.0,
+          "total": 5.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "12"
+        },
+        {
+          "fecha": "2026-11-26T00:30Z",
+          "pts_favor": 5.0,
+          "pts_contra": 1.0,
+          "total": 6.0,
+          "margen": 4.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "22"
+        },
+        {
+          "fecha": "2026-11-27T20:00Z",
+          "pts_favor": 2.0,
+          "pts_contra": 0.0,
+          "total": 2.0,
+          "margen": 2.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "29"
+        },
+        {
+          "fecha": "2026-11-29T00:00Z",
+          "pts_favor": 2.0,
+          "pts_contra": 3.0,
+          "total": 5.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "27"
+        },
+        {
+          "fecha": "2026-12-02T00:00Z",
+          "pts_favor": 1.0,
+          "pts_contra": 3.0,
+          "total": 4.0,
+          "margen": -2.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "3"
+        },
+        {
+          "fecha": "2026-12-04T00:00Z",
+          "pts_favor": 0.0,
+          "pts_contra": 4.0,
+          "total": 4.0,
+          "margen": -4.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "17"
+        },
+        {
+          "fecha": "2026-12-05T18:00Z",
+          "pts_favor": 3.0,
+          "pts_contra": 6.0,
+          "total": 9.0,
+          "margen": -3.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "1"
+        },
+        {
+          "fecha": "2026-12-10T00:00Z",
+          "pts_favor": 1.0,
+          "pts_contra": 7.0,
+          "total": 8.0,
+          "margen": -6.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "11"
+        }
+      ]
+    },
+    "NHL_13": {
+      "id": "13",
+      "deporte": "NHL",
+      "nombre": "New York Rangers",
+      "nombre_corto": "Rangers",
+      "abreviatura": "NYR",
+      "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nyr.png",
+      "record": "15-16",
+      "racha": [
+        "P",
+        "G",
+        "P",
+        "P",
+        "P"
+      ],
+      "pf_temp": 2.81,
+      "pc_temp": 3.13,
+      "pf_l5": 3.0,
+      "pc_l5": 5.4,
+      "pf_l10": 2.3,
+      "pc_l10": 4.0,
+      "over_rate_l10": 40.0,
+      "ats_rate_l10": 50.0,
+      "h2h_pf": 2.0,
+      "h2h_juegos": 1,
+      "juegos_recientes": [
+        {
+          "fecha": "2026-10-22T23:00Z",
+          "pts_favor": 4.0,
+          "pts_contra": 5.0,
+          "total": 9.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "21"
+        },
+        {
+          "fecha": "2026-10-24T23:00Z",
+          "pts_favor": 4.0,
+          "pts_contra": 7.0,
+          "total": 11.0,
+          "margen": -3.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "14"
+        },
+        {
+          "fecha": "2026-10-26T23:00Z",
+          "pts_favor": 3.0,
+          "pts_contra": 6.0,
+          "total": 9.0,
+          "margen": -3.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "8"
+        },
+        {
+          "fecha": "2026-11-01T23:00Z",
+          "pts_favor": 1.0,
+          "pts_contra": 4.0,
+          "total": 5.0,
+          "margen": -3.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "6"
+        },
+        {
+          "fecha": "2026-11-04T00:00Z",
+          "pts_favor": 3.0,
+          "pts_contra": 1.0,
+          "total": 4.0,
+          "margen": 2.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "19"
+        },
+        {
+          "fecha": "2026-11-06T00:00Z",
+          "pts_favor": 3.0,
+          "pts_contra": 2.0,
+          "total": 5.0,
+          "margen": 1.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "15"
+        },
+        {
+          "fecha": "2026-11-07T22:00Z",
+          "pts_favor": 4.0,
+          "pts_contra": 3.0,
+          "total": 7.0,
+          "margen": 1.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "124292"
+        },
+        {
+          "fecha": "2026-11-10T01:00Z",
+          "pts_favor": 1.0,
+          "pts_contra": 3.0,
+          "total": 4.0,
+          "margen": -2.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "6"
+        },
+        {
+          "fecha": "2026-11-12T00:30Z",
+          "pts_favor": 3.0,
+          "pts_contra": 1.0,
+          "total": 4.0,
+          "margen": 2.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "3"
+        },
+        {
+          "fecha": "2026-11-14T02:00Z",
+          "pts_favor": 5.0,
+          "pts_contra": 1.0,
+          "total": 6.0,
+          "margen": 4.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "22"
+        },
+        {
+          "fecha": "2026-11-17T00:30Z",
+          "pts_favor": 3.0,
+          "pts_contra": 1.0,
+          "total": 4.0,
+          "margen": 2.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "10"
+        },
+        {
+          "fecha": "2026-11-22T17:30Z",
+          "pts_favor": 2.0,
+          "pts_contra": 5.0,
+          "total": 7.0,
+          "margen": -3.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "7"
+        },
+        {
+          "fecha": "2026-11-26T00:00Z",
+          "pts_favor": 1.0,
+          "pts_contra": 5.0,
+          "total": 6.0,
+          "margen": -4.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "2"
+        },
+        {
+          "fecha": "2026-11-27T22:30Z",
+          "pts_favor": 1.0,
+          "pts_contra": 2.0,
+          "total": 3.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "4"
+        },
+        {
+          "fecha": "2026-11-29T00:00Z",
+          "pts_favor": 1.0,
+          "pts_contra": 0.0,
+          "total": 1.0,
+          "margen": 1.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "3"
+        },
+        {
+          "fecha": "2026-12-01T00:00Z",
+          "pts_favor": 0.0,
+          "pts_contra": 5.0,
+          "total": 5.0,
+          "margen": -5.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "7"
+        },
+        {
+          "fecha": "2026-12-04T00:00Z",
+          "pts_favor": 10.0,
+          "pts_contra": 3.0,
+          "total": 13.0,
+          "margen": 7.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "18"
+        },
+        {
+          "fecha": "2026-12-06T00:00Z",
+          "pts_favor": 3.0,
+          "pts_contra": 4.0,
+          "total": 7.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "17"
+        },
+        {
+          "fecha": "2026-12-08T00:00Z",
+          "pts_favor": 2.0,
+          "pts_contra": 9.0,
+          "total": 11.0,
+          "margen": -7.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "11"
+        },
+        {
+          "fecha": "2026-12-09T00:00Z",
+          "pts_favor": 0.0,
+          "pts_contra": 6.0,
+          "total": 6.0,
+          "margen": -6.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "7"
+        }
+      ]
+    },
+    "NHL_15": {
+      "id": "15",
+      "deporte": "NHL",
+      "nombre": "Philadelphia Flyers",
+      "nombre_corto": "Flyers",
+      "abreviatura": "PHI",
+      "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/phi.png",
+      "record": "10-23",
+      "racha": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "pf_temp": 2.55,
+      "pc_temp": 3.36,
+      "pf_l5": 1.8,
+      "pc_l5": 2.8,
+      "pf_l10": 3.1,
+      "pc_l10": 3.4,
+      "over_rate_l10": 60.0,
+      "ats_rate_l10": 90.0,
+      "h2h_pf": 3.0,
+      "h2h_juegos": 1,
+      "juegos_recientes": [
+        {
+          "fecha": "2026-10-27T23:00Z",
+          "pts_favor": 3.0,
+          "pts_contra": 4.0,
+          "total": 7.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "29"
+        },
+        {
+          "fecha": "2026-10-28T23:30Z",
+          "pts_favor": 2.0,
+          "pts_contra": 5.0,
+          "total": 7.0,
+          "margen": -3.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "23"
+        },
+        {
+          "fecha": "2026-11-01T21:00Z",
+          "pts_favor": 6.0,
+          "pts_contra": 3.0,
+          "total": 9.0,
+          "margen": 3.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "129764"
+        },
+        {
+          "fecha": "2026-11-04T00:00Z",
+          "pts_favor": 2.0,
+          "pts_contra": 4.0,
+          "total": 6.0,
+          "margen": -2.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "30"
+        },
+        {
+          "fecha": "2026-11-06T00:00Z",
+          "pts_favor": 2.0,
+          "pts_contra": 3.0,
+          "total": 5.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "13"
+        },
+        {
+          "fecha": "2026-11-09T00:00Z",
+          "pts_favor": 3.0,
+          "pts_contra": 4.0,
+          "total": 7.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "3"
+        },
+        {
+          "fecha": "2026-11-10T02:30Z",
+          "pts_favor": 3.0,
+          "pts_contra": 1.0,
+          "total": 4.0,
+          "margen": 2.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "22"
+        },
+        {
+          "fecha": "2026-11-12T02:00Z",
+          "pts_favor": 2.0,
+          "pts_contra": 3.0,
+          "total": 5.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "6"
+        },
+        {
+          "fecha": "2026-11-15T00:00Z",
+          "pts_favor": 4.0,
+          "pts_contra": 3.0,
+          "total": 7.0,
+          "margen": 1.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "29"
+        },
+        {
+          "fecha": "2026-11-16T00:30Z",
+          "pts_favor": 2.0,
+          "pts_contra": 5.0,
+          "total": 7.0,
+          "margen": -3.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "6"
+        },
+        {
+          "fecha": "2026-11-18T00:00Z",
+          "pts_favor": 4.0,
+          "pts_contra": 3.0,
+          "total": 7.0,
+          "margen": 1.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "2"
+        },
+        {
+          "fecha": "2026-11-20T00:00Z",
+          "pts_favor": 6.0,
+          "pts_contra": 5.0,
+          "total": 11.0,
+          "margen": 1.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "14"
+        },
+        {
+          "fecha": "2026-11-22T00:00Z",
+          "pts_favor": 4.0,
+          "pts_contra": 3.0,
+          "total": 7.0,
+          "margen": 1.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "10"
+        },
+        {
+          "fecha": "2026-11-26T00:00Z",
+          "pts_favor": 3.0,
+          "pts_contra": 7.0,
+          "total": 10.0,
+          "margen": -4.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "23"
+        },
+        {
+          "fecha": "2026-11-27T20:00Z",
+          "pts_favor": 5.0,
+          "pts_contra": 2.0,
+          "total": 7.0,
+          "margen": 3.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "22"
+        },
+        {
+          "fecha": "2026-11-29T00:30Z",
+          "pts_favor": 1.0,
+          "pts_contra": 2.0,
+          "total": 3.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "12"
+        },
+        {
+          "fecha": "2026-12-01T00:30Z",
+          "pts_favor": 2.0,
+          "pts_contra": 3.0,
+          "total": 5.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "21"
+        },
+        {
+          "fecha": "2026-12-04T00:30Z",
+          "pts_favor": 2.0,
+          "pts_contra": 3.0,
+          "total": 5.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "12"
+        },
+        {
+          "fecha": "2026-12-06T01:00Z",
+          "pts_favor": 1.0,
+          "pts_contra": 2.0,
+          "total": 3.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "30"
+        },
+        {
+          "fecha": "2026-12-09T00:00Z",
+          "pts_favor": 3.0,
+          "pts_contra": 4.0,
+          "total": 7.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "28"
+        }
+      ]
+    },
+    "NHL_3": {
+      "id": "3",
+      "deporte": "NHL",
+      "nombre": "Calgary Flames",
+      "nombre_corto": "Flames",
+      "abreviatura": "CGY",
+      "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/cgy.png",
+      "record": "14-19",
+      "racha": [
+        "G",
+        "P",
+        "P",
+        "G",
+        "G"
+      ],
+      "pf_temp": 2.58,
+      "pc_temp": 3.55,
+      "pf_l5": 3.0,
+      "pc_l5": 4.4,
+      "pf_l10": 2.8,
+      "pc_l10": 3.7,
+      "over_rate_l10": 50.0,
+      "ats_rate_l10": 80.0,
+      "h2h_pf": 4.0,
+      "h2h_juegos": 1,
+      "juegos_recientes": [
+        {
+          "fecha": "2026-11-01T02:00Z",
+          "pts_favor": 2.0,
+          "pts_contra": 5.0,
+          "total": 7.0,
+          "margen": -3.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "17"
+        },
+        {
+          "fecha": "2026-11-03T02:00Z",
+          "pts_favor": 2.0,
+          "pts_contra": 1.0,
+          "total": 3.0,
+          "margen": 1.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "18"
+        },
+        {
+          "fecha": "2026-11-05T03:00Z",
+          "pts_favor": 1.0,
+          "pts_contra": 2.0,
+          "total": 3.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "124292"
+        },
+        {
+          "fecha": "2026-11-07T01:00Z",
+          "pts_favor": 3.0,
+          "pts_contra": 5.0,
+          "total": 8.0,
+          "margen": -2.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "25"
+        },
+        {
+          "fecha": "2026-11-09T00:00Z",
+          "pts_favor": 4.0,
+          "pts_contra": 3.0,
+          "total": 7.0,
+          "margen": 1.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "15"
+        },
+        {
+          "fecha": "2026-11-12T00:30Z",
+          "pts_favor": 1.0,
+          "pts_contra": 3.0,
+          "total": 4.0,
+          "margen": -2.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "13"
+        },
+        {
+          "fecha": "2026-11-15T03:00Z",
+          "pts_favor": 3.0,
+          "pts_contra": 2.0,
+          "total": 5.0,
+          "margen": 1.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "8"
+        },
+        {
+          "fecha": "2026-11-16T01:00Z",
+          "pts_favor": 1.0,
+          "pts_contra": 6.0,
+          "total": 7.0,
+          "margen": -5.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "25"
+        },
+        {
+          "fecha": "2026-11-18T03:00Z",
+          "pts_favor": 5.0,
+          "pts_contra": 2.0,
+          "total": 7.0,
+          "margen": 3.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "18"
+        },
+        {
+          "fecha": "2026-11-20T01:00Z",
+          "pts_favor": 1.0,
+          "pts_contra": 4.0,
+          "total": 5.0,
+          "margen": -3.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "30"
+        },
+        {
+          "fecha": "2026-11-21T20:30Z",
+          "pts_favor": 3.0,
+          "pts_contra": 4.0,
+          "total": 7.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "4"
+        },
+        {
+          "fecha": "2026-11-24T00:30Z",
+          "pts_favor": 1.0,
+          "pts_contra": 2.0,
+          "total": 3.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "14"
+        },
+        {
+          "fecha": "2026-11-26T00:00Z",
+          "pts_favor": 6.0,
+          "pts_contra": 3.0,
+          "total": 9.0,
+          "margen": 3.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "16"
+        },
+        {
+          "fecha": "2026-11-27T18:00Z",
+          "pts_favor": 3.0,
+          "pts_contra": 5.0,
+          "total": 8.0,
+          "margen": -2.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "11"
+        },
+        {
+          "fecha": "2026-11-29T00:00Z",
+          "pts_favor": 0.0,
+          "pts_contra": 1.0,
+          "total": 1.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "13"
+        },
+        {
+          "fecha": "2026-12-02T00:00Z",
+          "pts_favor": 3.0,
+          "pts_contra": 1.0,
+          "total": 4.0,
+          "margen": 2.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "5"
+        },
+        {
+          "fecha": "2026-12-04T01:00Z",
+          "pts_favor": 0.0,
+          "pts_contra": 4.0,
+          "total": 4.0,
+          "margen": -4.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "2"
+        },
+        {
+          "fecha": "2026-12-05T20:30Z",
+          "pts_favor": 3.0,
+          "pts_contra": 10.0,
+          "total": 13.0,
+          "margen": -7.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "23"
+        },
+        {
+          "fecha": "2026-12-09T01:00Z",
+          "pts_favor": 6.0,
+          "pts_contra": 5.0,
+          "total": 11.0,
+          "margen": 1.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "27"
+        },
+        {
+          "fecha": "2026-12-11T00:00Z",
+          "pts_favor": 3.0,
+          "pts_contra": 2.0,
+          "total": 5.0,
+          "margen": 1.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "12"
+        }
+      ]
+    },
+    "NHL_7": {
+      "id": "7",
+      "deporte": "NHL",
+      "nombre": "Carolina Hurricanes",
+      "nombre_corto": "Hurricanes",
+      "abreviatura": "CAR",
+      "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/car.png",
+      "record": "23-7",
+      "racha": [
+        "G",
+        "G",
+        "P",
+        "G",
+        "G"
+      ],
+      "pf_temp": 4.1,
+      "pc_temp": 2.13,
+      "pf_l5": 4.0,
+      "pc_l5": 1.6,
+      "pf_l10": 4.1,
+      "pc_l10": 1.8,
+      "over_rate_l10": 30.0,
+      "ats_rate_l10": 100.0,
+      "h2h_pf": 5.0,
+      "h2h_juegos": 1,
+      "juegos_recientes": [
+        {
+          "fecha": "2026-10-21T02:00Z",
+          "pts_favor": 6.0,
+          "pts_contra": 3.0,
+          "total": 9.0,
+          "margen": 3.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "22"
+        },
+        {
+          "fecha": "2026-10-23T01:00Z",
+          "pts_favor": 5.0,
+          "pts_contra": 6.0,
+          "total": 11.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "6"
+        },
+        {
+          "fecha": "2026-10-24T23:00Z",
+          "pts_favor": 4.0,
+          "pts_contra": 0.0,
+          "total": 4.0,
+          "margen": 4.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "19"
+        },
+        {
+          "fecha": "2026-10-28T00:00Z",
+          "pts_favor": 2.0,
+          "pts_contra": 1.0,
+          "total": 3.0,
+          "margen": 1.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "1"
+        },
+        {
+          "fecha": "2026-10-29T23:00Z",
+          "pts_favor": 3.0,
+          "pts_contra": 2.0,
+          "total": 5.0,
+          "margen": 1.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "29"
+        },
+        {
+          "fecha": "2026-11-01T18:00Z",
+          "pts_favor": 7.0,
+          "pts_contra": 0.0,
+          "total": 7.0,
+          "margen": 7.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "28"
+        },
+        {
+          "fecha": "2026-11-04T01:00Z",
+          "pts_favor": 1.0,
+          "pts_contra": 4.0,
+          "total": 5.0,
+          "margen": -3.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "27"
+        },
+        {
+          "fecha": "2026-11-06T00:00Z",
+          "pts_favor": 5.0,
+          "pts_contra": 3.0,
+          "total": 8.0,
+          "margen": 2.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "12"
+        },
+        {
+          "fecha": "2026-11-08T01:00Z",
+          "pts_favor": 9.0,
+          "pts_contra": 2.0,
+          "total": 11.0,
+          "margen": 7.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "4"
+        },
+        {
+          "fecha": "2026-11-12T17:00Z",
+          "pts_favor": 4.0,
+          "pts_contra": 1.0,
+          "total": 5.0,
+          "margen": 3.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "124292"
+        },
+        {
+          "fecha": "2026-11-14T18:00Z",
+          "pts_favor": 5.0,
+          "pts_contra": 1.0,
+          "total": 6.0,
+          "margen": 4.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "124292"
+        },
+        {
+          "fecha": "2026-11-20T00:00Z",
+          "pts_favor": 1.0,
+          "pts_contra": 2.0,
+          "total": 3.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "10"
+        },
+        {
+          "fecha": "2026-11-21T18:00Z",
+          "pts_favor": 7.0,
+          "pts_contra": 4.0,
+          "total": 11.0,
+          "margen": 3.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "6"
+        },
+        {
+          "fecha": "2026-11-22T17:30Z",
+          "pts_favor": 5.0,
+          "pts_contra": 2.0,
+          "total": 7.0,
+          "margen": 3.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "13"
+        },
+        {
+          "fecha": "2026-11-26T00:00Z",
+          "pts_favor": 3.0,
+          "pts_contra": 1.0,
+          "total": 4.0,
+          "margen": 2.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "20"
+        },
+        {
+          "fecha": "2026-11-29T00:00Z",
+          "pts_favor": 3.0,
+          "pts_contra": 2.0,
+          "total": 5.0,
+          "margen": 1.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "14"
+        },
+        {
+          "fecha": "2026-12-01T00:00Z",
+          "pts_favor": 5.0,
+          "pts_contra": 0.0,
+          "total": 5.0,
+          "margen": 5.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "13"
+        },
+        {
+          "fecha": "2026-12-04T00:00Z",
+          "pts_favor": 2.0,
+          "pts_contra": 3.0,
+          "total": 5.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "29"
+        },
+        {
+          "fecha": "2026-12-06T00:00Z",
+          "pts_favor": 4.0,
+          "pts_contra": 3.0,
+          "total": 7.0,
+          "margen": 1.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "21"
+        },
+        {
+          "fecha": "2026-12-09T00:00Z",
+          "pts_favor": 6.0,
+          "pts_contra": 0.0,
+          "total": 6.0,
+          "margen": 6.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "13"
+        }
+      ]
+    },
+    "NHL_12": {
+      "id": "12",
+      "deporte": "NHL",
+      "nombre": "New York Islanders",
+      "nombre_corto": "Islanders",
+      "abreviatura": "NYI",
+      "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nyi.png",
+      "record": "14-17",
+      "racha": [
+        "P",
+        "G",
+        "P",
+        "P",
+        "P"
+      ],
+      "pf_temp": 2.9,
+      "pc_temp": 2.87,
+      "pf_l5": 2.2,
+      "pc_l5": 3.2,
+      "pf_l10": 2.2,
+      "pc_l10": 2.8,
+      "over_rate_l10": 10.0,
+      "ats_rate_l10": 90.0,
+      "h2h_pf": 3.0,
+      "h2h_juegos": 1,
+      "juegos_recientes": [
+        {
+          "fecha": "2026-10-28T00:00Z",
+          "pts_favor": 4.0,
+          "pts_contra": 3.0,
+          "total": 7.0,
+          "margen": 1.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "27"
+        },
+        {
+          "fecha": "2026-10-30T00:00Z",
+          "pts_favor": 4.0,
+          "pts_contra": 3.0,
+          "total": 7.0,
+          "margen": 1.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "30"
+        },
+        {
+          "fecha": "2026-10-31T18:00Z",
+          "pts_favor": 0.0,
+          "pts_contra": 4.0,
+          "total": 4.0,
+          "margen": -4.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "6"
+        },
+        {
+          "fecha": "2026-11-06T00:00Z",
+          "pts_favor": 3.0,
+          "pts_contra": 5.0,
+          "total": 8.0,
+          "margen": -2.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "7"
+        },
+        {
+          "fecha": "2026-11-08T00:00Z",
+          "pts_favor": 4.0,
+          "pts_contra": 5.0,
+          "total": 9.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "11"
+        },
+        {
+          "fecha": "2026-11-10T03:00Z",
+          "pts_favor": 2.0,
+          "pts_contra": 3.0,
+          "total": 5.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "18"
+        },
+        {
+          "fecha": "2026-11-13T03:00Z",
+          "pts_favor": 5.0,
+          "pts_contra": 2.0,
+          "total": 7.0,
+          "margen": 3.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "8"
+        },
+        {
+          "fecha": "2026-11-15T03:00Z",
+          "pts_favor": 6.0,
+          "pts_contra": 2.0,
+          "total": 8.0,
+          "margen": 4.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "25"
+        },
+        {
+          "fecha": "2026-11-18T00:00Z",
+          "pts_favor": 5.0,
+          "pts_contra": 1.0,
+          "total": 6.0,
+          "margen": 4.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "29"
+        },
+        {
+          "fecha": "2026-11-20T00:00Z",
+          "pts_favor": 3.0,
+          "pts_contra": 4.0,
+          "total": 7.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "28"
+        },
+        {
+          "fecha": "2026-11-22T00:00Z",
+          "pts_favor": 3.0,
+          "pts_contra": 2.0,
+          "total": 5.0,
+          "margen": 1.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "5"
+        },
+        {
+          "fecha": "2026-11-24T00:30Z",
+          "pts_favor": 2.0,
+          "pts_contra": 4.0,
+          "total": 6.0,
+          "margen": -2.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "21"
+        },
+        {
+          "fecha": "2026-11-26T00:00Z",
+          "pts_favor": 3.0,
+          "pts_contra": 2.0,
+          "total": 5.0,
+          "margen": 1.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "19"
+        },
+        {
+          "fecha": "2026-11-28T00:30Z",
+          "pts_favor": 1.0,
+          "pts_contra": 3.0,
+          "total": 4.0,
+          "margen": -2.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "28"
+        },
+        {
+          "fecha": "2026-11-29T00:30Z",
+          "pts_favor": 2.0,
+          "pts_contra": 1.0,
+          "total": 3.0,
+          "margen": 1.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "15"
+        },
+        {
+          "fecha": "2026-12-02T00:00Z",
+          "pts_favor": 3.0,
+          "pts_contra": 6.0,
+          "total": 9.0,
+          "margen": -3.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "26"
+        },
+        {
+          "fecha": "2026-12-04T00:30Z",
+          "pts_favor": 3.0,
+          "pts_contra": 2.0,
+          "total": 5.0,
+          "margen": 1.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "15"
+        },
+        {
+          "fecha": "2026-12-05T00:00Z",
+          "pts_favor": 2.0,
+          "pts_contra": 3.0,
+          "total": 5.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "18"
+        },
+        {
+          "fecha": "2026-12-07T18:00Z",
+          "pts_favor": 1.0,
+          "pts_contra": 2.0,
+          "total": 3.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "17"
+        },
+        {
+          "fecha": "2026-12-11T00:00Z",
+          "pts_favor": 2.0,
+          "pts_contra": 3.0,
+          "total": 5.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "3"
+        }
+      ]
+    },
+    "NHL_18": {
+      "id": "18",
+      "deporte": "NHL",
+      "nombre": "San Jose Sharks",
+      "nombre_corto": "Sharks",
+      "abreviatura": "SJ",
+      "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/sj.png",
+      "record": "14-21",
+      "racha": [
+        "P",
+        "G",
+        "P",
+        "G",
+        "P"
+      ],
+      "pf_temp": 2.74,
+      "pc_temp": 3.94,
+      "pf_l5": 3.2,
+      "pc_l5": 5.0,
+      "pf_l10": 2.7,
+      "pc_l10": 4.9,
+      "over_rate_l10": 70.0,
+      "ats_rate_l10": 40.0,
+      "h2h_pf": 3.33,
+      "h2h_juegos": 3,
+      "juegos_recientes": [
+        {
+          "fecha": "2026-11-03T02:00Z",
+          "pts_favor": 1.0,
+          "pts_contra": 2.0,
+          "total": 3.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "3"
+        },
+        {
+          "fecha": "2026-11-05T03:00Z",
+          "pts_favor": 2.0,
+          "pts_contra": 7.0,
+          "total": 9.0,
+          "margen": -5.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "8"
+        },
+        {
+          "fecha": "2026-11-07T01:00Z",
+          "pts_favor": 1.0,
+          "pts_contra": 4.0,
+          "total": 5.0,
+          "margen": -3.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "30"
+        },
+        {
+          "fecha": "2026-11-08T01:00Z",
+          "pts_favor": 3.0,
+          "pts_contra": 4.0,
+          "total": 7.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "9"
+        },
+        {
+          "fecha": "2026-11-10T03:00Z",
+          "pts_favor": 3.0,
+          "pts_contra": 2.0,
+          "total": 5.0,
+          "margen": 1.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "12"
+        },
+        {
+          "fecha": "2026-11-12T03:00Z",
+          "pts_favor": 2.0,
+          "pts_contra": 3.0,
+          "total": 5.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "16"
+        },
+        {
+          "fecha": "2026-11-15T02:00Z",
+          "pts_favor": 6.0,
+          "pts_contra": 5.0,
+          "total": 11.0,
+          "margen": 1.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "129764"
+        },
+        {
+          "fecha": "2026-11-16T02:00Z",
+          "pts_favor": 4.0,
+          "pts_contra": 2.0,
+          "total": 6.0,
+          "margen": 2.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "27"
+        },
+        {
+          "fecha": "2026-11-18T03:00Z",
+          "pts_favor": 2.0,
+          "pts_contra": 5.0,
+          "total": 7.0,
+          "margen": -3.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "3"
+        },
+        {
+          "fecha": "2026-11-22T03:00Z",
+          "pts_favor": 4.0,
+          "pts_contra": 3.0,
+          "total": 7.0,
+          "margen": 1.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "124292"
+        },
+        {
+          "fecha": "2026-11-24T03:00Z",
+          "pts_favor": 2.0,
+          "pts_contra": 5.0,
+          "total": 7.0,
+          "margen": -3.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "30"
+        },
+        {
+          "fecha": "2026-11-26T03:00Z",
+          "pts_favor": 0.0,
+          "pts_contra": 7.0,
+          "total": 7.0,
+          "margen": -7.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "25"
+        },
+        {
+          "fecha": "2026-11-27T21:00Z",
+          "pts_favor": 4.0,
+          "pts_contra": 1.0,
+          "total": 5.0,
+          "margen": 3.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "37"
+        },
+        {
+          "fecha": "2026-11-29T02:00Z",
+          "pts_favor": 3.0,
+          "pts_contra": 6.0,
+          "total": 9.0,
+          "margen": -3.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "17"
+        },
+        {
+          "fecha": "2026-12-02T00:30Z",
+          "pts_favor": 2.0,
+          "pts_contra": 5.0,
+          "total": 7.0,
+          "margen": -3.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "11"
+        },
+        {
+          "fecha": "2026-12-04T00:00Z",
+          "pts_favor": 3.0,
+          "pts_contra": 10.0,
+          "total": 13.0,
+          "margen": -7.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "13"
+        },
+        {
+          "fecha": "2026-12-05T00:00Z",
+          "pts_favor": 3.0,
+          "pts_contra": 2.0,
+          "total": 5.0,
+          "margen": 1.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "12"
+        },
+        {
+          "fecha": "2026-12-06T20:00Z",
+          "pts_favor": 2.0,
+          "pts_contra": 3.0,
+          "total": 5.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "16"
+        },
+        {
+          "fecha": "2026-12-09T03:00Z",
+          "pts_favor": 5.0,
+          "pts_contra": 4.0,
+          "total": 9.0,
+          "margen": 1.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "124292"
+        },
+        {
+          "fecha": "2026-12-10T02:30Z",
+          "pts_favor": 3.0,
+          "pts_contra": 6.0,
+          "total": 9.0,
+          "margen": -3.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "8"
+        }
+      ]
+    },
+    "NHL_8": {
+      "id": "8",
+      "deporte": "NHL",
+      "nombre": "Los Angeles Kings",
+      "nombre_corto": "Kings",
+      "abreviatura": "LA",
+      "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/la.png",
+      "record": "13-15",
+      "racha": [
+        "G",
+        "G",
+        "P",
+        "G",
+        "G"
+      ],
+      "pf_temp": 3.11,
+      "pc_temp": 3.21,
+      "pf_l5": 4.4,
+      "pc_l5": 3.2,
+      "pf_l10": 3.8,
+      "pc_l10": 2.7,
+      "over_rate_l10": 60.0,
+      "ats_rate_l10": 100.0,
+      "h2h_pf": 5.67,
+      "h2h_juegos": 3,
+      "juegos_recientes": [
+        {
+          "fecha": "2026-10-24T19:30Z",
+          "pts_favor": 1.0,
+          "pts_contra": 3.0,
+          "total": 4.0,
+          "margen": -2.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "11"
+        },
+        {
+          "fecha": "2026-10-26T23:00Z",
+          "pts_favor": 6.0,
+          "pts_contra": 3.0,
+          "total": 9.0,
+          "margen": 3.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "13"
+        },
+        {
+          "fecha": "2026-10-28T00:00Z",
+          "pts_favor": 1.0,
+          "pts_contra": 2.0,
+          "total": 3.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "4"
+        },
+        {
+          "fecha": "2026-10-30T02:00Z",
+          "pts_favor": 6.0,
+          "pts_contra": 5.0,
+          "total": 11.0,
+          "margen": 1.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "14"
+        },
+        {
+          "fecha": "2026-10-31T20:00Z",
+          "pts_favor": 2.0,
+          "pts_contra": 3.0,
+          "total": 5.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "2"
+        },
+        {
+          "fecha": "2026-11-05T03:00Z",
+          "pts_favor": 7.0,
+          "pts_contra": 2.0,
+          "total": 9.0,
+          "margen": 5.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "18"
+        },
+        {
+          "fecha": "2026-11-08T02:00Z",
+          "pts_favor": 2.0,
+          "pts_contra": 5.0,
+          "total": 7.0,
+          "margen": -3.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "16"
+        },
+        {
+          "fecha": "2026-11-11T03:00Z",
+          "pts_favor": 0.0,
+          "pts_contra": 3.0,
+          "total": 3.0,
+          "margen": -3.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "27"
+        },
+        {
+          "fecha": "2026-11-13T03:00Z",
+          "pts_favor": 2.0,
+          "pts_contra": 5.0,
+          "total": 7.0,
+          "margen": -3.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "12"
+        },
+        {
+          "fecha": "2026-11-15T03:00Z",
+          "pts_favor": 2.0,
+          "pts_contra": 3.0,
+          "total": 5.0,
+          "margen": -1.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "3"
+        },
+        {
+          "fecha": "2026-11-18T00:00Z",
+          "pts_favor": 3.0,
+          "pts_contra": 0.0,
+          "total": 3.0,
+          "margen": 3.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "1"
+        },
+        {
+          "fecha": "2026-11-20T00:00Z",
+          "pts_favor": 4.0,
+          "pts_contra": 3.0,
+          "total": 7.0,
+          "margen": 1.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "21"
+        },
+        {
+          "fecha": "2026-11-22T00:00Z",
+          "pts_favor": 2.0,
+          "pts_contra": 4.0,
+          "total": 6.0,
+          "margen": -2.0,
+          "gano": false,
+          "es_local": false,
+          "rival_id": "14"
+        },
+        {
+          "fecha": "2026-11-24T00:30Z",
+          "pts_favor": 2.0,
+          "pts_contra": 1.0,
+          "total": 3.0,
+          "margen": 1.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "10"
+        },
+        {
+          "fecha": "2026-11-27T21:00Z",
+          "pts_favor": 5.0,
+          "pts_contra": 3.0,
+          "total": 8.0,
+          "margen": 2.0,
+          "gano": true,
+          "es_local": false,
+          "rival_id": "25"
+        },
+        {
+          "fecha": "2026-11-29T02:00Z",
+          "pts_favor": 5.0,
+          "pts_contra": 4.0,
+          "total": 9.0,
+          "margen": 1.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "25"
+        },
+        {
+          "fecha": "2026-12-02T03:00Z",
+          "pts_favor": 4.0,
+          "pts_contra": 3.0,
+          "total": 7.0,
+          "margen": 1.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "37"
+        },
+        {
+          "fecha": "2026-12-04T03:00Z",
+          "pts_favor": 3.0,
+          "pts_contra": 5.0,
+          "total": 8.0,
+          "margen": -2.0,
+          "gano": false,
+          "es_local": true,
+          "rival_id": "30"
+        },
+        {
+          "fecha": "2026-12-06T03:00Z",
+          "pts_favor": 4.0,
+          "pts_contra": 1.0,
+          "total": 5.0,
+          "margen": 3.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "129764"
+        },
+        {
+          "fecha": "2026-12-10T02:30Z",
+          "pts_favor": 6.0,
+          "pts_contra": 3.0,
+          "total": 9.0,
+          "margen": 3.0,
+          "gano": true,
+          "es_local": true,
+          "rival_id": "18"
+        }
+      ]
+    }
+  },
+  "dvp": {
+    "NBA": {
+      "2": {
+        "PG": {
+          "rank": 15,
+          "total": 30,
+          "etiqueta": "DvP #15/30",
+          "factor": 1.0021
+        },
+        "SG": {
+          "rank": 17,
+          "total": 30,
+          "etiqueta": "DvP #17/30",
+          "factor": 1.0138
+        },
+        "SF": {
+          "rank": 14,
+          "total": 30,
+          "etiqueta": "DvP #14/30",
+          "factor": 0.9962
+        },
+        "PF": {
+          "rank": 16,
+          "total": 30,
+          "etiqueta": "DvP #16/30",
+          "factor": 1.0079
+        },
+        "C": {
+          "rank": 13,
+          "total": 30,
+          "etiqueta": "DvP #13/30",
+          "factor": 0.9903
+        }
+      },
+      "24": {
+        "PG": {
+          "rank": 30,
+          "total": 30,
+          "etiqueta": "DvP #30/30",
+          "factor": 1.09
+        },
+        "SG": {
+          "rank": 29,
+          "total": 30,
+          "etiqueta": "DvP #29/30",
+          "factor": 1.0841
+        },
+        "SF": {
+          "rank": 30,
+          "total": 30,
+          "etiqueta": "DvP #30/30",
+          "factor": 1.09
+        },
+        "PF": {
+          "rank": 28,
+          "total": 30,
+          "etiqueta": "DvP #28/30",
+          "factor": 1.0783
+        },
+        "C": {
+          "rank": 30,
+          "total": 30,
+          "etiqueta": "DvP #30/30",
+          "factor": 1.09
+        }
+      }
+    },
+    "NHL": {
+      "7": {
+        "C": {
+          "rank": 4,
+          "total": 30,
+          "etiqueta": "DvP #4/30",
+          "factor": 0.9376
+        },
+        "LW": {
+          "rank": 6,
+          "total": 30,
+          "etiqueta": "DvP #6/30",
+          "factor": 0.9493
+        },
+        "RW": {
+          "rank": 3,
+          "total": 30,
+          "etiqueta": "DvP #3/30",
+          "factor": 0.9317
+        },
+        "D": {
+          "rank": 5,
+          "total": 30,
+          "etiqueta": "DvP #5/30",
+          "factor": 0.9434
+        }
+      },
+      "8": {
+        "C": {
+          "rank": 9,
+          "total": 30,
+          "etiqueta": "DvP #9/30",
+          "factor": 0.9669
+        },
+        "LW": {
+          "rank": 6,
+          "total": 30,
+          "etiqueta": "DvP #6/30",
+          "factor": 0.9493
+        },
+        "RW": {
+          "rank": 8,
+          "total": 30,
+          "etiqueta": "DvP #8/30",
+          "factor": 0.961
+        },
+        "D": {
+          "rank": 10,
+          "total": 30,
+          "etiqueta": "DvP #10/30",
+          "factor": 0.9728
+        }
+      },
+      "12": {
+        "C": {
+          "rank": 11,
+          "total": 30,
+          "etiqueta": "DvP #11/30",
+          "factor": 0.9786
+        },
+        "LW": {
+          "rank": 13,
+          "total": 30,
+          "etiqueta": "DvP #13/30",
+          "factor": 0.9903
+        },
+        "RW": {
+          "rank": 10,
+          "total": 30,
+          "etiqueta": "DvP #10/30",
+          "factor": 0.9728
+        },
+        "D": {
+          "rank": 12,
+          "total": 30,
+          "etiqueta": "DvP #12/30",
+          "factor": 0.9845
+        }
+      },
+      "5": {
+        "C": {
+          "rank": 13,
+          "total": 30,
+          "etiqueta": "DvP #13/30",
+          "factor": 0.9903
+        },
+        "LW": {
+          "rank": 15,
+          "total": 30,
+          "etiqueta": "DvP #15/30",
+          "factor": 1.0021
+        },
+        "RW": {
+          "rank": 17,
+          "total": 30,
+          "etiqueta": "DvP #17/30",
+          "factor": 1.0138
+        },
+        "D": {
+          "rank": 14,
+          "total": 30,
+          "etiqueta": "DvP #14/30",
+          "factor": 0.9962
+        }
+      },
+      "15": {
+        "C": {
+          "rank": 17,
+          "total": 30,
+          "etiqueta": "DvP #17/30",
+          "factor": 1.0138
+        },
+        "LW": {
+          "rank": 19,
+          "total": 30,
+          "etiqueta": "DvP #19/30",
+          "factor": 1.0255
+        },
+        "RW": {
+          "rank": 21,
+          "total": 30,
+          "etiqueta": "DvP #21/30",
+          "factor": 1.0372
+        },
+        "D": {
+          "rank": 18,
+          "total": 30,
+          "etiqueta": "DvP #18/30",
+          "factor": 1.0197
+        }
+      },
+      "3": {
+        "C": {
+          "rank": 23,
+          "total": 30,
+          "etiqueta": "DvP #23/30",
+          "factor": 1.049
+        },
+        "LW": {
+          "rank": 20,
+          "total": 30,
+          "etiqueta": "DvP #20/30",
+          "factor": 1.0314
+        },
+        "RW": {
+          "rank": 22,
+          "total": 30,
+          "etiqueta": "DvP #22/30",
+          "factor": 1.0431
+        },
+        "D": {
+          "rank": 24,
+          "total": 30,
+          "etiqueta": "DvP #24/30",
+          "factor": 1.0548
+        }
+      },
+      "13": {
+        "C": {
+          "rank": 27,
+          "total": 30,
+          "etiqueta": "DvP #27/30",
+          "factor": 1.0724
+        },
+        "LW": {
+          "rank": 24,
+          "total": 30,
+          "etiqueta": "DvP #24/30",
+          "factor": 1.0548
+        },
+        "RW": {
+          "rank": 26,
+          "total": 30,
+          "etiqueta": "DvP #26/30",
+          "factor": 1.0666
+        },
+        "D": {
+          "rank": 28,
+          "total": 30,
+          "etiqueta": "DvP #28/30",
+          "factor": 1.0783
+        }
+      },
+      "18": {
+        "C": {
+          "rank": 30,
+          "total": 30,
+          "etiqueta": "DvP #30/30",
+          "factor": 1.09
+        },
+        "LW": {
+          "rank": 28,
+          "total": 30,
+          "etiqueta": "DvP #28/30",
+          "factor": 1.0783
+        },
+        "RW": {
+          "rank": 30,
+          "total": 30,
+          "etiqueta": "DvP #30/30",
+          "factor": 1.09
+        },
+        "D": {
+          "rank": 30,
+          "total": 30,
+          "etiqueta": "DvP #30/30",
+          "factor": 1.09
+        }
+      }
+    },
+    "NFL": {}
+  },
+  "partidos_simulados": [
+    {
+      "evento_id": "401892905",
+      "deporte": "NHL",
+      "fecha_mst": "11/12/2026",
+      "dd_mm": "11/12",
+      "hora_mst": "05:00 PM MST",
+      "timestamp_mst": "2026-12-11T17:00:00-07:00",
+      "estado": "12/11 - 7:00 PM EST",
+      "completado": false,
+      "local": {
+        "id": "5",
+        "deporte": "NHL",
+        "nombre": "Detroit Red Wings",
+        "nombre_corto": "Red Wings",
+        "abreviatura": "DET",
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/det.png",
+        "record": "10-20",
+        "racha": [
+          "P",
+          "P",
+          "P",
+          "P",
+          "P"
+        ],
+        "pf_temp": 2.47,
+        "pc_temp": 3.17,
+        "pf_l5": 1.4,
+        "pc_l5": 4.6,
+        "pf_l10": 1.9,
+        "pc_l10": 3.1,
+        "over_rate_l10": 20.0,
+        "ats_rate_l10": 60.0,
+        "h2h_pf": 0.0,
+        "h2h_juegos": 1,
+        "juegos_recientes": [
+          {
+            "fecha": "2026-10-25T02:00Z",
+            "pts_favor": 1.0,
+            "pts_contra": 4.0,
+            "total": 5.0,
+            "margen": -3.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "3"
+          },
+          {
+            "fecha": "2026-10-27T01:30Z",
+            "pts_favor": 4.0,
+            "pts_contra": 3.0,
+            "total": 7.0,
+            "margen": 1.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "6"
+          },
+          {
+            "fecha": "2026-10-29T23:30Z",
+            "pts_favor": 4.0,
+            "pts_contra": 1.0,
+            "total": 5.0,
+            "margen": 3.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "4"
+          },
+          {
+            "fecha": "2026-10-31T17:00Z",
+            "pts_favor": 4.0,
+            "pts_contra": 5.0,
+            "total": 9.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "19"
+          },
+          {
+            "fecha": "2026-11-03T00:00Z",
+            "pts_favor": 5.0,
+            "pts_contra": 3.0,
+            "total": 8.0,
+            "margen": 2.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "26"
+          },
+          {
+            "fecha": "2026-11-04T00:00Z",
+            "pts_favor": 2.0,
+            "pts_contra": 4.0,
+            "total": 6.0,
+            "margen": -2.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "20"
+          },
+          {
+            "fecha": "2026-11-06T00:00Z",
+            "pts_favor": 1.0,
+            "pts_contra": 2.0,
+            "total": 3.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "37"
+          },
+          {
+            "fecha": "2026-11-08T02:00Z",
+            "pts_favor": 0.0,
+            "pts_contra": 4.0,
+            "total": 4.0,
+            "margen": -4.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "17"
+          },
+          {
+            "fecha": "2026-11-11T01:00Z",
+            "pts_favor": 2.0,
+            "pts_contra": 3.0,
+            "total": 5.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "19"
+          },
+          {
+            "fecha": "2026-11-13T00:30Z",
+            "pts_favor": 4.0,
+            "pts_contra": 5.0,
+            "total": 9.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "26"
+          },
+          {
+            "fecha": "2026-11-15T00:00Z",
+            "pts_favor": 2.0,
+            "pts_contra": 0.0,
+            "total": 2.0,
+            "margen": 2.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "20"
+          },
+          {
+            "fecha": "2026-11-19T00:30Z",
+            "pts_favor": 1.0,
+            "pts_contra": 4.0,
+            "total": 5.0,
+            "margen": -3.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "1"
+          },
+          {
+            "fecha": "2026-11-22T00:00Z",
+            "pts_favor": 2.0,
+            "pts_contra": 3.0,
+            "total": 5.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "12"
+          },
+          {
+            "fecha": "2026-11-26T00:30Z",
+            "pts_favor": 5.0,
+            "pts_contra": 1.0,
+            "total": 6.0,
+            "margen": 4.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "22"
+          },
+          {
+            "fecha": "2026-11-27T20:00Z",
+            "pts_favor": 2.0,
+            "pts_contra": 0.0,
+            "total": 2.0,
+            "margen": 2.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "29"
+          },
+          {
+            "fecha": "2026-11-29T00:00Z",
+            "pts_favor": 2.0,
+            "pts_contra": 3.0,
+            "total": 5.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "27"
+          },
+          {
+            "fecha": "2026-12-02T00:00Z",
+            "pts_favor": 1.0,
+            "pts_contra": 3.0,
+            "total": 4.0,
+            "margen": -2.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "3"
+          },
+          {
+            "fecha": "2026-12-04T00:00Z",
+            "pts_favor": 0.0,
+            "pts_contra": 4.0,
+            "total": 4.0,
+            "margen": -4.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "17"
+          },
+          {
+            "fecha": "2026-12-05T18:00Z",
+            "pts_favor": 3.0,
+            "pts_contra": 6.0,
+            "total": 9.0,
+            "margen": -3.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "1"
+          },
+          {
+            "fecha": "2026-12-10T00:00Z",
+            "pts_favor": 1.0,
+            "pts_contra": 7.0,
+            "total": 8.0,
+            "margen": -6.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "11"
+          }
+        ]
+      },
+      "visita": {
+        "id": "13",
+        "deporte": "NHL",
+        "nombre": "New York Rangers",
+        "nombre_corto": "Rangers",
+        "abreviatura": "NYR",
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nyr.png",
+        "record": "15-16",
+        "racha": [
+          "P",
+          "G",
+          "P",
+          "P",
+          "P"
+        ],
+        "pf_temp": 2.81,
+        "pc_temp": 3.13,
+        "pf_l5": 3.0,
+        "pc_l5": 5.4,
+        "pf_l10": 2.3,
+        "pc_l10": 4.0,
+        "over_rate_l10": 40.0,
+        "ats_rate_l10": 50.0,
+        "h2h_pf": 2.0,
+        "h2h_juegos": 1,
+        "juegos_recientes": [
+          {
+            "fecha": "2026-10-22T23:00Z",
+            "pts_favor": 4.0,
+            "pts_contra": 5.0,
+            "total": 9.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "21"
+          },
+          {
+            "fecha": "2026-10-24T23:00Z",
+            "pts_favor": 4.0,
+            "pts_contra": 7.0,
+            "total": 11.0,
+            "margen": -3.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "14"
+          },
+          {
+            "fecha": "2026-10-26T23:00Z",
+            "pts_favor": 3.0,
+            "pts_contra": 6.0,
+            "total": 9.0,
+            "margen": -3.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "8"
+          },
+          {
+            "fecha": "2026-11-01T23:00Z",
+            "pts_favor": 1.0,
+            "pts_contra": 4.0,
+            "total": 5.0,
+            "margen": -3.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "6"
+          },
+          {
+            "fecha": "2026-11-04T00:00Z",
+            "pts_favor": 3.0,
+            "pts_contra": 1.0,
+            "total": 4.0,
+            "margen": 2.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "19"
+          },
+          {
+            "fecha": "2026-11-06T00:00Z",
+            "pts_favor": 3.0,
+            "pts_contra": 2.0,
+            "total": 5.0,
+            "margen": 1.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "15"
+          },
+          {
+            "fecha": "2026-11-07T22:00Z",
+            "pts_favor": 4.0,
+            "pts_contra": 3.0,
+            "total": 7.0,
+            "margen": 1.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "124292"
+          },
+          {
+            "fecha": "2026-11-10T01:00Z",
+            "pts_favor": 1.0,
+            "pts_contra": 3.0,
+            "total": 4.0,
+            "margen": -2.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "6"
+          },
+          {
+            "fecha": "2026-11-12T00:30Z",
+            "pts_favor": 3.0,
+            "pts_contra": 1.0,
+            "total": 4.0,
+            "margen": 2.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "3"
+          },
+          {
+            "fecha": "2026-11-14T02:00Z",
+            "pts_favor": 5.0,
+            "pts_contra": 1.0,
+            "total": 6.0,
+            "margen": 4.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "22"
+          },
+          {
+            "fecha": "2026-11-17T00:30Z",
+            "pts_favor": 3.0,
+            "pts_contra": 1.0,
+            "total": 4.0,
+            "margen": 2.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "10"
+          },
+          {
+            "fecha": "2026-11-22T17:30Z",
+            "pts_favor": 2.0,
+            "pts_contra": 5.0,
+            "total": 7.0,
+            "margen": -3.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "7"
+          },
+          {
+            "fecha": "2026-11-26T00:00Z",
+            "pts_favor": 1.0,
+            "pts_contra": 5.0,
+            "total": 6.0,
+            "margen": -4.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "2"
+          },
+          {
+            "fecha": "2026-11-27T22:30Z",
+            "pts_favor": 1.0,
+            "pts_contra": 2.0,
+            "total": 3.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "4"
+          },
+          {
+            "fecha": "2026-11-29T00:00Z",
+            "pts_favor": 1.0,
+            "pts_contra": 0.0,
+            "total": 1.0,
+            "margen": 1.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "3"
+          },
+          {
+            "fecha": "2026-12-01T00:00Z",
+            "pts_favor": 0.0,
+            "pts_contra": 5.0,
+            "total": 5.0,
+            "margen": -5.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "7"
+          },
+          {
+            "fecha": "2026-12-04T00:00Z",
+            "pts_favor": 10.0,
+            "pts_contra": 3.0,
+            "total": 13.0,
+            "margen": 7.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "18"
+          },
+          {
+            "fecha": "2026-12-06T00:00Z",
+            "pts_favor": 3.0,
+            "pts_contra": 4.0,
+            "total": 7.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "17"
+          },
+          {
+            "fecha": "2026-12-08T00:00Z",
+            "pts_favor": 2.0,
+            "pts_contra": 9.0,
+            "total": 11.0,
+            "margen": -7.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "11"
+          },
+          {
+            "fecha": "2026-12-09T00:00Z",
+            "pts_favor": 0.0,
+            "pts_contra": 6.0,
+            "total": 6.0,
+            "margen": -6.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "7"
+          }
+        ]
+      },
+      "momios": {
+        "fuente": "DraftKings",
+        "ml_local": -128,
+        "ml_visita": 106,
+        "spread_local": -1.5,
+        "spread_visita": 1.5,
+        "momio_spread_local": -110,
+        "momio_spread_visita": -110,
+        "total": 5.5,
+        "momio_over": -110,
+        "momio_under": -110,
+        "player_props": {}
+      },
+      "bajas_local": [],
+      "bajas_visita": [],
+      "impacto_bajas": {
+        "penalizacion_local": 0.0,
+        "penalizacion_visita": 0.0,
+        "boost_local": {
+          "factor_stat": 1.0,
+          "delta_min": 0.0,
+          "delta_usg": 0.0,
+          "delta_fga": 0.0,
+          "delta_ast": 0.0,
+          "bajas_count": 0,
+          "bajas_nombres": []
+        },
+        "boost_visita": {
+          "factor_stat": 1.0,
+          "delta_min": 0.0,
+          "delta_usg": 0.0,
+          "delta_fga": 0.0,
+          "delta_ast": 0.0,
+          "bajas_count": 0,
+          "bajas_nombres": []
+        },
+        "alertas": []
+      },
+      "simulacion": {
+        "iteraciones": 10000,
+        "marcador_texto": "Red Wings 4 - Rangers 3",
+        "marcador_local": 4,
+        "marcador_visita": 3,
+        "prob_local": 54.2,
+        "prob_visita": 45.8,
+        "total_proyectado": 5.9,
+        "handicap_proyectado": -0.2,
+        "prob_over": 49.3,
+        "prob_under": 50.7,
+        "prob_spread_local": 26.7,
+        "blowout_pct": 23.5,
+        "pace_factor": 0.955,
+        "parciales": [
+          {
+            "periodo": "P1",
+            "local": 1,
+            "visita": 1
+          },
+          {
+            "periodo": "P2",
+            "local": 1,
+            "visita": 1
+          },
+          {
+            "periodo": "P3",
+            "local": 2,
+            "visita": 1
+          }
+        ],
+        "mejor_apuesta_equipo": {
+          "tipo": "EQUIPO",
+          "mercado": "Total Puntos/Goles",
+          "seleccion": "Under 5.5",
+          "linea": 5.5,
+          "prob_modelo": 50.7,
+          "prob_implicita": 52.4,
+          "edge": -1.7,
+          "momio_casa": -110,
+          "kelly_pct": 0.0,
+          "momio_justo": -103,
+          "confianza": "Confianza media"
+        }
+      }
+    },
+    {
+      "evento_id": "401892906",
+      "deporte": "NHL",
+      "fecha_mst": "11/12/2026",
+      "dd_mm": "11/12",
+      "hora_mst": "05:00 PM MST",
+      "timestamp_mst": "2026-12-11T17:00:00-07:00",
+      "estado": "12/11 - 7:00 PM EST",
+      "completado": false,
+      "local": {
+        "id": "15",
+        "deporte": "NHL",
+        "nombre": "Philadelphia Flyers",
+        "nombre_corto": "Flyers",
+        "abreviatura": "PHI",
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/phi.png",
+        "record": "10-23",
+        "racha": [
+          "P",
+          "P",
+          "P",
+          "P",
+          "P"
+        ],
+        "pf_temp": 2.55,
+        "pc_temp": 3.36,
+        "pf_l5": 1.8,
+        "pc_l5": 2.8,
+        "pf_l10": 3.1,
+        "pc_l10": 3.4,
+        "over_rate_l10": 60.0,
+        "ats_rate_l10": 90.0,
+        "h2h_pf": 3.0,
+        "h2h_juegos": 1,
+        "juegos_recientes": [
+          {
+            "fecha": "2026-10-27T23:00Z",
+            "pts_favor": 3.0,
+            "pts_contra": 4.0,
+            "total": 7.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "29"
+          },
+          {
+            "fecha": "2026-10-28T23:30Z",
+            "pts_favor": 2.0,
+            "pts_contra": 5.0,
+            "total": 7.0,
+            "margen": -3.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "23"
+          },
+          {
+            "fecha": "2026-11-01T21:00Z",
+            "pts_favor": 6.0,
+            "pts_contra": 3.0,
+            "total": 9.0,
+            "margen": 3.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "129764"
+          },
+          {
+            "fecha": "2026-11-04T00:00Z",
+            "pts_favor": 2.0,
+            "pts_contra": 4.0,
+            "total": 6.0,
+            "margen": -2.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "30"
+          },
+          {
+            "fecha": "2026-11-06T00:00Z",
+            "pts_favor": 2.0,
+            "pts_contra": 3.0,
+            "total": 5.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "13"
+          },
+          {
+            "fecha": "2026-11-09T00:00Z",
+            "pts_favor": 3.0,
+            "pts_contra": 4.0,
+            "total": 7.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "3"
+          },
+          {
+            "fecha": "2026-11-10T02:30Z",
+            "pts_favor": 3.0,
+            "pts_contra": 1.0,
+            "total": 4.0,
+            "margen": 2.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "22"
+          },
+          {
+            "fecha": "2026-11-12T02:00Z",
+            "pts_favor": 2.0,
+            "pts_contra": 3.0,
+            "total": 5.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "6"
+          },
+          {
+            "fecha": "2026-11-15T00:00Z",
+            "pts_favor": 4.0,
+            "pts_contra": 3.0,
+            "total": 7.0,
+            "margen": 1.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "29"
+          },
+          {
+            "fecha": "2026-11-16T00:30Z",
+            "pts_favor": 2.0,
+            "pts_contra": 5.0,
+            "total": 7.0,
+            "margen": -3.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "6"
+          },
+          {
+            "fecha": "2026-11-18T00:00Z",
+            "pts_favor": 4.0,
+            "pts_contra": 3.0,
+            "total": 7.0,
+            "margen": 1.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "2"
+          },
+          {
+            "fecha": "2026-11-20T00:00Z",
+            "pts_favor": 6.0,
+            "pts_contra": 5.0,
+            "total": 11.0,
+            "margen": 1.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "14"
+          },
+          {
+            "fecha": "2026-11-22T00:00Z",
+            "pts_favor": 4.0,
+            "pts_contra": 3.0,
+            "total": 7.0,
+            "margen": 1.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "10"
+          },
+          {
+            "fecha": "2026-11-26T00:00Z",
+            "pts_favor": 3.0,
+            "pts_contra": 7.0,
+            "total": 10.0,
+            "margen": -4.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "23"
+          },
+          {
+            "fecha": "2026-11-27T20:00Z",
+            "pts_favor": 5.0,
+            "pts_contra": 2.0,
+            "total": 7.0,
+            "margen": 3.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "22"
+          },
+          {
+            "fecha": "2026-11-29T00:30Z",
+            "pts_favor": 1.0,
+            "pts_contra": 2.0,
+            "total": 3.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "12"
+          },
+          {
+            "fecha": "2026-12-01T00:30Z",
+            "pts_favor": 2.0,
+            "pts_contra": 3.0,
+            "total": 5.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "21"
+          },
+          {
+            "fecha": "2026-12-04T00:30Z",
+            "pts_favor": 2.0,
+            "pts_contra": 3.0,
+            "total": 5.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "12"
+          },
+          {
+            "fecha": "2026-12-06T01:00Z",
+            "pts_favor": 1.0,
+            "pts_contra": 2.0,
+            "total": 3.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "30"
+          },
+          {
+            "fecha": "2026-12-09T00:00Z",
+            "pts_favor": 3.0,
+            "pts_contra": 4.0,
+            "total": 7.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "28"
+          }
+        ]
+      },
+      "visita": {
+        "id": "3",
+        "deporte": "NHL",
+        "nombre": "Calgary Flames",
+        "nombre_corto": "Flames",
+        "abreviatura": "CGY",
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/cgy.png",
+        "record": "14-19",
+        "racha": [
+          "G",
+          "P",
+          "P",
+          "G",
+          "G"
+        ],
+        "pf_temp": 2.58,
+        "pc_temp": 3.55,
+        "pf_l5": 3.0,
+        "pc_l5": 4.4,
+        "pf_l10": 2.8,
+        "pc_l10": 3.7,
+        "over_rate_l10": 50.0,
+        "ats_rate_l10": 80.0,
+        "h2h_pf": 4.0,
+        "h2h_juegos": 1,
+        "juegos_recientes": [
+          {
+            "fecha": "2026-11-01T02:00Z",
+            "pts_favor": 2.0,
+            "pts_contra": 5.0,
+            "total": 7.0,
+            "margen": -3.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "17"
+          },
+          {
+            "fecha": "2026-11-03T02:00Z",
+            "pts_favor": 2.0,
+            "pts_contra": 1.0,
+            "total": 3.0,
+            "margen": 1.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "18"
+          },
+          {
+            "fecha": "2026-11-05T03:00Z",
+            "pts_favor": 1.0,
+            "pts_contra": 2.0,
+            "total": 3.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "124292"
+          },
+          {
+            "fecha": "2026-11-07T01:00Z",
+            "pts_favor": 3.0,
+            "pts_contra": 5.0,
+            "total": 8.0,
+            "margen": -2.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "25"
+          },
+          {
+            "fecha": "2026-11-09T00:00Z",
+            "pts_favor": 4.0,
+            "pts_contra": 3.0,
+            "total": 7.0,
+            "margen": 1.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "15"
+          },
+          {
+            "fecha": "2026-11-12T00:30Z",
+            "pts_favor": 1.0,
+            "pts_contra": 3.0,
+            "total": 4.0,
+            "margen": -2.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "13"
+          },
+          {
+            "fecha": "2026-11-15T03:00Z",
+            "pts_favor": 3.0,
+            "pts_contra": 2.0,
+            "total": 5.0,
+            "margen": 1.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "8"
+          },
+          {
+            "fecha": "2026-11-16T01:00Z",
+            "pts_favor": 1.0,
+            "pts_contra": 6.0,
+            "total": 7.0,
+            "margen": -5.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "25"
+          },
+          {
+            "fecha": "2026-11-18T03:00Z",
+            "pts_favor": 5.0,
+            "pts_contra": 2.0,
+            "total": 7.0,
+            "margen": 3.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "18"
+          },
+          {
+            "fecha": "2026-11-20T01:00Z",
+            "pts_favor": 1.0,
+            "pts_contra": 4.0,
+            "total": 5.0,
+            "margen": -3.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "30"
+          },
+          {
+            "fecha": "2026-11-21T20:30Z",
+            "pts_favor": 3.0,
+            "pts_contra": 4.0,
+            "total": 7.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "4"
+          },
+          {
+            "fecha": "2026-11-24T00:30Z",
+            "pts_favor": 1.0,
+            "pts_contra": 2.0,
+            "total": 3.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "14"
+          },
+          {
+            "fecha": "2026-11-26T00:00Z",
+            "pts_favor": 6.0,
+            "pts_contra": 3.0,
+            "total": 9.0,
+            "margen": 3.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "16"
+          },
+          {
+            "fecha": "2026-11-27T18:00Z",
+            "pts_favor": 3.0,
+            "pts_contra": 5.0,
+            "total": 8.0,
+            "margen": -2.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "11"
+          },
+          {
+            "fecha": "2026-11-29T00:00Z",
+            "pts_favor": 0.0,
+            "pts_contra": 1.0,
+            "total": 1.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "13"
+          },
+          {
+            "fecha": "2026-12-02T00:00Z",
+            "pts_favor": 3.0,
+            "pts_contra": 1.0,
+            "total": 4.0,
+            "margen": 2.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "5"
+          },
+          {
+            "fecha": "2026-12-04T01:00Z",
+            "pts_favor": 0.0,
+            "pts_contra": 4.0,
+            "total": 4.0,
+            "margen": -4.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "2"
+          },
+          {
+            "fecha": "2026-12-05T20:30Z",
+            "pts_favor": 3.0,
+            "pts_contra": 10.0,
+            "total": 13.0,
+            "margen": -7.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "23"
+          },
+          {
+            "fecha": "2026-12-09T01:00Z",
+            "pts_favor": 6.0,
+            "pts_contra": 5.0,
+            "total": 11.0,
+            "margen": 1.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "27"
+          },
+          {
+            "fecha": "2026-12-11T00:00Z",
+            "pts_favor": 3.0,
+            "pts_contra": 2.0,
+            "total": 5.0,
+            "margen": 1.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "12"
+          }
+        ]
+      },
+      "momios": {
+        "fuente": "DraftKings",
+        "ml_local": -200,
+        "ml_visita": 164,
+        "spread_local": -1.5,
+        "spread_visita": 1.5,
+        "momio_spread_local": -110,
+        "momio_spread_visita": -110,
+        "total": 5.5,
+        "momio_over": -110,
+        "momio_under": -110,
+        "player_props": {}
+      },
+      "bajas_local": [],
+      "bajas_visita": [],
+      "impacto_bajas": {
+        "penalizacion_local": 0.0,
+        "penalizacion_visita": 0.0,
+        "boost_local": {
+          "factor_stat": 1.0,
+          "delta_min": 0.0,
+          "delta_usg": 0.0,
+          "delta_fga": 0.0,
+          "delta_ast": 0.0,
+          "bajas_count": 0,
+          "bajas_nombres": []
+        },
+        "boost_visita": {
+          "factor_stat": 1.0,
+          "delta_min": 0.0,
+          "delta_usg": 0.0,
+          "delta_fga": 0.0,
+          "delta_ast": 0.0,
+          "bajas_count": 0,
+          "bajas_nombres": []
+        },
+        "alertas": []
+      },
+      "simulacion": {
+        "iteraciones": 10000,
+        "marcador_texto": "Flyers 4 - Flames 3",
+        "marcador_local": 4,
+        "marcador_visita": 3,
+        "prob_local": 56.6,
+        "prob_visita": 43.4,
+        "total_proyectado": 6.9,
+        "handicap_proyectado": -0.4,
+        "prob_over": 63.6,
+        "prob_under": 36.4,
+        "prob_spread_local": 31.5,
+        "blowout_pct": 28.7,
+        "pace_factor": 1.039,
+        "parciales": [
+          {
+            "periodo": "P1",
+            "local": 1,
+            "visita": 1
+          },
+          {
+            "periodo": "P2",
+            "local": 1,
+            "visita": 1
+          },
+          {
+            "periodo": "P3",
+            "local": 2,
+            "visita": 1
+          }
+        ],
+        "mejor_apuesta_equipo": {
+          "tipo": "EQUIPO",
+          "mercado": "Total Puntos/Goles",
+          "seleccion": "Over 5.5",
+          "linea": 5.5,
+          "prob_modelo": 63.6,
+          "prob_implicita": 52.4,
+          "edge": 11.2,
+          "momio_casa": -110,
+          "kelly_pct": 5.89,
+          "momio_justo": -175,
+          "confianza": "Alta confianza"
+        }
+      }
+    },
+    {
+      "evento_id": "401892907",
+      "deporte": "NHL",
+      "fecha_mst": "11/12/2026",
+      "dd_mm": "11/12",
+      "hora_mst": "05:00 PM MST",
+      "timestamp_mst": "2026-12-11T17:00:00-07:00",
+      "estado": "12/11 - 7:00 PM EST",
+      "completado": false,
+      "local": {
+        "id": "7",
+        "deporte": "NHL",
+        "nombre": "Carolina Hurricanes",
+        "nombre_corto": "Hurricanes",
+        "abreviatura": "CAR",
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/car.png",
+        "record": "23-7",
+        "racha": [
+          "G",
+          "G",
+          "P",
+          "G",
+          "G"
+        ],
+        "pf_temp": 4.1,
+        "pc_temp": 2.13,
+        "pf_l5": 4.0,
+        "pc_l5": 1.6,
+        "pf_l10": 4.1,
+        "pc_l10": 1.8,
+        "over_rate_l10": 30.0,
+        "ats_rate_l10": 100.0,
+        "h2h_pf": 5.0,
+        "h2h_juegos": 1,
+        "juegos_recientes": [
+          {
+            "fecha": "2026-10-21T02:00Z",
+            "pts_favor": 6.0,
+            "pts_contra": 3.0,
+            "total": 9.0,
+            "margen": 3.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "22"
+          },
+          {
+            "fecha": "2026-10-23T01:00Z",
+            "pts_favor": 5.0,
+            "pts_contra": 6.0,
+            "total": 11.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "6"
+          },
+          {
+            "fecha": "2026-10-24T23:00Z",
+            "pts_favor": 4.0,
+            "pts_contra": 0.0,
+            "total": 4.0,
+            "margen": 4.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "19"
+          },
+          {
+            "fecha": "2026-10-28T00:00Z",
+            "pts_favor": 2.0,
+            "pts_contra": 1.0,
+            "total": 3.0,
+            "margen": 1.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "1"
+          },
+          {
+            "fecha": "2026-10-29T23:00Z",
+            "pts_favor": 3.0,
+            "pts_contra": 2.0,
+            "total": 5.0,
+            "margen": 1.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "29"
+          },
+          {
+            "fecha": "2026-11-01T18:00Z",
+            "pts_favor": 7.0,
+            "pts_contra": 0.0,
+            "total": 7.0,
+            "margen": 7.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "28"
+          },
+          {
+            "fecha": "2026-11-04T01:00Z",
+            "pts_favor": 1.0,
+            "pts_contra": 4.0,
+            "total": 5.0,
+            "margen": -3.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "27"
+          },
+          {
+            "fecha": "2026-11-06T00:00Z",
+            "pts_favor": 5.0,
+            "pts_contra": 3.0,
+            "total": 8.0,
+            "margen": 2.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "12"
+          },
+          {
+            "fecha": "2026-11-08T01:00Z",
+            "pts_favor": 9.0,
+            "pts_contra": 2.0,
+            "total": 11.0,
+            "margen": 7.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "4"
+          },
+          {
+            "fecha": "2026-11-12T17:00Z",
+            "pts_favor": 4.0,
+            "pts_contra": 1.0,
+            "total": 5.0,
+            "margen": 3.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "124292"
+          },
+          {
+            "fecha": "2026-11-14T18:00Z",
+            "pts_favor": 5.0,
+            "pts_contra": 1.0,
+            "total": 6.0,
+            "margen": 4.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "124292"
+          },
+          {
+            "fecha": "2026-11-20T00:00Z",
+            "pts_favor": 1.0,
+            "pts_contra": 2.0,
+            "total": 3.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "10"
+          },
+          {
+            "fecha": "2026-11-21T18:00Z",
+            "pts_favor": 7.0,
+            "pts_contra": 4.0,
+            "total": 11.0,
+            "margen": 3.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "6"
+          },
+          {
+            "fecha": "2026-11-22T17:30Z",
+            "pts_favor": 5.0,
+            "pts_contra": 2.0,
+            "total": 7.0,
+            "margen": 3.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "13"
+          },
+          {
+            "fecha": "2026-11-26T00:00Z",
+            "pts_favor": 3.0,
+            "pts_contra": 1.0,
+            "total": 4.0,
+            "margen": 2.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "20"
+          },
+          {
+            "fecha": "2026-11-29T00:00Z",
+            "pts_favor": 3.0,
+            "pts_contra": 2.0,
+            "total": 5.0,
+            "margen": 1.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "14"
+          },
+          {
+            "fecha": "2026-12-01T00:00Z",
+            "pts_favor": 5.0,
+            "pts_contra": 0.0,
+            "total": 5.0,
+            "margen": 5.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "13"
+          },
+          {
+            "fecha": "2026-12-04T00:00Z",
+            "pts_favor": 2.0,
+            "pts_contra": 3.0,
+            "total": 5.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "29"
+          },
+          {
+            "fecha": "2026-12-06T00:00Z",
+            "pts_favor": 4.0,
+            "pts_contra": 3.0,
+            "total": 7.0,
+            "margen": 1.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "21"
+          },
+          {
+            "fecha": "2026-12-09T00:00Z",
+            "pts_favor": 6.0,
+            "pts_contra": 0.0,
+            "total": 6.0,
+            "margen": 6.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "13"
+          }
+        ]
+      },
+      "visita": {
+        "id": "12",
+        "deporte": "NHL",
+        "nombre": "New York Islanders",
+        "nombre_corto": "Islanders",
+        "abreviatura": "NYI",
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nyi.png",
+        "record": "14-17",
+        "racha": [
+          "P",
+          "G",
+          "P",
+          "P",
+          "P"
+        ],
+        "pf_temp": 2.9,
+        "pc_temp": 2.87,
+        "pf_l5": 2.2,
+        "pc_l5": 3.2,
+        "pf_l10": 2.2,
+        "pc_l10": 2.8,
+        "over_rate_l10": 10.0,
+        "ats_rate_l10": 90.0,
+        "h2h_pf": 3.0,
+        "h2h_juegos": 1,
+        "juegos_recientes": [
+          {
+            "fecha": "2026-10-28T00:00Z",
+            "pts_favor": 4.0,
+            "pts_contra": 3.0,
+            "total": 7.0,
+            "margen": 1.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "27"
+          },
+          {
+            "fecha": "2026-10-30T00:00Z",
+            "pts_favor": 4.0,
+            "pts_contra": 3.0,
+            "total": 7.0,
+            "margen": 1.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "30"
+          },
+          {
+            "fecha": "2026-10-31T18:00Z",
+            "pts_favor": 0.0,
+            "pts_contra": 4.0,
+            "total": 4.0,
+            "margen": -4.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "6"
+          },
+          {
+            "fecha": "2026-11-06T00:00Z",
+            "pts_favor": 3.0,
+            "pts_contra": 5.0,
+            "total": 8.0,
+            "margen": -2.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "7"
+          },
+          {
+            "fecha": "2026-11-08T00:00Z",
+            "pts_favor": 4.0,
+            "pts_contra": 5.0,
+            "total": 9.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "11"
+          },
+          {
+            "fecha": "2026-11-10T03:00Z",
+            "pts_favor": 2.0,
+            "pts_contra": 3.0,
+            "total": 5.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "18"
+          },
+          {
+            "fecha": "2026-11-13T03:00Z",
+            "pts_favor": 5.0,
+            "pts_contra": 2.0,
+            "total": 7.0,
+            "margen": 3.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "8"
+          },
+          {
+            "fecha": "2026-11-15T03:00Z",
+            "pts_favor": 6.0,
+            "pts_contra": 2.0,
+            "total": 8.0,
+            "margen": 4.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "25"
+          },
+          {
+            "fecha": "2026-11-18T00:00Z",
+            "pts_favor": 5.0,
+            "pts_contra": 1.0,
+            "total": 6.0,
+            "margen": 4.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "29"
+          },
+          {
+            "fecha": "2026-11-20T00:00Z",
+            "pts_favor": 3.0,
+            "pts_contra": 4.0,
+            "total": 7.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "28"
+          },
+          {
+            "fecha": "2026-11-22T00:00Z",
+            "pts_favor": 3.0,
+            "pts_contra": 2.0,
+            "total": 5.0,
+            "margen": 1.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "5"
+          },
+          {
+            "fecha": "2026-11-24T00:30Z",
+            "pts_favor": 2.0,
+            "pts_contra": 4.0,
+            "total": 6.0,
+            "margen": -2.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "21"
+          },
+          {
+            "fecha": "2026-11-26T00:00Z",
+            "pts_favor": 3.0,
+            "pts_contra": 2.0,
+            "total": 5.0,
+            "margen": 1.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "19"
+          },
+          {
+            "fecha": "2026-11-28T00:30Z",
+            "pts_favor": 1.0,
+            "pts_contra": 3.0,
+            "total": 4.0,
+            "margen": -2.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "28"
+          },
+          {
+            "fecha": "2026-11-29T00:30Z",
+            "pts_favor": 2.0,
+            "pts_contra": 1.0,
+            "total": 3.0,
+            "margen": 1.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "15"
+          },
+          {
+            "fecha": "2026-12-02T00:00Z",
+            "pts_favor": 3.0,
+            "pts_contra": 6.0,
+            "total": 9.0,
+            "margen": -3.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "26"
+          },
+          {
+            "fecha": "2026-12-04T00:30Z",
+            "pts_favor": 3.0,
+            "pts_contra": 2.0,
+            "total": 5.0,
+            "margen": 1.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "15"
+          },
+          {
+            "fecha": "2026-12-05T00:00Z",
+            "pts_favor": 2.0,
+            "pts_contra": 3.0,
+            "total": 5.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "18"
+          },
+          {
+            "fecha": "2026-12-07T18:00Z",
+            "pts_favor": 1.0,
+            "pts_contra": 2.0,
+            "total": 3.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "17"
+          },
+          {
+            "fecha": "2026-12-11T00:00Z",
+            "pts_favor": 2.0,
+            "pts_contra": 3.0,
+            "total": 5.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "3"
+          }
+        ]
+      },
+      "momios": {
+        "fuente": "DraftKings",
+        "ml_local": -410,
+        "ml_visita": 315,
+        "spread_local": -1.5,
+        "spread_visita": 1.5,
+        "momio_spread_local": -110,
+        "momio_spread_visita": -110,
+        "total": 6.5,
+        "momio_over": -110,
+        "momio_under": -110,
+        "player_props": {}
+      },
+      "bajas_local": [],
+      "bajas_visita": [],
+      "impacto_bajas": {
+        "penalizacion_local": 0.0,
+        "penalizacion_visita": 0.0,
+        "boost_local": {
+          "factor_stat": 1.0,
+          "delta_min": 0.0,
+          "delta_usg": 0.0,
+          "delta_fga": 0.0,
+          "delta_ast": 0.0,
+          "bajas_count": 0,
+          "bajas_nombres": []
+        },
+        "boost_visita": {
+          "factor_stat": 1.0,
+          "delta_min": 0.0,
+          "delta_usg": 0.0,
+          "delta_fga": 0.0,
+          "delta_ast": 0.0,
+          "bajas_count": 0,
+          "bajas_nombres": []
+        },
+        "alertas": []
+      },
+      "simulacion": {
+        "iteraciones": 10000,
+        "marcador_texto": "Hurricanes 4 - Islanders 2",
+        "marcador_local": 4,
+        "marcador_visita": 2,
+        "prob_local": 73.8,
+        "prob_visita": 26.2,
+        "total_proyectado": 5.9,
+        "handicap_proyectado": -1.4,
+        "prob_over": 39.2,
+        "prob_under": 60.8,
+        "prob_spread_local": 46.6,
+        "blowout_pct": 33.2,
+        "pace_factor": 0.959,
+        "parciales": [
+          {
+            "periodo": "P1",
+            "local": 1,
+            "visita": 1
+          },
+          {
+            "periodo": "P2",
+            "local": 1,
+            "visita": 1
+          },
+          {
+            "periodo": "P3",
+            "local": 2,
+            "visita": 0
+          }
+        ],
+        "mejor_apuesta_equipo": {
+          "tipo": "EQUIPO",
+          "mercado": "Total Puntos/Goles",
+          "seleccion": "Under 6.5",
+          "linea": 6.5,
+          "prob_modelo": 60.8,
+          "prob_implicita": 52.4,
+          "edge": 8.4,
+          "momio_casa": -110,
+          "kelly_pct": 4.42,
+          "momio_justo": -155,
+          "confianza": "Alta confianza"
+        }
+      }
+    },
+    {
+      "evento_id": "401909456",
+      "deporte": "NBA",
+      "fecha_mst": "11/12/2026",
+      "dd_mm": "11/12",
+      "hora_mst": "06:00 PM MST",
+      "timestamp_mst": "2026-12-11T18:00:00-07:00",
+      "estado": "12/11 - 8:00 PM EST",
+      "completado": false,
+      "local": {
+        "id": "2",
+        "deporte": "NBA",
+        "nombre": "Boston Celtics",
+        "nombre_corto": "Celtics",
+        "abreviatura": "BOS",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
+        "record": "16-8",
+        "racha": [
+          "P",
+          "G",
+          "G",
+          "G",
+          "G"
+        ],
+        "pf_temp": 111.29,
+        "pc_temp": 102.71,
+        "pf_l5": 112.6,
+        "pc_l5": 105.2,
+        "pf_l10": 106.4,
+        "pc_l10": 101.9,
+        "over_rate_l10": 20.0,
+        "ats_rate_l10": 80.0,
+        "h2h_pf": 105.0,
+        "h2h_juegos": 1,
+        "juegos_recientes": [
+          {
+            "fecha": "2026-10-30T23:30Z",
+            "pts_favor": 125.0,
+            "pts_contra": 111.0,
+            "total": 236.0,
+            "margen": 14.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "4"
+          },
+          {
+            "fecha": "2026-11-01T20:30Z",
+            "pts_favor": 108.0,
+            "pts_contra": 97.0,
+            "total": 205.0,
+            "margen": 11.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "19"
+          },
+          {
+            "fecha": "2026-11-03T01:30Z",
+            "pts_favor": 93.0,
+            "pts_contra": 109.0,
+            "total": 202.0,
+            "margen": -16.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "10"
+          },
+          {
+            "fecha": "2026-11-05T00:30Z",
+            "pts_favor": 109.0,
+            "pts_contra": 102.0,
+            "total": 211.0,
+            "margen": 7.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "15"
+          },
+          {
+            "fecha": "2026-11-07T00:00Z",
+            "pts_favor": 119.0,
+            "pts_contra": 80.0,
+            "total": 199.0,
+            "margen": 39.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "30"
+          },
+          {
+            "fecha": "2026-11-09T01:00Z",
+            "pts_favor": 117.0,
+            "pts_contra": 97.0,
+            "total": 214.0,
+            "margen": 20.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "15"
+          },
+          {
+            "fecha": "2026-11-11T01:00Z",
+            "pts_favor": 123.0,
+            "pts_contra": 101.0,
+            "total": 224.0,
+            "margen": 22.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "20"
+          },
+          {
+            "fecha": "2026-11-12T00:00Z",
+            "pts_favor": 98.0,
+            "pts_contra": 93.0,
+            "total": 191.0,
+            "margen": 5.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "28"
+          },
+          {
+            "fecha": "2026-11-15T23:00Z",
+            "pts_favor": 131.0,
+            "pts_contra": 94.0,
+            "total": 225.0,
+            "margen": 37.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "6"
+          },
+          {
+            "fecha": "2026-11-17T00:00Z",
+            "pts_favor": 105.0,
+            "pts_contra": 115.0,
+            "total": 220.0,
+            "margen": -10.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "19"
+          },
+          {
+            "fecha": "2026-11-19T02:30Z",
+            "pts_favor": 101.0,
+            "pts_contra": 105.0,
+            "total": 206.0,
+            "margen": -4.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "7"
+          },
+          {
+            "fecha": "2026-11-22T03:00Z",
+            "pts_favor": 96.0,
+            "pts_contra": 97.0,
+            "total": 193.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "23"
+          },
+          {
+            "fecha": "2026-11-23T01:30Z",
+            "pts_favor": 87.0,
+            "pts_contra": 88.0,
+            "total": 175.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "9"
+          },
+          {
+            "fecha": "2026-11-25T01:00Z",
+            "pts_favor": 131.0,
+            "pts_contra": 116.0,
+            "total": 247.0,
+            "margen": 15.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "27"
+          },
+          {
+            "fecha": "2026-11-28T01:00Z",
+            "pts_favor": 86.0,
+            "pts_contra": 87.0,
+            "total": 173.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "1"
+          },
+          {
+            "fecha": "2026-11-29T21:00Z",
+            "pts_favor": 105.0,
+            "pts_contra": 126.0,
+            "total": 231.0,
+            "margen": -21.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "24"
+          },
+          {
+            "fecha": "2026-12-01T01:00Z",
+            "pts_favor": 125.0,
+            "pts_contra": 101.0,
+            "total": 226.0,
+            "margen": 24.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "6"
+          },
+          {
+            "fecha": "2026-12-03T00:30Z",
+            "pts_favor": 105.0,
+            "pts_contra": 99.0,
+            "total": 204.0,
+            "margen": 6.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "30"
+          },
+          {
+            "fecha": "2026-12-06T00:30Z",
+            "pts_favor": 117.0,
+            "pts_contra": 103.0,
+            "total": 220.0,
+            "margen": 14.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "8"
+          },
+          {
+            "fecha": "2026-12-09T00:00Z",
+            "pts_favor": 111.0,
+            "pts_contra": 97.0,
+            "total": 208.0,
+            "margen": 14.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "1"
+          }
+        ]
+      },
+      "visita": {
+        "id": "24",
+        "deporte": "NBA",
+        "nombre": "San Antonio Spurs",
+        "nombre_corto": "Spurs",
+        "abreviatura": "SA",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+        "record": "20-5",
+        "racha": [
+          "G",
+          "P",
+          "G",
+          "G",
+          "G"
+        ],
+        "pf_temp": 117.44,
+        "pc_temp": 106.76,
+        "pf_l5": 121.8,
+        "pc_l5": 111.8,
+        "pf_l10": 118.0,
+        "pc_l10": 108.1,
+        "over_rate_l10": 70.0,
+        "ats_rate_l10": 80.0,
+        "h2h_pf": 126.0,
+        "h2h_juegos": 1,
+        "juegos_recientes": [
+          {
+            "fecha": "2026-11-01T00:00Z",
+            "pts_favor": 121.0,
+            "pts_contra": 111.0,
+            "total": 232.0,
+            "margen": 10.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "16"
+          },
+          {
+            "fecha": "2026-11-03T01:30Z",
+            "pts_favor": 119.0,
+            "pts_contra": 97.0,
+            "total": 216.0,
+            "margen": 22.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "26"
+          },
+          {
+            "fecha": "2026-11-05T02:30Z",
+            "pts_favor": 112.0,
+            "pts_contra": 111.0,
+            "total": 223.0,
+            "margen": 1.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "6"
+          },
+          {
+            "fecha": "2026-11-07T03:00Z",
+            "pts_favor": 124.0,
+            "pts_contra": 109.0,
+            "total": 233.0,
+            "margen": 15.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "23"
+          },
+          {
+            "fecha": "2026-11-08T03:00Z",
+            "pts_favor": 125.0,
+            "pts_contra": 103.0,
+            "total": 228.0,
+            "margen": 22.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "22"
+          },
+          {
+            "fecha": "2026-11-10T02:00Z",
+            "pts_favor": 122.0,
+            "pts_contra": 96.0,
+            "total": 218.0,
+            "margen": 26.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "21"
+          },
+          {
+            "fecha": "2026-11-12T01:00Z",
+            "pts_favor": 124.0,
+            "pts_contra": 119.0,
+            "total": 243.0,
+            "margen": 5.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "4"
+          },
+          {
+            "fecha": "2026-11-14T02:30Z",
+            "pts_favor": 123.0,
+            "pts_contra": 85.0,
+            "total": 208.0,
+            "margen": 38.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "9"
+          },
+          {
+            "fecha": "2026-11-15T22:00Z",
+            "pts_favor": 110.0,
+            "pts_contra": 102.0,
+            "total": 212.0,
+            "margen": 8.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "26"
+          },
+          {
+            "fecha": "2026-11-18T01:00Z",
+            "pts_favor": 93.0,
+            "pts_contra": 105.0,
+            "total": 198.0,
+            "margen": -12.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "8"
+          },
+          {
+            "fecha": "2026-11-20T01:00Z",
+            "pts_favor": 124.0,
+            "pts_contra": 112.0,
+            "total": 236.0,
+            "margen": 12.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "12"
+          },
+          {
+            "fecha": "2026-11-22T01:00Z",
+            "pts_favor": 114.0,
+            "pts_contra": 91.0,
+            "total": 205.0,
+            "margen": 23.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "3"
+          },
+          {
+            "fecha": "2026-11-24T03:00Z",
+            "pts_favor": 123.0,
+            "pts_contra": 107.0,
+            "total": 230.0,
+            "margen": 16.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "23"
+          },
+          {
+            "fecha": "2026-11-26T03:00Z",
+            "pts_favor": 111.0,
+            "pts_contra": 116.0,
+            "total": 227.0,
+            "margen": -5.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "22"
+          },
+          {
+            "fecha": "2026-11-28T02:30Z",
+            "pts_favor": 99.0,
+            "pts_contra": 96.0,
+            "total": 195.0,
+            "margen": 3.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "13"
+          },
+          {
+            "fecha": "2026-11-29T21:00Z",
+            "pts_favor": 126.0,
+            "pts_contra": 105.0,
+            "total": 231.0,
+            "margen": 21.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "2"
+          },
+          {
+            "fecha": "2026-12-01T01:00Z",
+            "pts_favor": 125.0,
+            "pts_contra": 132.0,
+            "total": 257.0,
+            "margen": -7.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "15"
+          },
+          {
+            "fecha": "2026-12-03T01:00Z",
+            "pts_favor": 120.0,
+            "pts_contra": 109.0,
+            "total": 229.0,
+            "margen": 11.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "28"
+          },
+          {
+            "fecha": "2026-12-05T02:30Z",
+            "pts_favor": 129.0,
+            "pts_contra": 122.0,
+            "total": 251.0,
+            "margen": 7.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "6"
+          },
+          {
+            "fecha": "2026-12-09T02:30Z",
+            "pts_favor": 109.0,
+            "pts_contra": 91.0,
+            "total": 200.0,
+            "margen": 18.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "29"
+          }
+        ]
+      },
+      "momios": {
+        "fuente": "DraftKings",
+        "ml_local": 112,
+        "ml_visita": -132,
+        "spread_local": -1.5,
+        "spread_visita": 1.5,
+        "momio_spread_local": -110,
+        "momio_spread_visita": -110,
+        "total": 100.5,
+        "momio_over": -110,
+        "momio_under": -110,
+        "player_props": {}
+      },
+      "bajas_local": [],
+      "bajas_visita": [],
+      "impacto_bajas": {
+        "penalizacion_local": 0.0,
+        "penalizacion_visita": 0.0,
+        "boost_local": {
+          "factor_stat": 1.0,
+          "delta_min": 0.0,
+          "delta_usg": 0.0,
+          "delta_fga": 0.0,
+          "delta_ast": 0.0,
+          "bajas_count": 0,
+          "bajas_nombres": []
+        },
+        "boost_visita": {
+          "factor_stat": 1.0,
+          "delta_min": 0.0,
+          "delta_usg": 0.0,
+          "delta_fga": 0.0,
+          "delta_ast": 0.0,
+          "bajas_count": 0,
+          "bajas_nombres": []
+        },
+        "alertas": []
+      },
+      "simulacion": {
+        "iteraciones": 10000,
+        "marcador_texto": "Celtics 107 - Spurs 106",
+        "marcador_local": 107,
+        "marcador_visita": 106,
+        "prob_local": 53.3,
+        "prob_visita": 46.7,
+        "total_proyectado": 213.4,
+        "handicap_proyectado": -1.3,
+        "prob_over": 100.0,
+        "prob_under": 0.0,
+        "prob_spread_local": 50.7,
+        "blowout_pct": 33.8,
+        "pace_factor": 0.964,
+        "parciales": [
+          {
+            "periodo": "Q1",
+            "local": 27,
+            "visita": 27
+          },
+          {
+            "periodo": "Q2",
+            "local": 27,
+            "visita": 26
+          },
+          {
+            "periodo": "Q3",
+            "local": 26,
+            "visita": 26
+          },
+          {
+            "periodo": "Q4",
+            "local": 27,
+            "visita": 27
+          }
+        ],
+        "mejor_apuesta_equipo": {
+          "tipo": "EQUIPO",
+          "mercado": "Total Puntos/Goles",
+          "seleccion": "Over 100.5",
+          "linea": 100.5,
+          "prob_modelo": 100.0,
+          "prob_implicita": 52.4,
+          "edge": 47.6,
+          "momio_casa": -110,
+          "kelly_pct": 6.5,
+          "momio_justo": -2400,
+          "confianza": "Alta confianza"
+        }
+      }
+    },
+    {
+      "evento_id": "401892908",
+      "deporte": "NHL",
+      "fecha_mst": "11/12/2026",
+      "dd_mm": "11/12",
+      "hora_mst": "08:00 PM MST",
+      "timestamp_mst": "2026-12-11T20:00:00-07:00",
+      "estado": "12/11 - 10:00 PM EST",
+      "completado": false,
+      "local": {
+        "id": "18",
+        "deporte": "NHL",
+        "nombre": "San Jose Sharks",
+        "nombre_corto": "Sharks",
+        "abreviatura": "SJ",
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/sj.png",
+        "record": "14-21",
+        "racha": [
+          "P",
+          "G",
+          "P",
+          "G",
+          "P"
+        ],
+        "pf_temp": 2.74,
+        "pc_temp": 3.94,
+        "pf_l5": 3.2,
+        "pc_l5": 5.0,
+        "pf_l10": 2.7,
+        "pc_l10": 4.9,
+        "over_rate_l10": 70.0,
+        "ats_rate_l10": 40.0,
+        "h2h_pf": 3.33,
+        "h2h_juegos": 3,
+        "juegos_recientes": [
+          {
+            "fecha": "2026-11-03T02:00Z",
+            "pts_favor": 1.0,
+            "pts_contra": 2.0,
+            "total": 3.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "3"
+          },
+          {
+            "fecha": "2026-11-05T03:00Z",
+            "pts_favor": 2.0,
+            "pts_contra": 7.0,
+            "total": 9.0,
+            "margen": -5.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "8"
+          },
+          {
+            "fecha": "2026-11-07T01:00Z",
+            "pts_favor": 1.0,
+            "pts_contra": 4.0,
+            "total": 5.0,
+            "margen": -3.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "30"
+          },
+          {
+            "fecha": "2026-11-08T01:00Z",
+            "pts_favor": 3.0,
+            "pts_contra": 4.0,
+            "total": 7.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "9"
+          },
+          {
+            "fecha": "2026-11-10T03:00Z",
+            "pts_favor": 3.0,
+            "pts_contra": 2.0,
+            "total": 5.0,
+            "margen": 1.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "12"
+          },
+          {
+            "fecha": "2026-11-12T03:00Z",
+            "pts_favor": 2.0,
+            "pts_contra": 3.0,
+            "total": 5.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "16"
+          },
+          {
+            "fecha": "2026-11-15T02:00Z",
+            "pts_favor": 6.0,
+            "pts_contra": 5.0,
+            "total": 11.0,
+            "margen": 1.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "129764"
+          },
+          {
+            "fecha": "2026-11-16T02:00Z",
+            "pts_favor": 4.0,
+            "pts_contra": 2.0,
+            "total": 6.0,
+            "margen": 2.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "27"
+          },
+          {
+            "fecha": "2026-11-18T03:00Z",
+            "pts_favor": 2.0,
+            "pts_contra": 5.0,
+            "total": 7.0,
+            "margen": -3.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "3"
+          },
+          {
+            "fecha": "2026-11-22T03:00Z",
+            "pts_favor": 4.0,
+            "pts_contra": 3.0,
+            "total": 7.0,
+            "margen": 1.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "124292"
+          },
+          {
+            "fecha": "2026-11-24T03:00Z",
+            "pts_favor": 2.0,
+            "pts_contra": 5.0,
+            "total": 7.0,
+            "margen": -3.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "30"
+          },
+          {
+            "fecha": "2026-11-26T03:00Z",
+            "pts_favor": 0.0,
+            "pts_contra": 7.0,
+            "total": 7.0,
+            "margen": -7.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "25"
+          },
+          {
+            "fecha": "2026-11-27T21:00Z",
+            "pts_favor": 4.0,
+            "pts_contra": 1.0,
+            "total": 5.0,
+            "margen": 3.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "37"
+          },
+          {
+            "fecha": "2026-11-29T02:00Z",
+            "pts_favor": 3.0,
+            "pts_contra": 6.0,
+            "total": 9.0,
+            "margen": -3.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "17"
+          },
+          {
+            "fecha": "2026-12-02T00:30Z",
+            "pts_favor": 2.0,
+            "pts_contra": 5.0,
+            "total": 7.0,
+            "margen": -3.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "11"
+          },
+          {
+            "fecha": "2026-12-04T00:00Z",
+            "pts_favor": 3.0,
+            "pts_contra": 10.0,
+            "total": 13.0,
+            "margen": -7.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "13"
+          },
+          {
+            "fecha": "2026-12-05T00:00Z",
+            "pts_favor": 3.0,
+            "pts_contra": 2.0,
+            "total": 5.0,
+            "margen": 1.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "12"
+          },
+          {
+            "fecha": "2026-12-06T20:00Z",
+            "pts_favor": 2.0,
+            "pts_contra": 3.0,
+            "total": 5.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "16"
+          },
+          {
+            "fecha": "2026-12-09T03:00Z",
+            "pts_favor": 5.0,
+            "pts_contra": 4.0,
+            "total": 9.0,
+            "margen": 1.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "124292"
+          },
+          {
+            "fecha": "2026-12-10T02:30Z",
+            "pts_favor": 3.0,
+            "pts_contra": 6.0,
+            "total": 9.0,
+            "margen": -3.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "8"
+          }
+        ]
+      },
+      "visita": {
+        "id": "8",
+        "deporte": "NHL",
+        "nombre": "Los Angeles Kings",
+        "nombre_corto": "Kings",
+        "abreviatura": "LA",
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/la.png",
+        "record": "13-15",
+        "racha": [
+          "G",
+          "G",
+          "P",
+          "G",
+          "G"
+        ],
+        "pf_temp": 3.11,
+        "pc_temp": 3.21,
+        "pf_l5": 4.4,
+        "pc_l5": 3.2,
+        "pf_l10": 3.8,
+        "pc_l10": 2.7,
+        "over_rate_l10": 60.0,
+        "ats_rate_l10": 100.0,
+        "h2h_pf": 5.67,
+        "h2h_juegos": 3,
+        "juegos_recientes": [
+          {
+            "fecha": "2026-10-24T19:30Z",
+            "pts_favor": 1.0,
+            "pts_contra": 3.0,
+            "total": 4.0,
+            "margen": -2.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "11"
+          },
+          {
+            "fecha": "2026-10-26T23:00Z",
+            "pts_favor": 6.0,
+            "pts_contra": 3.0,
+            "total": 9.0,
+            "margen": 3.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "13"
+          },
+          {
+            "fecha": "2026-10-28T00:00Z",
+            "pts_favor": 1.0,
+            "pts_contra": 2.0,
+            "total": 3.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "4"
+          },
+          {
+            "fecha": "2026-10-30T02:00Z",
+            "pts_favor": 6.0,
+            "pts_contra": 5.0,
+            "total": 11.0,
+            "margen": 1.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "14"
+          },
+          {
+            "fecha": "2026-10-31T20:00Z",
+            "pts_favor": 2.0,
+            "pts_contra": 3.0,
+            "total": 5.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "2"
+          },
+          {
+            "fecha": "2026-11-05T03:00Z",
+            "pts_favor": 7.0,
+            "pts_contra": 2.0,
+            "total": 9.0,
+            "margen": 5.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "18"
+          },
+          {
+            "fecha": "2026-11-08T02:00Z",
+            "pts_favor": 2.0,
+            "pts_contra": 5.0,
+            "total": 7.0,
+            "margen": -3.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "16"
+          },
+          {
+            "fecha": "2026-11-11T03:00Z",
+            "pts_favor": 0.0,
+            "pts_contra": 3.0,
+            "total": 3.0,
+            "margen": -3.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "27"
+          },
+          {
+            "fecha": "2026-11-13T03:00Z",
+            "pts_favor": 2.0,
+            "pts_contra": 5.0,
+            "total": 7.0,
+            "margen": -3.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "12"
+          },
+          {
+            "fecha": "2026-11-15T03:00Z",
+            "pts_favor": 2.0,
+            "pts_contra": 3.0,
+            "total": 5.0,
+            "margen": -1.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "3"
+          },
+          {
+            "fecha": "2026-11-18T00:00Z",
+            "pts_favor": 3.0,
+            "pts_contra": 0.0,
+            "total": 3.0,
+            "margen": 3.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "1"
+          },
+          {
+            "fecha": "2026-11-20T00:00Z",
+            "pts_favor": 4.0,
+            "pts_contra": 3.0,
+            "total": 7.0,
+            "margen": 1.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "21"
+          },
+          {
+            "fecha": "2026-11-22T00:00Z",
+            "pts_favor": 2.0,
+            "pts_contra": 4.0,
+            "total": 6.0,
+            "margen": -2.0,
+            "gano": false,
+            "es_local": false,
+            "rival_id": "14"
+          },
+          {
+            "fecha": "2026-11-24T00:30Z",
+            "pts_favor": 2.0,
+            "pts_contra": 1.0,
+            "total": 3.0,
+            "margen": 1.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "10"
+          },
+          {
+            "fecha": "2026-11-27T21:00Z",
+            "pts_favor": 5.0,
+            "pts_contra": 3.0,
+            "total": 8.0,
+            "margen": 2.0,
+            "gano": true,
+            "es_local": false,
+            "rival_id": "25"
+          },
+          {
+            "fecha": "2026-11-29T02:00Z",
+            "pts_favor": 5.0,
+            "pts_contra": 4.0,
+            "total": 9.0,
+            "margen": 1.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "25"
+          },
+          {
+            "fecha": "2026-12-02T03:00Z",
+            "pts_favor": 4.0,
+            "pts_contra": 3.0,
+            "total": 7.0,
+            "margen": 1.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "37"
+          },
+          {
+            "fecha": "2026-12-04T03:00Z",
+            "pts_favor": 3.0,
+            "pts_contra": 5.0,
+            "total": 8.0,
+            "margen": -2.0,
+            "gano": false,
+            "es_local": true,
+            "rival_id": "30"
+          },
+          {
+            "fecha": "2026-12-06T03:00Z",
+            "pts_favor": 4.0,
+            "pts_contra": 1.0,
+            "total": 5.0,
+            "margen": 3.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "129764"
+          },
+          {
+            "fecha": "2026-12-10T02:30Z",
+            "pts_favor": 6.0,
+            "pts_contra": 3.0,
+            "total": 9.0,
+            "margen": 3.0,
+            "gano": true,
+            "es_local": true,
+            "rival_id": "18"
+          }
+        ]
+      },
+      "momios": {
+        "fuente": "DraftKings",
+        "ml_local": 114,
+        "ml_visita": -137,
+        "spread_local": 1.5,
+        "spread_visita": -1.5,
+        "momio_spread_local": -110,
+        "momio_spread_visita": -110,
+        "total": 6.5,
+        "momio_over": -110,
+        "momio_under": -110,
+        "player_props": {}
+      },
+      "bajas_local": [],
+      "bajas_visita": [],
+      "impacto_bajas": {
+        "penalizacion_local": 0.0,
+        "penalizacion_visita": 0.0,
+        "boost_local": {
+          "factor_stat": 1.0,
+          "delta_min": 0.0,
+          "delta_usg": 0.0,
+          "delta_fga": 0.0,
+          "delta_ast": 0.0,
+          "bajas_count": 0,
+          "bajas_nombres": []
+        },
+        "boost_visita": {
+          "factor_stat": 1.0,
+          "delta_min": 0.0,
+          "delta_usg": 0.0,
+          "delta_fga": 0.0,
+          "delta_ast": 0.0,
+          "bajas_count": 0,
+          "bajas_nombres": []
+        },
+        "alertas": []
+      },
+      "simulacion": {
+        "iteraciones": 10000,
+        "marcador_texto": "Sharks 3 - Kings 4",
+        "marcador_local": 3,
+        "marcador_visita": 4,
+        "prob_local": 35.3,
+        "prob_visita": 64.7,
+        "total_proyectado": 8.0,
+        "handicap_proyectado": 1.0,
+        "prob_over": 68.2,
+        "prob_under": 31.8,
+        "prob_spread_local": 58.2,
+        "blowout_pct": 35.9,
+        "pace_factor": 1.125,
+        "parciales": [
+          {
+            "periodo": "P1",
+            "local": 1,
+            "visita": 1
+          },
+          {
+            "periodo": "P2",
+            "local": 1,
+            "visita": 1
+          },
+          {
+            "periodo": "P3",
+            "local": 1,
+            "visita": 2
+          }
+        ],
+        "mejor_apuesta_equipo": {
+          "tipo": "EQUIPO",
+          "mercado": "Total Puntos/Goles",
+          "seleccion": "Over 6.5",
+          "linea": 6.5,
+          "prob_modelo": 68.2,
+          "prob_implicita": 52.4,
+          "edge": 15.8,
+          "momio_casa": -110,
+          "kelly_pct": 6.5,
+          "momio_justo": -214,
+          "confianza": "Alta confianza"
+        }
+      }
+    }
+  ]
+}
