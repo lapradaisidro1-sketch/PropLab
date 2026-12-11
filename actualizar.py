@@ -11,6 +11,7 @@ PropLab Quant Engine · Paso 1: Ingesta Completa MST (Hermosillo, UTC-7)
 
 import json
 import os
+import concurrent.futures
 import re
 import unicodedata
 import urllib.error
@@ -29,7 +30,8 @@ DATA_PATH = os.path.join(SITIO_DIR, "data.json")
 EQUIPOS_PATH = os.path.join(SITIO_DIR, "equipos.json")
 CACHE_ODDS_PATH = os.path.join(SITIO_DIR, ".cache_odds_us.json")
 
-API_KEY = os.environ.get("PROPLINE_API_KEY", "").strip()
+PROPLINE_API_KEY = os.environ.get("PROPLINE_API_KEY", "").strip()
+THE_ODDS_API_KEY = os.environ.get("THE_ODDS_API_KEY", "").strip()
 
 BROWSER_UA = (
     "Mozilla/5.0 (iPad; CPU OS 17_5 like Mac OS X) "
@@ -173,7 +175,7 @@ def parse_american_odds(val, default=-110):
         return default
 
 
-def registrar_prop_en_mapa(props_map, liga, jugador, mercado_raw, linea, momio_over, momio_under, bookmaker="Sportsbook"):
+def registrar_prop_en_mapa(props_map, liga, jugador, mercado_raw, linea, momio_over, momio_under, bookmaker="Sportsbook", evento=None):
     j_key = norm_text(jugador)
     if not j_key:
         return
@@ -188,14 +190,15 @@ def registrar_prop_en_mapa(props_map, liga, jugador, mercado_raw, linea, momio_o
     if linea_f <= 0:
         return
 
+    tiene_momio_real = momio_over not in (None, "") or momio_under not in (None, "")
     mo = parse_american_odds(momio_over, -110)
     mu = parse_american_odds(momio_under, -110)
 
     key = f"{liga}|{j_key}|{m_key}"
     existente = props_map.get(key)
     if existente:
-        tiene_real_prev = (existente.get("momio_over") != -110 or existente.get("momio_under") != -110)
-        tiene_real_nuevo = (mo != -110 or mu != -110)
+        tiene_real_prev = bool(existente.get("es_momio_real"))
+        tiene_real_nuevo = bool(tiene_momio_real)
         if tiene_real_prev and not tiene_real_nuevo:
             return
 
@@ -207,11 +210,13 @@ def registrar_prop_en_mapa(props_map, liga, jugador, mercado_raw, linea, momio_o
         "momio_over": mo,
         "momio_under": mu,
         "bookmaker": bookmaker or "Sportsbook",
+        "es_momio_real": tiene_momio_real,
+        "evento": evento or (existente.get("evento") if existente else None),
     }
 
 
 def descargar_odds_propline(fecha_iso, props_map):
-    if not API_KEY:
+    if not PROPLINE_API_KEY:
         return 0
     agregados = 0
     endpoints = [
@@ -219,8 +224,8 @@ def descargar_odds_propline(fecha_iso, props_map):
         f"https://prop-line.com/api/v1/props?date={fecha_iso}",
     ]
     headers_list = [
-        {"Authorization": f"Bearer {API_KEY}"},
-        {"X-API-Key": API_KEY},
+        {"Authorization": f"Bearer {PROPLINE_API_KEY}"},
+        {"X-API-Key": PROPLINE_API_KEY},
     ]
     for url in endpoints:
         for hdr in headers_list:
@@ -241,7 +246,12 @@ def descargar_odds_propline(fecha_iso, props_map):
                     bk = it.get("bookmaker") or it.get("sportsbook") or "PropLine"
                     if jug and merc and linea:
                         antes = len(props_map)
-                        registrar_prop_en_mapa(props_map, liga, jug, merc, linea, mo, mu, bk)
+                        registrar_prop_en_mapa(
+                            props_map, liga, jug, merc, linea, mo, mu, bk,
+                            {"partido": it.get("matchup") or it.get("event_name") or "Partido por confirmar",
+                             "local": it.get("home_team", ""), "visitante": it.get("away_team", ""),
+                             "event_id": it.get("event_id", "")}
+                        )
                         if len(props_map) > antes:
                             agregados += 1
                 if agregados > 0:
@@ -251,7 +261,7 @@ def descargar_odds_propline(fecha_iso, props_map):
 
 
 def descargar_odds_theoddsapi(fecha_iso, ligas_activas, props_map, game_odds_map):
-    if not API_KEY:
+    if not THE_ODDS_API_KEY:
         return 0
     agregados = 0
     for liga in ligas_activas:
@@ -260,7 +270,7 @@ def descargar_odds_theoddsapi(fecha_iso, ligas_activas, props_map, game_odds_map
 
         url_main = (
             f"https://api.the-odds-api.com/v4/sports/{sport_key}/odds"
-            f"?apiKey={urllib.parse.quote(API_KEY)}&regions=us&markets=h2h,spreads,totals&oddsFormat=american"
+            f"?apiKey={urllib.parse.quote(THE_ODDS_API_KEY)}&regions=us&markets=h2h,spreads,totals&oddsFormat=american"
         )
         st_m, main_events = http_get_json(url_main, timeout=12)
         if st_m in (401, 403, 429):
@@ -296,13 +306,13 @@ def descargar_odds_theoddsapi(fecha_iso, ligas_activas, props_map, game_odds_map
                                     g_info["ml_away"] = o.get("price")
                     game_odds_map[f"{liga}|{home_k}"] = g_info
 
-        for ev in eventos_hoy[:10]:
+        for ev in eventos_hoy:
             ev_id = ev.get("id")
             if not ev_id:
                 continue
             url_props = (
                 f"https://api.the-odds-api.com/v4/sports/{sport_key}/events/{ev_id}/odds"
-                f"?apiKey={urllib.parse.quote(API_KEY)}&regions=us&markets={cfg['markets']}&oddsFormat=american"
+                f"?apiKey={urllib.parse.quote(THE_ODDS_API_KEY)}&regions=us&markets={cfg['markets']}&oddsFormat=american"
             )
             st_p, odds_data = http_get_json(url_props, timeout=12)
             if st_p != 200 or not isinstance(odds_data, dict):
@@ -338,6 +348,9 @@ def descargar_odds_theoddsapi(fecha_iso, ligas_activas, props_map, game_odds_map
                             vals["over"],
                             vals["under"],
                             bk_name,
+                            {"partido": f'{ev.get("away_team", "")} @ {ev.get("home_team", "")}',
+                             "local": ev.get("home_team", ""), "visitante": ev.get("away_team", ""),
+                             "event_id": ev_id},
                         )
                         if len(props_map) > antes:
                             agregados += 1
@@ -347,7 +360,7 @@ def descargar_odds_theoddsapi(fecha_iso, ligas_activas, props_map, game_odds_map
     return agregados
 
 
-def descargar_props_espn_core(liga, cfg, game_id, props_map):
+def descargar_props_espn_core(liga, cfg, game_id, props_map, evento=None):
     url = (
         f"https://sports.core.api.espn.com/v2/sports/{cfg['espn_sport']}/leagues/{cfg['espn_league']}"
         f"/events/{game_id}/competitions/{game_id}/props?limit=150"
@@ -399,7 +412,7 @@ def descargar_props_espn_core(liga, cfg, game_id, props_map):
 
         if jugador and mercado and linea:
             antes = len(props_map)
-            registrar_prop_en_mapa(props_map, liga, jugador, mercado, linea, mo, mu, bookmaker)
+            registrar_prop_en_mapa(props_map, liga, jugador, mercado, linea, mo, mu, bookmaker, evento)
             if len(props_map) > antes:
                 agregados += 1
 
@@ -432,6 +445,51 @@ def extraer_stats_equipo_espn(liga, cfg, team_id):
                 except Exception:
                     pass
     return stats_por_jugador
+
+
+
+def extraer_stats_atleta_espn(liga, cfg, athlete_id):
+    """Obtiene estadísticas de temporada del jugador; conserva solo categorías reconocidas."""
+    if not athlete_id:
+        return {}
+    url = (
+        f"https://site.web.api.espn.com/apis/common/v3/sports/{cfg['espn_sport']}/"
+        f"{cfg['espn_league']}/athletes/{athlete_id}/stats"
+    )
+    status, payload = http_get_json(url, timeout=12)
+    found = {}
+    if status == 200 and isinstance(payload, dict):
+        def walk(node):
+            if isinstance(node, dict):
+                # Common v3 category format: {name, stats:[{name,value,displayValue}]}
+                for arr_key in ("stats", "statistics"):
+                    arr = node.get(arr_key)
+                    if isinstance(arr, list):
+                        for item in arr:
+                            if not isinstance(item, dict):
+                                continue
+                            label = item.get("name") or item.get("abbreviation") or item.get("shortDisplayName") or ""
+                            value = item.get("value", item.get("displayValue"))
+                            market = mapear_categoria_espn(liga, label)
+                            if market and value is not None:
+                                try:
+                                    found[market] = float(str(value).replace(",", ""))
+                                except Exception:
+                                    pass
+                for key, value in node.items():
+                    market = mapear_categoria_espn(liga, key)
+                    if market and not isinstance(value, (dict, list)):
+                        try:
+                            found[market] = float(str(value).replace(",", ""))
+                        except Exception:
+                            pass
+                    elif isinstance(value, (dict, list)):
+                        walk(value)
+            elif isinstance(node, list):
+                for item in node:
+                    walk(item)
+        walk(payload)
+    return found
 
 
 def obtener_jugadores_roster_espn(liga, cfg, team_id, team_name, rival_name, matchup_str, bajas_set):
@@ -494,6 +552,7 @@ def obtener_jugadores_roster_espn(liga, cfg, team_id, team_name, rival_name, mat
 
         candidatos.append({
             "jugador": nombre,
+            "athlete_id": str(ath.get("id") or ""),
             "posicion": pos_abbr.upper(),
             "dorsal": dorsal,
             "experiencia": exp_years,
@@ -506,7 +565,20 @@ def obtener_jugadores_roster_espn(liga, cfg, team_id, team_name, rival_name, mat
 
     # Ordenar priorizando jugadores con estadísticas registradas y experiencia en liga
     candidatos.sort(key=lambda x: (len(x["stats_reales"]) > 0, x["experiencia"]), reverse=True)
-    return candidatos[:12]
+    # Consulta de temporada para cada jugador del roster, no solo los líderes del equipo.
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        futures = {
+            pool.submit(extraer_stats_atleta_espn, liga, cfg, c.get("athlete_id")): c
+            for c in candidatos if c.get("athlete_id")
+        }
+        for future in concurrent.futures.as_completed(futures):
+            candidato = futures[future]
+            try:
+                stats_atleta = future.result()
+                candidato["stats_reales"].update({k: v for k, v in stats_atleta.items() if v > 0})
+            except Exception:
+                pass
+    return candidatos
 
 
 def obtener_partidos_y_datos_espn(fecha_iso, hoy_yyyymmdd, manana_yyyymmdd, props_map):
@@ -667,7 +739,10 @@ def obtener_partidos_y_datos_espn(fecha_iso, hoy_yyyymmdd, manana_yyyymmdd, prop
                                     except Exception:
                                         pass
 
-            descargar_props_espn_core(liga, cfg, game_id, props_map)
+            descargar_props_espn_core(
+                liga, cfg, game_id, props_map,
+                {"partido": matchup_str, "local": home_team, "visitante": away_team, "event_id": game_id}
+            )
 
             bajas_set = {norm_text(b["jugador"]) for b in bajas_juego if "OUT" in b["estado"] or "IR" in b["estado"]}
             roster_home = obtener_jugadores_roster_espn(liga, cfg, home_id, home_team, away_team, matchup_str, bajas_set)
@@ -731,6 +806,14 @@ def obtener_partidos_y_datos_espn(fecha_iso, hoy_yyyymmdd, manana_yyyymmdd, prop
 def mapear_categoria_espn(liga, cat):
     c = norm_text(cat)
     if liga == "NBA":
+        if c in ("pts", "points"):
+            return "Puntos"
+        if c in ("reb", "rebounds"):
+            return "Rebotes"
+        if c in ("ast", "assists"):
+            return "Asistencias"
+        if c in ("3pm", "3pt", "threepointfieldgoalsmade"):
+            return "Triples"
         if "point" in c:
             return "Puntos"
         if "rebound" in c:
@@ -740,6 +823,8 @@ def mapear_categoria_espn(liga, cat):
         if "three" in c:
             return "Triples"
     elif liga == "NHL":
+        if c in ("sog", "shotsongoal", "shots"):
+            return "Tiros a Puerta"
         if "goal" in c:
             return "Goles"
         if "assist" in c:
@@ -780,147 +865,134 @@ def estimar_linea_por_posicion(liga, pos, idx_en_equipo):
         return [("Yardas Recepción", round(56.5 * factor_rol * 2) / 2), ("Recepciones", round(4.5 * factor_rol * 2) / 2)]
 
 
-def construir_props_base(partidos, props_map):
-    props_finales = []
-    usados = set()
 
-    indice_jugadores = {}
+
+def construir_props_base(partidos, props_map):
+    """Combina líneas de casas, props ESPN y promedios de roster; nunca presenta una proyección como momio real."""
+    props_finales, usados = [], set()
+    indice = {}
     for g in partidos:
         for rp in g.get("_roster_players") or []:
-            jn = norm_text(rp["jugador"])
-            indice_jugadores[jn] = {
-                "liga": g["liga"],
-                "jugador": rp["jugador"],
-                "posicion": rp.get("posicion", "UTIL"),
-                "equipo": rp["equipo"],
-                "rival": rp["rival"],
-                "partido": rp["partido"],
-                "promedios": {},
-            }
-            for k_st, v_st in (rp.get("stats_reales") or {}).items():
-                m_c = mapear_categoria_espn(g["liga"], k_st)
-                if m_c and v_st > 0:
-                    indice_jugadores[jn]["promedios"][m_c] = float(v_st)
-
-        for j_info in g.get("_jugadores_esp") or []:
-            j_norm = norm_text(j_info["jugador"])
-            indice_jugadores.setdefault(j_norm, {
-                "liga": g["liga"],
-                "jugador": j_info["jugador"],
-                "posicion": j_info.get("posicion") or "UTIL",
-                "equipo": j_info["equipo"],
-                "rival": j_info["rival"],
-                "partido": j_info["partido"],
-                "promedios": {},
+            jn = norm_text(rp.get("jugador"))
+            if not jn:
+                continue
+            meta = indice.setdefault(jn, {
+                "liga": g["liga"], "jugador": rp["jugador"], "posicion": rp.get("posicion", "UTIL"),
+                "equipo": rp["equipo"], "rival": rp["rival"], "partido": rp["partido"], "promedios": {}
             })
-            merc_esp = mapear_categoria_espn(g["liga"], j_info["categoria"])
-            if merc_esp:
-                indice_jugadores[j_norm]["promedios"][merc_esp] = j_info["promedio"]
+            for k, v in (rp.get("stats_reales") or {}).items():
+                merc = mapear_categoria_espn(g["liga"], k)
+                try:
+                    val = float(v)
+                except (TypeError, ValueError):
+                    continue
+                if merc and val > 0:
+                    meta["promedios"][merc] = val
+        for ji in g.get("_jugadores_esp") or []:
+            jn = norm_text(ji.get("jugador"))
+            if not jn:
+                continue
+            meta = indice.setdefault(jn, {
+                "liga": g["liga"], "jugador": ji["jugador"], "posicion": ji.get("posicion") or "UTIL",
+                "equipo": ji.get("equipo", ""), "rival": ji.get("rival", ""),
+                "partido": ji.get("partido", ""), "promedios": {}
+            })
+            merc = mapear_categoria_espn(g["liga"], ji.get("categoria", ""))
+            if merc:
+                meta["promedios"][merc] = float(ji["promedio"])
 
-    # 1. Incorporar primero todas las líneas con momios reales de casas de apuestas
-    for key, item in props_map.items():
-        liga = item["liga"]
-        jug = item["jugador"]
-        merc = item["mercado"]
-        linea = float(item["linea"])
-        mo = int(item["momio_over"])
-        mu = int(item["momio_under"])
-        bk = item.get("bookmaker") or "Sportsbook"
-
-        j_norm = norm_text(jug)
-        meta = indice_jugadores.get(j_norm)
-        if not meta:
-            apellido = j_norm.split(" ")[-1] if j_norm else ""
-            if len(apellido) >= 4:
-                for k_j, v_j in indice_jugadores.items():
-                    if v_j["liga"] == liga and apellido in k_j:
-                        meta = v_j
-                        break
-
-        juegos_liga = [p for p in partidos if p["liga"] == liga]
-        if not juegos_liga:
-            continue
-
-        if meta:
-            equipo = meta["equipo"]
-            rival = meta["rival"]
-            partido = meta["partido"]
-            pos = meta.get("posicion", "UTIL")
-            base_avg = meta["promedios"].get(merc, linea)
-        else:
-            g0 = juegos_liga[0]
-            equipo = g0["local"]
-            rival = g0["visitante"]
-            partido = f"{g0['visitante_abbr']} @ {g0['local_abbr']}"
-            pos = "UTIL"
-            base_avg = linea
-
-        uid = f"{liga}|{j_norm}|{norm_text(merc)}"
+    def add_prop(liga, jugador, mercado, linea, avg, meta, bookmaker, real, fuente):
+        uid = f"{liga}|{norm_text(jugador)}|{norm_text(mercado)}"
+        if uid in usados:
+            return
         usados.add(uid)
-
         props_finales.append({
-            "id": f"prop_{len(props_finales)+1}",
-            "liga": liga,
-            "jugador": jug,
-            "posicion": pos,
-            "equipo": equipo,
-            "rival": rival,
-            "partido": partido,
-            "mercado": merc,
-            "linea": linea,
-            "promedio_base": round(float(base_avg), 2),
-            "proyeccion": round(float(base_avg), 2),
-            "momio_over": mo,
-            "momio_under": mu,
-            "momio": mo,
-            "bookmaker": bk,
-            "es_momio_real": (mo != -110 or mu != -110),
+            "id": "prop_" + str(len(props_finales) + 1), "liga": liga, "jugador": jugador,
+            "posicion": meta.get("posicion", "UTIL"), "equipo": meta.get("equipo", ""),
+            "rival": meta.get("rival", ""), "partido": meta.get("partido", ""),
+            "mercado": mercado, "linea": round(float(linea), 2),
+            "promedio_base": round(float(avg), 2), "proyeccion": round(float(avg), 2),
+            "momio_over": -110, "momio_under": -110, "momio": -110,
+            "bookmaker": bookmaker, "es_momio_real": bool(real),
+            "fuente_linea": fuente, "linea_estimada": not bool(real),
         })
 
-    # 2. Incorporar líderes estadísticos de ESPN
-    for g in partidos:
-        liga = g["liga"]
-        for j_info in g.get("_jugadores_esp") or []:
-            merc = mapear_categoria_espn(liga, j_info["categoria"])
-            if not merc:
-                continue
-            j_norm = norm_text(j_info["jugador"])
-            uid = f"{liga}|{j_norm}|{norm_text(merc)}"
-            if uid in usados:
-                continue
-            usados.add(uid)
+    # Cuotas reales primero. Combina casas por jugador/mercado sin duplicar.
+    for item in props_map.values():
+        liga, jugador, mercado = item.get("liga"), item.get("jugador"), item.get("mercado")
+        if liga not in LIGAS_CONFIG or not jugador or not mercado:
+            continue
+        meta = indice.get(norm_text(jugador))
+        if not meta:
+            # Solo asociar a equipo cuando la coincidencia sea inequívoca.
+            candidates = [v for v in indice.values() if v["liga"] == liga and norm_text(v["jugador"]).endswith(norm_text(jugador).split()[-1])]
+            meta = candidates[0] if len(candidates) == 1 else {}
+        if not meta:
+            evento = item.get("evento") or {}
+            meta = {
+                "liga": liga, "jugador": jugador, "posicion": "N/D",
+                "equipo": "Por confirmar", "rival": "Por confirmar",
+                "partido": evento.get("partido") or "Partido por confirmar", "promedios": {}
+            }
+        avg = meta.get("promedios", {}).get(mercado, float(item["linea"]))
+        add_prop(liga, jugador, mercado, item["linea"], avg, meta,
+                 item.get("bookmaker", "Casa de apuestas"), item.get("es_momio_real", False),
+                 "Cuota real de sportsbook" if item.get("es_momio_real") else "Línea ESPN sin momio")
 
-            avg = float(j_info["promedio"])
+    # Props estadísticas de ESPN y todos los jugadores activos del roster, sin límite artificial.
+    for jn, meta in indice.items():
+        for mercado, avg in meta["promedios"].items():
+            if avg <= 0:
+                continue
+            # Línea de referencia estimada; jamás se etiqueta como momio/mercado de una casa.
             linea = max(0.5, round(avg * 2.0) / 2.0)
-            props_finales.append({
-                "id": f"prop_{len(props_finales)+1}",
-                "liga": liga,
-                "jugador": j_info["jugador"],
-                "posicion": j_info.get("posicion") or "STAR",
-                "equipo": j_info["equipo"],
-                "rival": j_info["rival"],
-                "partido": j_info["partido"],
-                "mercado": merc,
-                "linea": linea,
-                "promedio_base": round(avg, 2),
-                "proyeccion": round(avg, 2),
-                "momio_over": -110,
-                "momio_under": -110,
-                "momio": -110,
-                "bookmaker": "ESPN Stats",
-                "es_momio_real": False,
-            })
+            add_prop(meta["liga"], meta["jugador"], mercado, linea, avg, meta,
+                     "Proyección PropLab", False, "Línea estimada desde promedio ESPN")
 
-    # 3. Expandir cobertura a TODOS los jugadores activos de la rotación de cada equipo
+    return props_finales
+
+
+def main():
+    os.makedirs(SITIO_DIR, exist_ok=True)
+    ahora = datetime.now(TZ_MST)
+    fecha_iso = ahora.strftime("%Y-%m-%d")
+    hoy_yyyymmdd = ahora.strftime("%Y%m%d")
+    manana_yyyymmdd = (ahora + timedelta(days=1)).strftime("%Y%m%d")
+    props_map = {}
+    partidos, equipos, box_scores = obtener_partidos_y_datos_espn(
+        fecha_iso, hoy_yyyymmdd, manana_yyyymmdd, props_map
+    )
+    odds_game_map = {}
+    ligas_activas = sorted({g["liga"] for g in partidos})
+    descargar_odds_propline(fecha_iso, props_map)
+    descargar_odds_theoddsapi(fecha_iso, ligas_activas, props_map, odds_game_map)
+
+    # Enriquecer momios de partido si el feed de cuotas tiene una cotización más reciente.
     for g in partidos:
-        liga = g["liga"]
-        conteo_por_eq = {}
-        for rp in g.get("_roster_players") or []:
-            eq = rp["equipo"]
-            idx_eq = conteo_por_eq.get(eq, 0)
-            if idx_eq >= 8:
-                continue
-            conteo_por_eq[eq] = idx_eq + 1
+        k = f'{g["liga"]}|{norm_text(g["local"])}'
+        odds = odds_game_map.get(k)
+        if odds:
+            g["total_linea"] = odds.get("total", g.get("total_linea", 0))
+            g["spread"] = str(odds.get("spread_home", g.get("spread", "N/D")))
+            g["bookmaker"] = odds.get("bookmaker", g.get("bookmaker", ""))
 
-            j_norm = norm_text(rp["jugador"])
-            pos
+    props = construir_props_base(partidos, props_map)
+    data = {
+        "fecha_mst": ahora.strftime("%d/%m/%Y"),
+        "actualizado_mst": ahora.strftime("%d/%m/%Y %H:%M MST"),
+        "partidos": partidos, "props": props, "box_scores": box_scores,
+        "fuentes": ["ESPN scoreboard/rosters/summary", "The Odds API (si está configurada)", "PropLine (si está configurada)"],
+        "resumen_fuentes": {
+            "partidos": len(partidos), "jugadores_roster": sum(len(g.get("_roster_players", [])) for g in partidos),
+            "props": len(props), "props_con_momio_real": sum(1 for x in props if x.get("es_momio_real"))
+        }
+    }
+    with open(DATA_PATH, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+    with open(EQUIPOS_PATH, "w", encoding="utf-8") as f:
+        json.dump({"fecha_mst": data["fecha_mst"], "equipos": equipos}, f, ensure_ascii=False, indent=2)
+    print(f"[OK] {len(partidos)} partidos · {len(props)} props · {data['resumen_fuentes']['props_con_momio_real']} con momio real")
+
+
+if __name__ == "__main__":
+    main()

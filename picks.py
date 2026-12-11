@@ -503,7 +503,7 @@ function buildPropCard(p, rankIdx) {
         rankHtml + leagueBadge(p.liga) + posHtml +
         '<span class="badge badge-book">' + (p.bookmaker || 'Book') + '</span>' +
       '</div>' +
-      '<span class="badge badge-edge">EDGE ' + (p.edge >= 0 ? '+' : '') + p.edge + '% · Prob ' + p.probabilidad + '%</span>' +
+      '<span class="badge ' + (p.es_momio_real ? 'badge-edge' : 'badge-book') + '">' + (p.es_momio_real ? 'EDGE ' + (p.edge >= 0 ? '+' : '') + p.edge + '%' : 'SIN CUOTA REAL') + ' · Prob ' + p.probabilidad + '%</span>' +
     '</div>' +
     '<div>' +
       '<div class="player-name">' + p.jugador + '</div>' +
@@ -521,7 +521,7 @@ function buildPropCard(p, rankIdx) {
       '<div><div class="m-lbl">Kelly 1/4</div><div class="m-val" style="color:var(--accent)">' + (p.kelly || 0) + '%</div></div>' +
     '</div>' +
     '<div class="reason-box">' + (p.tesis || p.razon || '') + '</div>' +
-    '<div class="risk-box">' + (p.riesgo || '') + '</div>' +
+    '<div class="risk-box">' + (p.fuente_linea || '') + ' · ' + (p.riesgo || '') + '</div>' +
     '<button class="btn-add ' + (added ? 'added' : '') + '" onclick="togglePickBoleto(JSON.parse(decodeURIComponent(\'' + dataStr + '\')))">' +
       (added ? 'En Mi Boleto ✓' : '+ Agregar a Mi Boleto') +
     '</button>' +
@@ -622,7 +622,9 @@ HTML_PICKS = r"""<!DOCTYPE html>
       const perdidos = hist.filter(x => x.estado === 'PERDIDO').length;
       const totalDec = ganados + perdidos;
       const winRate = totalDec > 0 ? ((ganados / totalDec) * 100).toFixed(1) + '%' : 'N/D';
-      const topEdge = (DB.top10 && DB.top10.length > 0) ? (DB.top10[0].edge >= 0 ? '+' : '') + DB.top10[0].edge + '%' : '0.0%';
+      const conCuota = (DB.props || []).filter(p => p.es_momio_real);
+      conCuota.sort((a, b) => (b.edge - a.edge) || (b.probabilidad - a.probabilidad));
+      const topEdge = conCuota.length ? (conCuota[0].edge >= 0 ? '+' : '') + conCuota[0].edge + '%' : 'N/D';
       const jugadoresUnicos = new Set((DB.props || []).map(p => p.jugador)).size;
 
       document.getElementById('kpiGrid').innerHTML =
@@ -634,13 +636,13 @@ HTML_PICKS = r"""<!DOCTYPE html>
 
     function renderTop10() {
       const grid = document.getElementById('top10Grid');
-      let items = (DB.props || []).slice();
+      let items = (DB.props || []).filter(p => p.es_momio_real);
       if (ligaFiltro !== 'TODOS') items = items.filter(p => p.liga === ligaFiltro);
       items.sort((a, b) => (b.edge - a.edge) || (b.probabilidad - a.probabilidad));
       items = items.slice(0, 10);
 
       if (items.length === 0) {
-        grid.innerHTML = '<div class="empty-msg">No hay player props disponibles para este filtro en la cartelera de hoy (MST).</div>';
+        grid.innerHTML = '<div class="empty-msg">No hay props con momio de sportsbook verificado para este filtro. Consulta “Todos los Jugadores & Boleto” para ver proyecciones estadísticas sin cuota; no se muestran como apuestas reales.</div>';
         return;
       }
 
@@ -672,7 +674,10 @@ HTML_PICKS = r"""<!DOCTYPE html>
             '<div class="team-col" style="text-align:right"><span class="team-name">' + g.local + '</span><span class="team-prob">' + (g.record_local ? g.record_local + ' · ' : '') + 'ML ' + formatOdds(g.ml_local) + ' (' + g.prob_local + '%)</span></div>' +
           '</div>' +
           '<div class="reason-box"><strong>' + (g.ventaja_tactica || g.impacto) + '</strong></div>' +
+          '<div class="reason-box"><strong>Análisis del partido:</strong> ' + (g.analisis_partido || g.impacto || 'Análisis no disponible') + '</div>' +
+          '<div class="risk-box"><strong>' + (g.mercado_total_label || 'Total proyectado') + ':</strong> ' + (g.prediccion_total ?? g.total_proyectado ?? 'N/D') + ' · Línea sportsbook: ' + (g.total_linea || 'N/D') + '</div>' +
           '<div class="risk-box">' + (g.alerta_ritmo || '') + '</div>' +
+          '<div class="matchup-txt">' + (g.modelo_metodo || 'Predicción estadística PropLab; consulta las fuentes y líneas disponibles.') + '</div>' +
           '<div><div class="m-lbl" style="margin-bottom:4px">Reporte de Bajas Médicas</div>' + bajasHtml + '</div>' +
         '</article>';
       }).join('');
@@ -792,6 +797,9 @@ HTML_INDEX = r"""<!DOCTYPE html>
     </section>
 
     <section class="grid-cards" id="allPropsGrid"></section>
+    <div class="section-head"><h2>Directorio de jugadores activos de la cartelera</h2></div>
+    <p class="matchup-txt" style="margin:-4px 0 12px">Incluye el roster recibido de ESPN aunque el jugador todavía no tenga una línea de sportsbook o estadísticas suficientes para proyectar un prop.</p>
+    <section class="grid-cards" id="allRosterGrid"></section>
   </main>
 
   <script id="proplab-data" type="application/json">__JSON_PAYLOAD__</script>
@@ -868,7 +876,36 @@ HTML_INDEX = r"""<!DOCTYPE html>
       grid.innerHTML = list.map(p => buildPropCard(p, null)).join('');
     }
 
-    function renderAll() { renderBoletoPanel(); renderProps(); }
+    function renderRosterDirectory() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const liga = document.getElementById('ligaSelect').value;
+      const map = new Map();
+      (DB.partidos || []).forEach(g => {
+        (g._roster_players || []).forEach(p => {
+          if (liga !== 'TODOS' && g.liga !== liga) return;
+          const key = g.liga + '|' + p.jugador;
+          map.set(key, { ...p, liga: g.liga });
+        });
+      });
+      const rows = Array.from(map.values()).filter(p => {
+        const hay = [p.jugador, p.equipo, p.rival, p.posicion, p.liga].join(' ').toLowerCase();
+        return !q || hay.includes(q);
+      }).sort((a,b) => a.jugador.localeCompare(b.jugador));
+      const grid = document.getElementById('allRosterGrid');
+      if (!rows.length) {
+        grid.innerHTML = '<div class="empty-msg">El feed de roster no devolvió jugadores para esta cartelera. Esto no significa que el jugador esté fuera; indica que el proveedor no entregó el roster.</div>';
+        return;
+      }
+      grid.innerHTML = rows.map(p => {
+        const count = (DB.props || []).filter(x => x.liga === p.liga && x.jugador === p.jugador).length;
+        return '<article class="card"><div class="card-top">' + leagueBadge(p.liga) +
+          '<span class="badge ' + (count ? 'badge-edge' : 'badge-book') + '">' + (count ? count + ' props/proyecciones' : 'Sin prop disponible') + '</span></div>' +
+          '<div class="player-name">' + p.jugador + '</div><div class="matchup-txt">' + p.equipo + ' · ' + (p.posicion || 'Posición N/D') + ' · vs ' + (p.rival || 'Rival N/D') + '</div>' +
+          '<div class="risk-box">' + (count ? 'Consulta sus mercados en la lista de props.' : 'No se inventa una línea: falta estadística verificable o un mercado publicado por sportsbook.') + '</div></article>';
+      }).join('');
+    }
+
+    function renderAll() { renderBoletoPanel(); renderProps(); renderRosterDirectory(); }
     initTheme();
     renderAll();
   </script>
@@ -1012,7 +1049,9 @@ def main():
     props = data_raw.get("props") or []
     props.sort(key=lambda x: (x.get("edge", -99), x.get("probabilidad", 0)), reverse=True)
 
-    top10 = props[:10]
+    props_con_cuota = [p for p in props if p.get("es_momio_real")]
+    props_con_cuota.sort(key=lambda x: (x.get("edge", -99), x.get("probabilidad", 0)), reverse=True)
+    top10 = props_con_cuota[:10]
     equipos = equipos_raw.get("equipos") if isinstance(equipos_raw, dict) else []
     historial = actualizar_historial(historial_raw, top10, fecha_mst_str, data_raw)
 

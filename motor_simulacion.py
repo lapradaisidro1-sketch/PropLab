@@ -148,29 +148,53 @@ def simular_partido(g):
         f"Marcador Sim 10k: {visita} {pred_v} - {local} {pred_l} · "
         f"Total Proy: {total_proy} (Línea {total_linea if total_linea > 0 else 'N/D'}) · Pace: {pace}"
     )
+    # Análisis por deporte: interpreta el total en la unidad correcta.
+    if liga == "NBA":
+        g["analisis_partido"] = (
+            f"NBA · Predicción PropLab {pred_v}-{pred_l} ({total_proy} puntos). "
+            f"Base: total de mercado {total_linea if total_linea > 0 else 'no disponible'} y moneyline; "
+            f"ritmo estimado {pace} posesiones. {fav} tiene {fav_prob}% de probabilidad simulada "
+            f"y el margen previsto es {margen} puntos. Riesgo de paliza: {blowout_pct}%. "
+            f"Récords: {visita} {g.get('record_visitante') or 'N/D'} vs {local} {g.get('record_local') or 'N/D'}. "
+            f"Spread publicado: {g.get('spread') or 'N/D'}."
+        )
+        g["mercado_total_label"] = "Puntos totales"
+    elif liga == "NHL":
+        g["analisis_partido"] = (
+            f"NHL · Predicción PropLab {pred_v}-{pred_l} ({total_proy} goles). "
+            f"El entorno apunta a anotación {'alta' if total_proy >= 6.2 else 'moderada/baja'}; "
+            f"{fav} tiene {fav_prob}% de probabilidad simulada. "
+            f"Total de mercado: {total_linea if total_linea > 0 else 'N/D'}; moneyline "
+            f"{visita} {ml_visita:+d} / {local} {ml_local:+d}. "
+            f"Récords: {visita} {g.get('record_visitante') or 'N/D'} vs {local} {g.get('record_local') or 'N/D'}. "
+            f"Spread publicado: {g.get('spread') or 'N/D'}."
+        )
+        g["mercado_total_label"] = "Goles totales"
+    else:
+        g["analisis_partido"] = (
+            f"NFL · Predicción PropLab {pred_v}-{pred_l} ({total_proy} puntos). "
+            f"El modelo espera {'un partido de muchos puntos' if total_proy >= 48 else 'un partido de anotación contenida' if total_proy < 42 else 'un partido de anotación media'}. "
+            f"{fav} tiene {fav_prob}% de probabilidad simulada y margen previsto de {margen} puntos. "
+            f"Total de mercado: {total_linea if total_linea > 0 else 'N/D'}; moneyline "
+            f"{visita} {ml_visita:+d} / {local} {ml_local:+d}. "
+            f"Récords: {visita} {g.get('record_visitante') or 'N/D'} vs {local} {g.get('record_local') or 'N/D'}. "
+            f"Spread publicado: {g.get('spread') or 'N/D'}."
+        )
+        g["mercado_total_label"] = "Puntos totales"
+    g["modelo_metodo"] = "Monte Carlo 10,000 escenarios; usa moneyline/total de mercado disponibles y ajustes simples por bajas. No sustituye métricas avanzadas verificadas de eficiencia, porteros o clima."
+    g["marcador_predicho"] = f"{pred_v}-{pred_l}"
+    g["prediccion_total"] = total_proy
+    g["prediccion_goles"] = total_proy if liga == "NHL" else None
+    g["analisis_bajas"] = (
+        "Bajas reportadas: " + ", ".join(f'{b.get("jugador")} ({b.get("estado")})' for b in bajas[:8])
+        if bajas else "No hay bajas relevantes registradas en el feed consultado."
+    )
     return g
 
 
 def generar_analisis_dvp(liga, posicion, mercado, rival):
-    """Calcula perfil DvP (Defense vs Position) determinístico y contexto de matchup contra el rival."""
-    rng_dvp = random.Random(seed_desde_texto(f"dvp_{liga}_{rival}_{posicion}_{mercado}"))
-    rank_dvp = rng_dvp.randint(1, 30 if liga == "NBA" else 32)
-    max_teams = 30 if liga == "NBA" else 32
-
-    if rank_dvp >= 21:
-        etiqueta = f"FAVORABLE (#{rank_dvp}/{max_teams} peor def vs {posicion})"
-        boost = 1.045
-        desc = f"{rival} es de las defensas más permisivas de la liga ante {posicion} en {mercado.lower()}."
-    elif rank_dvp <= 10:
-        etiqueta = f"EXIGENTE (#{rank_dvp}/{max_teams} top def vs {posicion})"
-        boost = 0.965
-        desc = f"{rival} protege bien la zona contra {posicion} (Top-{rank_dvp} defensivo)."
-    else:
-        etiqueta = f"NEUTRAL (#{rank_dvp}/{max_teams} def vs {posicion})"
-        boost = 1.005
-        desc = f"{rival} presenta defensa promedio (#{rank_dvp}) ante jugadores de perfil {posicion}."
-
-    return rank_dvp, etiqueta, boost, desc
+    """No inventa rankings DvP: queda explícito cuando no hay dato verificado."""
+    return None, "NO DISPONIBLE", 1.0, f"No se recibió una tabla DvP verificable para {rival}; no se aplica ajuste defensivo ficticio."
 
 
 def simular_prop(p, bajas_por_equipo, pace_por_equipo, partidos_por_equipo):
@@ -225,13 +249,13 @@ def simular_prop(p, bajas_por_equipo, pace_por_equipo, partidos_por_equipo):
     prob_over = round((hits_over / N_SIMS) * 100.0, 1)
     prob_under = round((hits_under / N_SIMS) * 100.0, 1)
 
+    tiene_momio_real = bool(p.get("es_momio_real"))
     imp_over = implied_prob_from_american(mo)
     imp_under = implied_prob_from_american(mu)
+    edge_over = round(prob_over - imp_over, 2) if tiene_momio_real else None
+    edge_under = round(prob_under - imp_under, 2) if tiene_momio_real else None
 
-    edge_over = round(prob_over - imp_over, 2)
-    edge_under = round(prob_under - imp_under, 2)
-
-    if edge_over >= edge_under:
+    if (proy_sim >= linea) if not tiene_momio_real else (edge_over >= edge_under):
         lado = "OVER"
         prob_sel = prob_over
         momio_sel = mo
@@ -248,12 +272,12 @@ def simular_prop(p, bajas_por_equipo, pace_por_equipo, partidos_por_equipo):
     p_win = prob_sel / 100.0
     q_lose = 1.0 - p_win
     kelly_full = ((b_net * p_win) - q_lose) / b_net
-    kelly_quarter = round(max(0.0, kelly_full * 0.25 * 100.0), 2)
+    kelly_quarter = round(max(0.0, kelly_full * 0.25 * 100.0), 2) if tiene_momio_real else 0.0
 
     # Métricas históricas L5 / L10 / Hit Rate calibradas
-    l5_avg = round(max(0.1, (proy_sim * 0.55 + base_avg * 0.45) + rng.uniform(-0.8, 0.9)), 1)
-    l10_avg = round(max(0.1, (proy_sim * 0.40 + base_avg * 0.60) + rng.uniform(-0.5, 0.6)), 1)
-    hit_l10 = int(min(90, max(30, round(prob_sel + rng.uniform(-6, 6), -1))))
+    l5_avg = None
+    l10_avg = None
+    hit_l10 = None
 
     minutos_proy = round((33.0 if liga == "NBA" else 19.2) + min_boost, 1)
     fga_proy = round(proy_sim * 0.74, 1) if mercado in ("Puntos", "PRA (Pts+Reb+Ast)") else round(base_avg * 0.65, 1)
@@ -283,7 +307,9 @@ def simular_prop(p, bajas_por_equipo, pace_por_equipo, partidos_por_equipo):
     if blowout_pct >= 30.0 and lado == "OVER":
         riesgo = f"Riesgo moderado: probabilidad de blowout ({blowout_pct}%) podría restar minutos en el último cuarto."
     else:
-        riesgo = f"Cuota {bk}: Over {mo:+d} / Under {mu:+d} · Stake sugerido Quarter-Kelly: {kelly_quarter}% del bankroll."
+        riesgo = (f"Cuota {bk}: Over {mo:+d} / Under {mu:+d} · Stake sugerido Quarter-Kelly: {kelly_quarter}% del bankroll."
+              if tiene_momio_real else
+              "Sin momio verificable: esta es una proyección estadística, no una apuesta cotizada. No calcular edge ni Kelly.")
 
     p["proyeccion"] = proy_sim
     p["lado"] = lado
@@ -291,7 +317,9 @@ def simular_prop(p, bajas_por_equipo, pace_por_equipo, partidos_por_equipo):
     p["prob_over"] = prob_over
     p["prob_under"] = prob_under
     p["momio"] = momio_sel
-    p["edge"] = edge_sel
+    p["edge"] = edge_sel if edge_sel is not None else 0.0
+    p["edge_disponible"] = tiene_momio_real
+    p["estado_cuota"] = "REAL" if tiene_momio_real else "SIN CUOTA REAL"
     p["kelly"] = kelly_quarter
     p["minutos"] = minutos_proy
     p["usage_delta"] = round(usage_boost, 1)
@@ -301,6 +329,7 @@ def simular_prop(p, bajas_por_equipo, pace_por_equipo, partidos_por_equipo):
     p["l10_avg"] = l10_avg
     p["hit_l10"] = hit_l10
     p["dvp_label"] = dvp_label
+    p["tendencias_reales_disponibles"] = False
     p["tesis"] = tesis
     p["riesgo"] = riesgo
     p["razon"] = f"{tesis} {riesgo}"
