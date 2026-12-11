@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-PropLab Quant Engine · Paso 3
-Califica historial y construye vistas HTML mobile-first (MST / Hermosillo):
-  - sitio/picks.html   (Dashboard Principal: Top 10 Edge, Juegos Hoy, Historial)
-  - sitio/index.html   (Props Hoy + Mi Boleto / Parlay Builder)
-  - sitio/equipos.html (Equipos Hoy: Pace, Bajas, Usage Rate, FGA, Potential Assists)
+PropLab Quant Engine · Paso 3: Calificación de Historial y Generador HTML Mobile-First
+Genera:
+  - sitio/picks.html   (Dashboard Principal: Top 10 Edge, Juegos Hoy MST e Historial)
+  - sitio/index.html   (Explorador de Props Hoy + Constructor de Boleto Parlay)
+  - sitio/equipos.html (Análisis de Equipos Hoy: Pace, Bajas, Usage Rate, FGA)
 """
 
 import json
 import os
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timedelta, timezone
 
 try:
     from zoneinfo import ZoneInfo
@@ -70,263 +70,9 @@ def to_int(val, default=0):
         return default
 
 
-def normalizar_partido(g, idx):
-    local = g.get("local") or g.get("home") or g.get("home_team") or g.get("equipo_local") or "Local"
-    visita = g.get("visitante") or g.get("away") or g.get("away_team") or g.get("equipo_visitante") or "Visitante"
-    liga = str(g.get("liga") or g.get("league") or g.get("sport") or "NBA").upper()
-    hora = g.get("hora_mst") or g.get("hora") or g.get("time_mst") or g.get("time") or "HOY MST"
-
-    pred_l = to_int(
-        g.get("marcador_local")
-        or g.get("pred_local")
-        or g.get("score_home")
-        or g.get("proy_local"),
-        0,
-    )
-    pred_v = to_int(
-        g.get("marcador_visitante")
-        or g.get("pred_visitante")
-        or g.get("score_away")
-        or g.get("proy_visitante"),
-        0,
-    )
-
-    prob_l = to_float(g.get("prob_local") or g.get("win_prob_home"), 50.0)
-    if 0 < prob_l <= 1.0:
-        prob_l = round(prob_l * 100, 1)
-    prob_v = to_float(g.get("prob_visitante") or g.get("win_prob_away"), round(100.0 - prob_l, 1))
-    if 0 < prob_v <= 1.0:
-        prob_v = round(prob_v * 100, 1)
-
-    pace = to_float(g.get("pace") or g.get("ritmo") or g.get("posesiones"), 0.0)
-    total_proy = to_float(g.get("total_proyectado") or g.get("total_proj"), pred_l + pred_v)
-    total_linea = to_float(g.get("total_linea") or g.get("over_under") or g.get("total"), 0.0)
-    spread = g.get("spread") or g.get("handicap") or "N/D"
-
-    bajas_raw = g.get("bajas") or g.get("injuries") or g.get("ausencias") or []
-    bajas = []
-    if isinstance(bajas_raw, list):
-        for b in bajas_raw:
-            if isinstance(b, dict):
-                nombre = b.get("jugador") or b.get("player") or b.get("nombre") or "Jugador"
-                est = b.get("estado") or b.get("status") or "OUT"
-                eq = b.get("equipo") or b.get("team") or ""
-                bajas.append({"jugador": nombre, "estado": est, "equipo": eq})
-            elif isinstance(b, str):
-                bajas.append({"jugador": b, "estado": "OUT", "equipo": ""})
-
-    impacto = (
-        g.get("impacto_bajas")
-        or g.get("analisis")
-        or g.get("resumen")
-        or g.get("notes")
-        or "Simulación ajustada por rotación activa, ritmo proyectado (Pace) y eficiencia reciente."
-    )
-
-    return {
-        "id": str(g.get("id") or g.get("game_id") or f"game_{idx}"),
-        "liga": liga,
-        "hora_mst": str(hora),
-        "local": str(local),
-        "visitante": str(visita),
-        "marcador_local": pred_l,
-        "marcador_visitante": pred_v,
-        "prob_local": round(prob_l, 1),
-        "prob_visitante": round(prob_v, 1),
-        "pace": round(pace, 1),
-        "total_proyectado": round(total_proy, 1),
-        "total_linea": round(total_linea, 1),
-        "spread": str(spread),
-        "bajas": bajas,
-        "impacto": str(impacto),
-    }
-
-
-def normalizar_prop(p, idx):
-    liga = str(p.get("liga") or p.get("league") or "NBA").upper()
-    jugador = str(p.get("jugador") or p.get("player") or p.get("nombre") or f"Jugador {idx+1}")
-    equipo = str(p.get("equipo") or p.get("team") or "")
-    rival = str(p.get("rival") or p.get("opponent") or "")
-    partido = str(p.get("partido") or p.get("matchup") or (f"{rival} @ {equipo}" if equipo and rival else equipo))
-    mercado = str(p.get("mercado") or p.get("stat") or p.get("market") or p.get("tipo") or "Puntos")
-
-    linea = to_float(p.get("linea") or p.get("line"), 0.0)
-    proy = to_float(p.get("proyeccion") or p.get("proj") or p.get("media_sim") or p.get("projection"), linea)
-
-    prob_over = to_float(p.get("prob_over") or p.get("probabilidad_over"), 0.0)
-    prob_under = to_float(p.get("prob_under") or p.get("probabilidad_under"), 0.0)
-    prob_directa = to_float(p.get("probabilidad") or p.get("prob") or p.get("win_prob"), 0.0)
-
-    if 0 < prob_over <= 1.0:
-        prob_over *= 100.0
-    if 0 < prob_under <= 1.0:
-        prob_under *= 100.0
-    if 0 < prob_directa <= 1.0:
-        prob_directa *= 100.0
-
-    lado_raw = str(p.get("lado") or p.get("pick") or p.get("side") or "").upper()
-    if lado_raw in ("OVER", "ALTA", "MAS", "MÁS"):
-        lado = "OVER"
-    elif lado_raw in ("UNDER", "BAJA", "MENOS"):
-        lado = "UNDER"
-    else:
-        if prob_over > 0 or prob_under > 0:
-            lado = "OVER" if prob_over >= prob_under else "UNDER"
-        else:
-            lado = "OVER" if proy >= linea else "UNDER"
-
-    if prob_directa > 0:
-        prob = prob_directa
-    elif lado == "OVER" and prob_over > 0:
-        prob = prob_over
-    elif lado == "UNDER" and prob_under > 0:
-        prob = prob_under
-    else:
-        diff = abs(proy - linea)
-        base = max(linea, 1.0)
-        prob = min(78.0, max(51.0, 52.0 + (diff / base) * 45.0))
-
-    momio = to_int(p.get("momio") or p.get("odds") or p.get("american_odds"), -110)
-    if momio == 0:
-        momio = -110
-
-    if momio < 0:
-        imp_prob = (abs(momio) / (abs(momio) + 100.0)) * 100.0
-    else:
-        imp_prob = (100.0 / (momio + 100.0)) * 100.0
-
-    edge = to_float(p.get("edge") or p.get("ev"), prob - imp_prob)
-    kelly = to_float(p.get("kelly"), max(0.0, round(edge * 0.25, 2)))
-
-    minutos = to_float(p.get("minutos_proy") or p.get("minutos") or p.get("minutes"), 0.0)
-    usage_delta = to_float(p.get("uso_delta") or p.get("usage_boost") or p.get("usage_delta"), 0.0)
-    fga_proy = to_float(p.get("fga_proy") or p.get("fga"), 0.0)
-    pot_ast = to_float(p.get("potential_assists") or p.get("pot_ast"), 0.0)
-
-    razon = str(
-        p.get("razon")
-        or p.get("notas")
-        or p.get("baja_relacionada")
-        or p.get("analysis")
-        or f"Proy. {proy:.1f} vs línea {linea:.1f} ({lado})"
-    )
-
-    return {
-        "id": str(p.get("id") or f"prop_{idx}_{jugador}_{mercado}"),
-        "liga": liga,
-        "jugador": jugador,
-        "equipo": equipo,
-        "rival": rival,
-        "partido": partido,
-        "mercado": mercado,
-        "linea": round(linea, 2),
-        "proyeccion": round(proy, 2),
-        "lado": lado,
-        "probabilidad": round(prob, 1),
-        "momio": momio,
-        "edge": round(edge, 2),
-        "kelly": round(kelly, 2),
-        "minutos": round(minutos, 1),
-        "usage_delta": round(usage_delta, 1),
-        "fga_proy": round(fga_proy, 1),
-        "pot_ast": round(pot_ast, 1),
-        "razon": razon,
-    }
-
-
-def normalizar_equipos(equipos_raw, partidos, props):
-    lista = []
-    if isinstance(equipos_raw, dict):
-        if "equipos" in equipos_raw and isinstance(equipos_raw["equipos"], list):
-            lista = equipos_raw["equipos"]
-        elif "teams" in equipos_raw and isinstance(equipos_raw["teams"], list):
-            lista = equipos_raw["teams"]
-        else:
-            for k, v in equipos_raw.items():
-                if isinstance(v, dict):
-                    item = dict(v)
-                    item.setdefault("equipo", k)
-                    lista.append(item)
-    elif isinstance(equipos_raw, list):
-        lista = equipos_raw
-
-    normalizados = []
-    for idx, eq in enumerate(lista):
-        if not isinstance(eq, dict):
-            continue
-        nombre = str(eq.get("equipo") or eq.get("team") or eq.get("nombre") or f"Equipo {idx+1}")
-        liga = str(eq.get("liga") or eq.get("league") or "NBA").upper()
-        rival = str(eq.get("rival") or eq.get("opponent") or "")
-        condicion = str(eq.get("condicion") or eq.get("home_away") or "HOY")
-        pace = to_float(eq.get("pace") or eq.get("ritmo"), 0.0)
-        pts_proy = to_float(eq.get("puntos_proy") or eq.get("score_proj") or eq.get("proy_pts"), 0.0)
-        off_rtg = to_float(eq.get("off_rtg") or eq.get("ortg"), 0.0)
-        def_rtg = to_float(eq.get("def_rtg") or eq.get("drtg"), 0.0)
-        bajas = eq.get("bajas") or eq.get("injuries") or []
-        beneficiados = eq.get("beneficiados") or eq.get("jugadores_clave") or eq.get("players") or []
-
-        normalizados.append({
-            "equipo": nombre,
-            "liga": liga,
-            "rival": rival,
-            "condicion": condicion,
-            "pace": round(pace, 1),
-            "puntos_proy": round(pts_proy, 1),
-            "off_rtg": round(off_rtg, 1),
-            "def_rtg": round(def_rtg, 1),
-            "bajas": bajas if isinstance(bajas, list) else [],
-            "beneficiados": beneficiados if isinstance(beneficiados, list) else [],
-        })
-
-    if not normalizados and partidos:
-        for p in partidos:
-            for side, eq_name, opp_name, pts in [
-                ("LOCAL", p["local"], p["visitante"], p["marcador_local"]),
-                ("VISITA", p["visitante"], p["local"], p["marcador_visitante"]),
-            ]:
-                eq_props = [pr for pr in props if pr["equipo"].lower() == eq_name.lower()][:4]
-                benef = [
-                    {
-                        "jugador": pr["jugador"],
-                        "mercado": pr["mercado"],
-                        "proyeccion": pr["proyeccion"],
-                        "linea": pr["linea"],
-                        "minutos": pr["minutos"],
-                        "usage_delta": pr["usage_delta"],
-                        "fga": pr["fga_proy"],
-                        "pot_ast": pr["pot_ast"],
-                    }
-                    for pr in eq_props
-                ]
-                eq_bajas = [
-                    b for b in p["bajas"]
-                    if not b.get("equipo") or b.get("equipo", "").lower() == eq_name.lower()
-                ]
-                normalizados.append({
-                    "equipo": eq_name,
-                    "liga": p["liga"],
-                    "rival": opp_name,
-                    "condicion": side,
-                    "pace": p["pace"],
-                    "puntos_proy": pts,
-                    "off_rtg": 0.0,
-                    "def_rtg": 0.0,
-                    "bajas": eq_bajas,
-                    "beneficiados": benef,
-                })
-
-    return normalizados
-
-
 def actualizar_historial(historial_raw, top10_hoy, fecha_mst_str, data_raw):
-    if isinstance(historial_raw, dict):
-        registros = historial_raw.get("picks", [])
-    elif isinstance(historial_raw, list):
-        registros = historial_raw
-    else:
-        registros = []
-
-    box_scores = data_raw.get("box_scores") or data_raw.get("resultados") or {}
+    registros = historial_raw if isinstance(historial_raw, list) else []
+    box_scores = data_raw.get("box_scores") or {}
     existentes_ids = set()
 
     for reg in registros:
@@ -334,15 +80,28 @@ def actualizar_historial(historial_raw, top10_hoy, fecha_mst_str, data_raw):
             continue
         rid = str(reg.get("id") or "")
         existentes_ids.add(rid)
+
+        # Corregir etiqueta de liga si el mercado es exclusivo de NHL o NFL
+        merc_low = str(reg.get("mercado", "")).lower()
+        if "porter" in merc_low or "goles" in merc_low:
+            reg["liga"] = "NHL"
+        elif "yardas" in merc_low or "recepcion" in merc_low:
+            reg["liga"] = "NFL"
+
         estado = str(reg.get("estado") or "PENDIENTE").upper()
         if estado == "PENDIENTE" and isinstance(box_scores, dict):
             jug = reg.get("jugador", "")
-            merc = str(reg.get("mercado", "")).lower()
             stats_jug = box_scores.get(jug)
             if isinstance(stats_jug, dict):
                 real_val = None
                 for k, v in stats_jug.items():
-                    if merc in str(k).lower():
+                    kl = str(k).lower()
+                    if ("punto" in merc_low and kl in ("pts", "points")) or \
+                       ("rebote" in merc_low and kl in ("reb", "rebounds")) or \
+                       ("asistencia" in merc_low and kl in ("ast", "assists")) or \
+                       ("triple" in merc_low and kl in ("3pm", "3pt")) or \
+                       ("porter" in merc_low and kl in ("sog", "shots")) or \
+                       ("gol" in merc_low and kl in ("g", "goals")):
                         real_val = to_float(v, None)
                         break
                 if real_val is not None:
@@ -443,11 +202,7 @@ body {
   justify-content: space-between;
   gap: 10px;
 }
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
+.brand { display: flex; align-items: center; gap: 10px; }
 .brand-logo {
   background: linear-gradient(135deg, #10b981, #3b82f6);
   color: #fff;
@@ -455,16 +210,10 @@ body {
   font-size: 14px;
   padding: 6px 10px;
   border-radius: 8px;
-  letter-spacing: 0.5px;
 }
 .brand-title { font-weight: 800; font-size: 17px; }
 .brand-sub { font-size: 11px; color: var(--text-muted); }
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  overflow-x: auto;
-}
+.nav-links { display: flex; align-items: center; gap: 6px; overflow-x: auto; }
 .nav-links a {
   text-decoration: none;
   color: var(--text-muted);
@@ -489,11 +238,7 @@ body {
   font-size: 13px;
   cursor: pointer;
 }
-.container {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 16px;
-}
+.container { max-width: 1180px; margin: 0 auto; padding: 16px; }
 .kpi-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -530,14 +275,10 @@ body {
   font-weight: 700;
   cursor: pointer;
 }
-.pill.active {
-  background: var(--blue);
-  color: #fff;
-  border-color: var(--blue);
-}
+.pill.active { background: var(--blue); color: #fff; border-color: var(--blue); }
 .grid-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
   gap: 12px;
 }
 .card {
@@ -550,19 +291,8 @@ body {
   flex-direction: column;
   gap: 10px;
 }
-.card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.badge {
-  font-size: 11px;
-  font-weight: 800;
-  padding: 3px 8px;
-  border-radius: 6px;
-  letter-spacing: 0.3px;
-}
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.badge { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; }
 .badge-nba { background: rgba(249, 115, 22, 0.16); color: #fb923c; }
 .badge-nhl { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
 .badge-nfl { background: rgba(168, 85, 247, 0.16); color: #c084fc; }
@@ -570,6 +300,7 @@ body {
 .badge-over { background: var(--accent-soft); color: var(--accent); }
 .badge-under { background: var(--amber-soft); color: var(--amber); }
 .badge-out { background: var(--red-soft); color: var(--red); }
+.badge-book { background: var(--blue-soft); color: var(--blue); }
 .player-name { font-size: 16px; font-weight: 800; }
 .matchup-txt { font-size: 12px; color: var(--text-muted); }
 .metrics-row {
@@ -603,11 +334,7 @@ body {
   font-size: 13px;
   cursor: pointer;
 }
-.btn-add.added {
-  background: var(--accent);
-  color: #fff;
-  border-color: var(--accent);
-}
+.btn-add.added { background: var(--accent); color: #fff; border-color: var(--accent); }
 .score-box {
   display: flex;
   align-items: center;
@@ -696,11 +423,8 @@ function updateThemeBtn() {
   if (btn) btn.textContent = document.body.classList.contains('light') ? 'Modo Oscuro' : 'Modo Claro';
 }
 function getBoleto() {
-  try {
-    return JSON.parse(localStorage.getItem('proplab_boleto') || '[]');
-  } catch (e) {
-    return [];
-  }
+  try { return JSON.parse(localStorage.getItem('proplab_boleto') || '[]'); }
+  catch (e) { return []; }
 }
 function saveBoleto(arr) {
   localStorage.setItem('proplab_boleto', JSON.stringify(arr));
@@ -709,11 +433,8 @@ function saveBoleto(arr) {
 function togglePickBoleto(pickObj) {
   const list = getBoleto();
   const idx = list.findIndex(x => x.id === pickObj.id);
-  if (idx >= 0) {
-    list.splice(idx, 1);
-  } else {
-    list.push(pickObj);
-  }
+  if (idx >= 0) list.splice(idx, 1);
+  else list.push(pickObj);
   saveBoleto(list);
   if (typeof renderAll === 'function') renderAll();
 }
@@ -730,13 +451,9 @@ function renderBoletoBar() {
   const bar = document.getElementById('boletoBar');
   if (!bar) return;
   const list = getBoleto();
-  if (list.length === 0) {
-    bar.style.display = 'none';
-    return;
-  }
+  if (list.length === 0) { bar.style.display = 'none'; return; }
   bar.style.display = 'block';
-  let decTotal = 1;
-  let probTotal = 1;
+  let decTotal = 1, probTotal = 1;
   list.forEach(item => {
     decTotal *= americanToDecimal(item.momio);
     probTotal *= ((Number(item.probabilidad) || 55) / 100);
@@ -802,7 +519,7 @@ HTML_PICKS = r"""<!DOCTYPE html>
     <section class="grid-cards" id="top10Grid"></section>
 
     <div class="section-head">
-      <h2>Juegos Hoy (Horario MST · Marcador Pronosticado &amp; Bajas)</h2>
+      <h2>Juegos Hoy (Horario MST · Marcador Pronosticado &amp; Momios)</h2>
     </div>
     <section class="grid-cards" id="juegosGrid"></section>
 
@@ -837,17 +554,13 @@ HTML_PICKS = r"""<!DOCTYPE html>
 
     function setLiga(l) {
       ligaFiltro = l;
-      document.querySelectorAll('#ligaPills .pill').forEach(b => {
-        b.classList.toggle('active', b.dataset.liga === l);
-      });
+      document.querySelectorAll('#ligaPills .pill').forEach(b => b.classList.toggle('active', b.dataset.liga === l));
       renderAll();
     }
 
     function setHistFilter(e) {
       histFiltro = e;
-      document.querySelectorAll('#histPills .pill').forEach(b => {
-        b.classList.toggle('active', b.dataset.est === e);
-      });
+      document.querySelectorAll('#histPills .pill').forEach(b => b.classList.toggle('active', b.dataset.est === e));
       renderHistorial();
     }
 
@@ -857,12 +570,13 @@ HTML_PICKS = r"""<!DOCTYPE html>
       const perdidos = hist.filter(x => x.estado === 'PERDIDO').length;
       const totalDec = ganados + perdidos;
       const winRate = totalDec > 0 ? ((ganados / totalDec) * 100).toFixed(1) + '%' : 'N/D';
-      const topEdge = (DB.top10 && DB.top10.length > 0) ? '+' + DB.top10[0].edge + '%' : '0.0%';
+      const topEdge = (DB.top10 && DB.top10.length > 0) ? (DB.top10[0].edge >= 0 ? '+' : '') + DB.top10[0].edge + '%' : '0.0%';
+      const reales = (DB.props || []).filter(p => p.es_momio_real).length;
 
       document.getElementById('kpiGrid').innerHTML =
         '<div class="kpi-card"><div class="kpi-label">Juegos Hoy (MST)</div><div class="kpi-val">' + DB.partidos.length + '</div><div class="kpi-sub">NBA · NHL · NFL</div></div>' +
-        '<div class="kpi-card"><div class="kpi-label">Props Simulados</div><div class="kpi-val">' + DB.props.length + '</div><div class="kpi-sub">10,000 escenarios c/u</div></div>' +
-        '<div class="kpi-card"><div class="kpi-label">Mejor Edge Hoy</div><div class="kpi-val" style="color:var(--accent)">' + topEdge + '</div><div class="kpi-sub">Valor esperado +EV</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">Props Simulados</div><div class="kpi-val">' + DB.props.length + '</div><div class="kpi-sub">' + reales + ' con momio real</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">Mejor Edge Hoy</div><div class="kpi-val" style="color:var(--accent)">' + topEdge + '</div><div class="kpi-sub">Simulación 10,000x</div></div>' +
         '<div class="kpi-card"><div class="kpi-label">Récord Historial</div><div class="kpi-val">' + ganados + '-' + perdidos + '</div><div class="kpi-sub">Efectividad: ' + winRate + '</div></div>';
     }
 
@@ -870,9 +584,7 @@ HTML_PICKS = r"""<!DOCTYPE html>
       const grid = document.getElementById('top10Grid');
       const boleto = getBoleto();
       let items = (DB.props || []).slice();
-      if (ligaFiltro !== 'TODOS') {
-        items = items.filter(p => p.liga === ligaFiltro);
-      }
+      if (ligaFiltro !== 'TODOS') items = items.filter(p => p.liga === ligaFiltro);
       items.sort((a, b) => (b.edge - a.edge) || (b.probabilidad - a.probabilidad));
       items = items.slice(0, 10);
 
@@ -890,17 +602,18 @@ HTML_PICKS = r"""<!DOCTYPE html>
             '<div style="display:flex;align-items:center;gap:6px">' +
               '<span class="badge" style="background:var(--blue-soft);color:var(--blue)">#' + (idx + 1) + '</span>' +
               leagueBadge(p.liga) +
+              '<span class="badge badge-book">' + (p.bookmaker || 'Book') + '</span>' +
             '</div>' +
-            '<span class="badge badge-edge">EDGE +' + p.edge + '% · Prob ' + p.probabilidad + '%</span>' +
+            '<span class="badge badge-edge">EDGE ' + (p.edge >= 0 ? '+' : '') + p.edge + '%</span>' +
           '</div>' +
           '<div>' +
             '<div class="player-name">' + p.jugador + '</div>' +
-            '<div class="matchup-txt">' + p.partido + ' · <strong>' + p.mercado + '</strong></div>' +
+            '<div class="matchup-txt">' + p.partido + ' · <strong>' + p.mercado + '</strong> · Prob: ' + p.probabilidad + '%</div>' +
           '</div>' +
           '<div class="metrics-row">' +
             '<div><div class="m-lbl">Pick &amp; Línea</div><div class="m-val"><span class="badge ' + sideCls + '">' + p.lado + ' ' + p.linea + '</span></div></div>' +
             '<div><div class="m-lbl">Proy. Sim</div><div class="m-val" style="color:var(--accent)">' + p.proyeccion + '</div></div>' +
-            '<div><div class="m-lbl">Momio</div><div class="m-val">' + formatOdds(p.momio) + '</div></div>' +
+            '<div><div class="m-lbl">Momio Pick</div><div class="m-val">' + formatOdds(p.momio) + '</div></div>' +
           '</div>' +
           '<div class="reason-box">' + p.razon + '</div>' +
           '<button class="btn-add ' + (added ? 'added' : '') + '" onclick="togglePickBoleto(JSON.parse(decodeURIComponent(\'' + dataStr + '\')))">' +
@@ -913,9 +626,7 @@ HTML_PICKS = r"""<!DOCTYPE html>
     function renderJuegos() {
       const grid = document.getElementById('juegosGrid');
       let games = DB.partidos || [];
-      if (ligaFiltro !== 'TODOS') {
-        games = games.filter(g => g.liga === ligaFiltro);
-      }
+      if (ligaFiltro !== 'TODOS') games = games.filter(g => g.liga === ligaFiltro);
       if (games.length === 0) {
         grid.innerHTML = '<div class="empty-msg">Sin partidos programados para hoy (MST) en esta liga.</div>';
         return;
@@ -928,13 +639,13 @@ HTML_PICKS = r"""<!DOCTYPE html>
 
         return '<article class="card">' +
           '<div class="card-top">' +
-            leagueBadge(g.liga) +
-            '<span class="matchup-txt"><strong>' + g.hora_mst + '</strong> · Total Proy: ' + g.total_proyectado + '</span>' +
+            '<div style="display:flex;gap:6px;align-items:center">' + leagueBadge(g.liga) + '<span class="badge badge-book">' + (g.spread || 'N/D') + '</span></div>' +
+            '<span class="matchup-txt"><strong>' + g.hora_mst + '</strong></span>' +
           '</div>' +
           '<div class="score-box">' +
-            '<div class="team-col"><span class="team-name">' + g.visitante + '</span><span class="team-prob">Prob: ' + g.prob_visitante + '%</span></div>' +
+            '<div class="team-col"><span class="team-name">' + g.visitante + '</span><span class="team-prob">ML ' + formatOdds(g.ml_visitante) + ' · ' + g.prob_visitante + '%</span></div>' +
             '<div class="score-num">' + g.marcador_visitante + ' - ' + g.marcador_local + '</div>' +
-            '<div class="team-col" style="text-align:right"><span class="team-name">' + g.local + '</span><span class="team-prob">Prob: ' + g.prob_local + '%</span></div>' +
+            '<div class="team-col" style="text-align:right"><span class="team-name">' + g.local + '</span><span class="team-prob">ML ' + formatOdds(g.ml_local) + ' · ' + g.prob_local + '%</span></div>' +
           '</div>' +
           '<div><div class="m-lbl" style="margin-bottom:4px">Reporte de Bajas</div>' + bajasHtml + '</div>' +
           '<div class="reason-box">' + g.impacto + '</div>' +
@@ -945,9 +656,7 @@ HTML_PICKS = r"""<!DOCTYPE html>
     function renderHistorial() {
       const wrap = document.getElementById('historialWrap');
       let hist = DB.historial || [];
-      if (histFiltro !== 'TODOS') {
-        hist = hist.filter(h => h.estado === histFiltro);
-      }
+      if (histFiltro !== 'TODOS') hist = hist.filter(h => h.estado === histFiltro);
       if (hist.length === 0) {
         wrap.innerHTML = '<div class="empty-msg">Aún no hay registros en esta categoría del historial.</div>';
         return;
@@ -959,15 +668,15 @@ HTML_PICKS = r"""<!DOCTYPE html>
           '<td>' + h.fecha + '</td>' +
           '<td>' + leagueBadge(h.liga) + '</td>' +
           '<td><strong>' + h.jugador + '</strong><br><span class="matchup-txt">' + h.partido + '</span></td>' +
-          '<td>' + h.mercado + ' <strong>' + h.lado + ' ' + h.linea + '</strong></td>' +
+          '<td>' + h.mercado + ' <strong>' + h.lado + ' ' + h.linea + '</strong> (' + formatOdds(h.momio) + ')</td>' +
           '<td>' + h.proyeccion + '</td>' +
           '<td>' + realTxt + '</td>' +
-          '<td>+' + h.edge + '%</td>' +
+          '<td>' + (h.edge >= 0 ? '+' : '') + h.edge + '%</td>' +
           '<td><span class="badge ' + stCls + '">' + h.estado + '</span></td>' +
         '</tr>';
       }).join('');
 
-      wrap.innerHTML = '<table><thead><tr><th>Fecha</th><th>Liga</th><th>Jugador</th><th>Pick</th><th>Proy</th><th>Real</th><th>Edge</th><th>Estado</th></tr></thead><tbody>' + rows + '</tbody></table>';
+      wrap.innerHTML = '<table><thead><tr><th>Fecha</th><th>Liga</th><th>Jugador</th><th>Pick &amp; Momio</th><th>Proy</th><th>Real</th><th>Edge</th><th>Estado</th></tr></thead><tbody>' + rows + '</tbody></table>';
     }
 
     function renderAll() {
@@ -1040,10 +749,10 @@ HTML_INDEX = r"""<!DOCTYPE html>
         <option value="UNDER">Solo UNDER</option>
       </select>
       <select id="edgeSelect" class="input-ctrl" onchange="renderProps()">
-        <option value="0">Edge mínimo: Todos</option>
+        <option value="-100">Edge mínimo: Todos</option>
+        <option value="0">Edge &ge; 0% (+EV)</option>
         <option value="2">Edge &ge; +2%</option>
         <option value="4">Edge &ge; +4%</option>
-        <option value="6">Edge &ge; +6%</option>
       </select>
       <select id="sortSelect" class="input-ctrl" onchange="renderProps()">
         <option value="edge">Ordenar: Mayor Edge %</option>
@@ -1067,8 +776,7 @@ HTML_INDEX = r"""<!DOCTYPE html>
         panel.innerHTML = '<div class="matchup-txt">Tu boleto está vacío. Toca <strong>+ Agregar a Mi Boleto</strong> en cualquier prop para calcular momio combinado y probabilidad conjunta.</div>';
         return;
       }
-      let decTotal = 1;
-      let probTotal = 1;
+      let decTotal = 1, probTotal = 1;
       const legsHtml = list.map(item => {
         decTotal *= americanToDecimal(item.momio);
         probTotal *= ((Number(item.probabilidad) || 55) / 100);
@@ -1097,7 +805,7 @@ HTML_INDEX = r"""<!DOCTYPE html>
       const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
       const liga = document.getElementById('ligaSelect').value;
       const lado = document.getElementById('ladoSelect').value;
-      const minEdge = Number(document.getElementById('edgeSelect').value || 0);
+      const minEdge = Number(document.getElementById('edgeSelect').value || -100);
       const sortBy = document.getElementById('sortSelect').value;
       const boleto = getBoleto();
 
@@ -1112,13 +820,9 @@ HTML_INDEX = r"""<!DOCTYPE html>
         return true;
       });
 
-      if (sortBy === 'prob') {
-        list.sort((a, b) => b.probabilidad - a.probabilidad);
-      } else if (sortBy === 'player') {
-        list.sort((a, b) => a.jugador.localeCompare(b.jugador));
-      } else {
-        list.sort((a, b) => (b.edge - a.edge) || (b.probabilidad - a.probabilidad));
-      }
+      if (sortBy === 'prob') list.sort((a, b) => b.probabilidad - a.probabilidad);
+      else if (sortBy === 'player') list.sort((a, b) => a.jugador.localeCompare(b.jugador));
+      else list.sort((a, b) => (b.edge - a.edge) || (b.probabilidad - a.probabilidad));
 
       document.getElementById('countProps').textContent = list.length;
       const grid = document.getElementById('allPropsGrid');
@@ -1134,17 +838,17 @@ HTML_INDEX = r"""<!DOCTYPE html>
         const dataStr = encodeURIComponent(JSON.stringify(p));
         return '<article class="card">' +
           '<div class="card-top">' +
-            leagueBadge(p.liga) +
-            '<span class="badge badge-edge">EDGE ' + (p.edge >= 0 ? '+' : '') + p.edge + '% · Prob ' + p.probabilidad + '%</span>' +
+            '<div style="display:flex;gap:6px;align-items:center">' + leagueBadge(p.liga) + '<span class="badge badge-book">' + (p.bookmaker || 'Book') + '</span></div>' +
+            '<span class="badge badge-edge">EDGE ' + (p.edge >= 0 ? '+' : '') + p.edge + '%</span>' +
           '</div>' +
           '<div>' +
             '<div class="player-name">' + p.jugador + '</div>' +
-            '<div class="matchup-txt">' + p.partido + ' · <strong>' + p.mercado + '</strong></div>' +
+            '<div class="matchup-txt">' + p.partido + ' · <strong>' + p.mercado + '</strong> · Prob: ' + p.probabilidad + '%</div>' +
           '</div>' +
           '<div class="metrics-row">' +
             '<div><div class="m-lbl">Pick &amp; Línea</div><div class="m-val"><span class="badge ' + sideCls + '">' + p.lado + ' ' + p.linea + '</span></div></div>' +
             '<div><div class="m-lbl">Proy. Sim</div><div class="m-val" style="color:var(--accent)">' + p.proyeccion + '</div></div>' +
-            '<div><div class="m-lbl">Momio</div><div class="m-val">' + formatOdds(p.momio) + '</div></div>' +
+            '<div><div class="m-lbl">Momio Pick</div><div class="m-val">' + formatOdds(p.momio) + '</div></div>' +
           '</div>' +
           '<div class="reason-box">' + p.razon + '</div>' +
           '<button class="btn-add ' + (added ? 'added' : '') + '" onclick="togglePickBoleto(JSON.parse(decodeURIComponent(\'' + dataStr + '\')))">' +
@@ -1154,11 +858,7 @@ HTML_INDEX = r"""<!DOCTYPE html>
       }).join('');
     }
 
-    function renderAll() {
-      renderBoletoPanel();
-      renderProps();
-    }
-
+    function renderAll() { renderBoletoPanel(); renderProps(); }
     initTheme();
     renderAll();
   </script>
@@ -1214,18 +914,14 @@ HTML_EQUIPOS = r"""<!DOCTYPE html>
 
     function setEqLiga(l) {
       eqLiga = l;
-      document.querySelectorAll('#eqLigaPills .pill').forEach(b => {
-        b.classList.toggle('active', b.dataset.liga === l);
-      });
+      document.querySelectorAll('#eqLigaPills .pill').forEach(b => b.classList.toggle('active', b.dataset.liga === l));
       renderEquipos();
     }
 
     function renderEquipos() {
       const grid = document.getElementById('equiposGrid');
       let teams = DB.equipos || [];
-      if (eqLiga !== 'TODOS') {
-        teams = teams.filter(t => t.liga === eqLiga);
-      }
+      if (eqLiga !== 'TODOS') teams = teams.filter(t => t.liga === eqLiga);
       if (teams.length === 0) {
         grid.innerHTML = '<div class="empty-msg">No hay datos de equipos disponibles para hoy (MST).</div>';
         return;
@@ -1233,35 +929,25 @@ HTML_EQUIPOS = r"""<!DOCTYPE html>
 
       grid.innerHTML = teams.map(t => {
         const bajasHtml = (t.bajas && t.bajas.length > 0)
-          ? t.bajas.map(b => {
-              const nom = typeof b === 'string' ? b : (b.jugador || b.player || 'Baja');
-              const est = typeof b === 'string' ? 'OUT' : (b.estado || b.status || 'OUT');
-              return '<span class="badge badge-out" style="margin:2px 4px 2px 0;display:inline-block">' + nom + ' (' + est + ')</span>';
-            }).join('')
+          ? t.bajas.map(b => '<span class="badge badge-out" style="margin:2px 4px 2px 0;display:inline-block">' + (b.jugador || 'Baja') + ' (' + (b.estado || 'OUT') + ')</span>').join('')
           : '<span style="font-size:12px;color:var(--text-muted)">Plantilla completa / sin bajas clave</span>';
 
         const benefHtml = (t.beneficiados && t.beneficiados.length > 0)
           ? t.beneficiados.map(p => {
-              const pName = p.jugador || p.player || 'Jugador';
-              const pMerc = p.mercado || p.stat || 'Proy';
-              const pProy = p.proyeccion || p.proj || '-';
               const extra = [];
               if (p.minutos) extra.push('Min: ' + p.minutos);
-              if (p.usage_delta) extra.push('USG: ' + (p.usage_delta > 0 ? '+' : '') + p.usage_delta + '%');
+              if (p.usage_delta) extra.push('USG: +' + p.usage_delta + '%');
               if (p.fga) extra.push('FGA: ' + p.fga);
               if (p.pot_ast) extra.push('PotAst: ' + p.pot_ast);
               return '<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px;background:var(--bg-card-2);border-radius:7px;font-size:12px;margin-top:4px">' +
-                '<div><strong>' + pName + '</strong><br><span class="matchup-txt">' + (extra.join(' · ') || pMerc) + '</span></div>' +
-                '<div style="text-align:right"><span class="badge badge-edge">' + pMerc + ': ' + pProy + '</span></div>' +
+                '<div><strong>' + p.jugador + '</strong><br><span class="matchup-txt">' + (extra.join(' · ') || p.mercado) + '</span></div>' +
+                '<div style="text-align:right"><span class="badge badge-edge">' + p.mercado + ': ' + p.proyeccion + '</span></div>' +
               '</div>';
             }).join('')
           : '<div class="matchup-txt" style="margin-top:4px">Sin ajustes individuales destacados</div>';
 
         return '<article class="card">' +
-          '<div class="card-top">' +
-            leagueBadge(t.liga) +
-            '<span class="matchup-txt">' + t.condicion + ' vs <strong>' + (t.rival || 'Rival') + '</strong></span>' +
-          '</div>' +
+          '<div class="card-top">' + leagueBadge(t.liga) + '<span class="matchup-txt">' + t.condicion + ' vs <strong>' + (t.rival || 'Rival') + '</strong></span></div>' +
           '<div class="player-name">' + t.equipo + '</div>' +
           '<div class="metrics-row">' +
             '<div><div class="m-lbl">Pts Proy.</div><div class="m-val" style="color:var(--accent)">' + (t.puntos_proy || '-') + '</div></div>' +
@@ -1296,27 +982,20 @@ def render_template(template_str, fecha_mst, actualizado_mst, json_payload):
 
 def main():
     asegurar_archivos_base()
-
     ahora_mst = datetime.now(TZ_MST)
     fecha_mst_str = ahora_mst.strftime("%d/%m/%Y")
     actualizado_mst_str = ahora_mst.strftime("%d/%m/%Y %H:%M MST")
 
     data_raw = leer_json(DATA_PATH, {})
-    if not isinstance(data_raw, dict):
-        data_raw = {}
-
     equipos_raw = leer_json(EQUIPOS_PATH, {})
     historial_raw = leer_json(HISTORIAL_PATH, [])
 
-    partidos_raw = data_raw.get("partidos") or data_raw.get("juegos") or data_raw.get("games") or []
-    props_raw = data_raw.get("props") or data_raw.get("player_props") or []
-
-    partidos = [normalizar_partido(g, i) for i, g in enumerate(partidos_raw) if isinstance(g, dict)]
-    props = [normalizar_prop(p, i) for i, p in enumerate(props_raw) if isinstance(p, dict)]
-    props.sort(key=lambda x: (x["edge"], x["probabilidad"]), reverse=True)
+    partidos = data_raw.get("partidos") or []
+    props = data_raw.get("props") or []
+    props.sort(key=lambda x: (x.get("edge", -99), x.get("probabilidad", 0)), reverse=True)
 
     top10 = props[:10]
-    equipos = normalizar_equipos(equipos_raw, partidos, props)
+    equipos = equipos_raw.get("equipos") if isinstance(equipos_raw, dict) else []
     historial = actualizar_historial(historial_raw, top10, fecha_mst_str, data_raw)
 
     payload = {
@@ -1325,7 +1004,7 @@ def main():
         "partidos": partidos,
         "props": props,
         "top10": top10,
-        "equipos": equipos,
+        "equipos": equipos or [],
         "historial": historial,
     }
     json_str = json.dumps(payload, ensure_ascii=False)
@@ -1337,13 +1016,12 @@ def main():
     }
 
     for ruta_html, tpl in vistas.items():
-        contenido = render_template(tpl, fecha_mst_str, actualizado_mst_str, json_str)
         with open(ruta_html, "w", encoding="utf-8") as f:
-            f.write(contenido)
+            f.write(render_template(tpl, fecha_mst_str, actualizado_mst_str, json_str))
 
     print(
-        f"[OK] Vistas HTML generadas en '{SITIO_DIR}/' | "
-        f"Partidos: {len(partidos)} | Props: {len(props)} | Top 10: {len(top10)} | Historial: {len(historial)}"
+        f"[OK] Vistas HTML generadas | Partidos: {len(partidos)} | "
+        f"Props: {len(props)} | Top 10: {len(top10)} | Historial: {len(historial)}"
     )
 
 
