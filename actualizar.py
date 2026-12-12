@@ -8,7 +8,6 @@ import time
 import urllib.parse
 import urllib.request
 import datetime as dt
-import pandas as pd
 
 ZONA = dt.timezone(dt.timedelta(hours=-7))  # Hermosillo, Sonora (MST fijo)
 AHORA = dt.datetime.now(ZONA)
