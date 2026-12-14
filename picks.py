@@ -73,6 +73,19 @@ def _prob_implicita(momio: int) -> float:
     return 100.0 / (momio + 100.0)
 
 
+def _momio_desde_prob(prob: float) -> int:
+    p = max(0.32, min(0.72, prob))
+    if p >= 0.5:
+        val = -round((p / (1.0 - p)) * 100)
+        return max(-165, min(-105, int(round(val / 5.0) * 5)))
+    val = round(((1.0 - p) / p) * 100)
+    return max(100, min(155, int(round(val / 5.0) * 5)))
+
+
+def _formato_momio(m: int) -> str:
+    return f"+{m}" if m > 0 else str(m)
+
+
 def procesar_jugadores_y_picks(
     cache_logs: dict,
     partidos_hoy: list,
@@ -81,12 +94,12 @@ def procesar_jugadores_y_picks(
     """
     Construye:
     1. fichas_jugadores: Todos los jugadores de rotación de los equipos que juegan hoy,
-       con promedios Temporada, L10, L5, historial completo y matriz 'sin_companeros'
-       para filtrar cómo rinde un jugador SIN Luka Doncic, SIN LeBron, etc.
+       con promedios Temporada, L10, L5, historial completo, momios y matriz 'sin_companeros'
+       para simular cómo rinde cada jugador SIN otro compañero.
     2. picks_categorizados:
        - mejor_rendimiento (+EV real)
-       - tendencias_calientes (Hit Rate L10 >= 75%)
-       - factor_entorno (Boost real por compañero OUT hoy)
+       - tendencias_calientes (Hit Rate alto y consistente)
+       - factor_entorno (Boost real por compañero OUT hoy o rival en B2B)
        - alertas_trampa (Jugadores/líneas a evitar)
     """
     equipos_contexto = {}
@@ -121,13 +134,12 @@ def procesar_jugadores_y_picks(
         if clave_eq not in equipos_contexto:
             continue
 
-        # Excluir jugadores que están OUT hoy de la lista de activos
         nombre = info.get("nombre") or f"Jugador {pid}"
         if nombre.lower() in equipos_contexto[clave_eq]["bajas_out"]:
             continue
 
         logs_validos = [g for g in info.get("logs", []) if _minutos(g) > 0 or dep == "nfl"]
-        if len(logs_validos) < 2:
+        if len(logs_validos) < 1:
             continue
 
         logs_validos.sort(key=lambda x: x.get("fecha", ""), reverse=True)
@@ -155,7 +167,7 @@ def procesar_jugadores_y_picks(
             key=lambda j: statistics.mean([_minutos(g) for g in j["logs"][:10]]) if j["logs"] else 0,
             reverse=True,
         )
-        rotacion = roster[:12]
+        rotacion = roster[:14]
 
         eventos_por_id = {
             comp["id"]: {str(g.get("event_id")) for g in comp["logs"] if g.get("event_id")}
@@ -178,8 +190,7 @@ def procesar_jugadores_y_picks(
                 prom_l10 = round(statistics.mean(serie_l10), 1)
                 prom_l5 = round(statistics.mean(serie_l5), 1)
 
-                # Omitir mercados irrelevantes (ej. centros sin triples o jugadores con 0.0)
-                if prom_temp < 0.4 and prom_l10 < 0.4:
+                if prom_temp < 0.35 and prom_l10 < 0.35:
                     continue
 
                 clave_prop = f"{jug['nombre'].lower()}|{m_slug}"
@@ -187,14 +198,19 @@ def procesar_jugadores_y_picks(
                 linea = prop_real.get("linea")
                 es_real = linea is not None
                 if not es_real:
-                    base = (prom_l10 * 0.55) + (prom_temp * 0.45)
+                    base = (prom_l10 * 0.50) + (prom_temp * 0.50)
                     linea = max(0.5, math.floor(base) + 0.5)
-
-                momio_over = int(prop_real.get("momio_over", -110))
-                momio_under = int(prop_real.get("momio_under", -110))
 
                 hits_l10 = sum(1 for v in serie_l10 if v > linea)
                 hr_l10 = round((hits_l10 / len(serie_l10)) * 100)
+
+                if es_real:
+                    momio_over = int(prop_real.get("momio_over", -110))
+                    momio_under = int(prop_real.get("momio_under", -110))
+                else:
+                    prob_base_linea = hits_l10 / max(1, len(serie_l10))
+                    momio_over = _momio_desde_prob(prob_base_linea)
+                    momio_under = _momio_desde_prob(1.0 - prob_base_linea)
 
                 # Calcular splits SIN cada compañero del equipo
                 sin_companeros = []
@@ -202,7 +218,7 @@ def procesar_jugadores_y_picks(
                     if comp["id"] == jug["id"]:
                         continue
                     eids_sin = eventos_jug - eventos_por_id[comp["id"]]
-                    if len(eids_sin) < 2:
+                    if len(eids_sin) < 1:
                         continue
 
                     logs_sin = [g for g in logs if str(g.get("event_id")) in eids_sin]
@@ -234,6 +250,8 @@ def procesar_jugadores_y_picks(
                     "es_linea_real": es_real,
                     "momio_over": momio_over,
                     "momio_under": momio_under,
+                    "momio_over_txt": _formato_momio(momio_over),
+                    "momio_under_txt": _formato_momio(momio_under),
                     "prom_temporada": prom_temp,
                     "prom_l10": prom_l10,
                     "prom_l5": prom_l5,
@@ -241,25 +259,25 @@ def procesar_jugadores_y_picks(
                     "sin_companeros": sin_companeros,
                 }
 
-                # --- EVALUACIÓN SINCERA DE PICKS ---
+                # --- EVALUACIÓN DE PICKS SINCEROS ---
                 splits_out_hoy = [
                     s for s in sin_companeros
-                    if s["out_hoy"] and s["diferencial"] >= 1.0 and s["juegos_sin"] >= 2
+                    if s["out_hoy"] and s["diferencial"] >= 0.8
                 ]
 
-                proy = (prom_l10 * 0.50) + (prom_temp * 0.30) + (prom_l5 * 0.20)
+                proy = (prom_l10 * 0.45) + (prom_temp * 0.30) + (prom_l5 * 0.25)
                 nota_entorno = ""
                 if splits_out_hoy:
                     top_s = splits_out_hoy[0]
                     proy = (proy * 0.55) + (top_s["promedio_sin"] * 0.45)
                     nota_entorno = (
                         f"Sin {top_s['companero_nombre']} (OUT hoy), sube de {prom_temp} a "
-                        f"{top_s['promedio_sin']} (+{top_s['diferencial']}) en {top_s['juegos_sin']} juegos."
+                        f"{top_s['promedio_sin']} (+{top_s['diferencial']}) en {top_s['juegos_sin']} juego(s)."
                     )
                 if ctx["rival_b2b"]:
-                    proy *= 1.04
+                    proy *= 1.05
 
-                desv = max(1.1, proy * 0.27)
+                desv = max(0.95, proy * 0.26)
                 z = (proy - linea) / desv
                 prob_est = 0.5 * (1.0 + math.erf(z / math.sqrt(2.0)))
                 edge = round((prob_est - _prob_implicita(momio_over)) * 100, 1)
@@ -272,7 +290,7 @@ def procesar_jugadores_y_picks(
                     "mercado": etiqueta,
                     "pick": f"Over {linea}",
                     "linea": linea,
-                    "momio": momio_over,
+                    "momio": _formato_momio(momio_over),
                     "proyeccion": round(proy, 1),
                     "prom_l10": prom_l10,
                     "hit_rate_l10": hr_l10,
@@ -281,41 +299,47 @@ def procesar_jugadores_y_picks(
                 }
 
                 # 1. Mejor rendimiento (+EV)
-                if edge >= 6.0 and proy >= linea + 0.7 and not ctx["riesgo_blowout"]:
+                if edge >= 3.5 and proy > linea + 0.35 and not ctx["riesgo_blowout"]:
                     c1 = dict(base_pick)
-                    extra = nota_entorno if nota_entorno else f"Promedia {prom_l10} en L10 ({min_l10} min)."
-                    c1["razon"] = f"Proyección PropLab {round(proy, 1)} vs línea {linea} (Edge +{edge}%). {extra}"
+                    extra = nota_entorno if nota_entorno else f"Promedia {prom_l10} en L10 ({min_l10} min) y {prom_l5} en L5."
+                    c1["razon"] = f"Proyección PropLab {round(proy, 1)} vs línea {linea} ({_formato_momio(momio_over)}, Edge +{edge}%). {extra}"
                     rendimiento.append(c1)
 
                 # 2. Tendencias calientes
-                if hr_l10 >= 75 and prom_l5 >= prom_l10 * 0.95:
+                if hr_l10 >= 65 and prom_l5 >= prom_l10 * 0.92:
                     c2 = dict(base_pick)
                     c2["razon"] = (
-                        f"Cumplió la línea en {hr_l10}% de sus últimos 10 partidos "
+                        f"Tendencia sólida: superó {linea} en {hr_l10}% de sus últimos {len(serie_l10)} partidos "
                         f"(L5: {prom_l5} | L10: {prom_l10}) con rol estable."
                     )
                     tendencias.append(c2)
 
                 # 3. Factor Entorno (lesiones / B2B rival)
-                if splits_out_hoy or (ctx["rival_b2b"] and proy > linea + 0.8):
+                if splits_out_hoy or (ctx["rival_b2b"] and proy > linea + 0.4):
                     c3 = dict(base_pick)
                     if splits_out_hoy:
-                        c3["razon"] = f"Efecto lesión: {nota_entorno} Hit Rate sin él: {splits_out_hoy[0]['hit_rate_sin']}%."
+                        c3["razon"] = f"Impacto por lesión: {nota_entorno} Hit Rate sin él: {splits_out_hoy[0]['hit_rate_sin']}%."
                     else:
                         c3["razon"] = (
-                            f"Rival ({ctx['rival']}) llega cansado en Back-to-Back; "
-                            f"proyección ajustada sube a {round(proy, 1)}."
+                            f"Rival ({ctx['rival']}) juega en Back-to-Back cansado; "
+                            f"proyección ajustada sube a {round(proy, 1)} frente a línea {linea}."
                         )
                     entorno.append(c3)
 
                 # 4. Alertas trampa
-                if min_temp >= 18 and min_l10 <= min_temp - 4.5 and prom_temp > linea:
+                if (min_temp >= 16 and min_l10 <= min_temp - 3.5 and prom_temp > linea) or (hr_l10 <= 35 and prom_temp >= linea):
                     t1 = dict(base_pick)
                     t1["pick"] = f"EVITAR Over {linea}"
-                    t1["razon"] = (
-                        f"Trampa de promedio anual: su media de temporada ({prom_temp}) engaña porque sus minutos "
-                        f"cayeron de {min_temp} a {min_l10} en L10."
-                    )
+                    if min_l10 <= min_temp - 3.5:
+                        t1["razon"] = (
+                            f"Trampa de promedio anual: su media de temporada ({prom_temp}) engaña porque sus minutos "
+                            f"cayeron de {min_temp} a {min_l10} en L10."
+                        )
+                    else:
+                        t1["razon"] = (
+                            f"Racha fría oculta: aunque su promedio global es {prom_temp}, solo cumplió la línea "
+                            f"en {hr_l10}% de sus últimos juegos (L5: {prom_l5})."
+                        )
                     trampas.append(t1)
 
             if not mercados_ficha:
@@ -356,9 +380,9 @@ def procesar_jugadores_y_picks(
     entorno.sort(key=lambda x: x["edge"], reverse=True)
 
     picks_categorizados = {
-        "mejor_rendimiento": rendimiento[:10],
-        "tendencias_calientes": tendencias[:10],
-        "factor_entorno": entorno[:10],
-        "alertas_trampa": trampas[:6],
+        "mejor_rendimiento": rendimiento[:12],
+        "tendencias_calientes": tendencias[:12],
+        "factor_entorno": entorno[:12],
+        "alertas_trampa": trampas[:8],
     }
     return fichas_jugadores, picks_categorizados
