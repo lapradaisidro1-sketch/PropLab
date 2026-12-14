@@ -1,459 +1,364 @@
-"""Motor cuantitativo de predicciones y analisis narrativo:
-- Descarga reportes de lesionados y suspendidos (NBA, NHL, NFL)
-- Ejecuta simulacion Monte Carlo (10,000 iteraciones) con ajuste por ritmo, localia, descanso/B2B y bajas confirmadas
-- Compara contra momios reales (Moneyline, Spread, Total y Player Props)
-- Genera sitio/picks.json con explicaciones claras de POR QUE pasara cada resultado."""
-import json
 import math
-import os
-import random
-import unicodedata
-import urllib.request
-import datetime as dt
+import statistics
+from collections import defaultdict
 
-ZONA = dt.timezone(dt.timedelta(hours=-7))
-AHORA = dt.datetime.now(ZONA)
-HOY = AHORA.date()
 
-INJ_API = "https://site.api.espn.com/apis/site/v2/sports/{}/injuries"
-RUTAS = {"NBA": "basketball/nba", "NHL": "hockey/nhl", "NFL": "football/nfl"}
-
-NORM_TEAM = {
-    "GS": "GSW", "SA": "SAS", "NO": "NOP", "NY": "NYK", "UTAH": "UTA", "WSH": "WAS", "PHO": "PHX",
-    "TB": "TBL", "NJ": "NJD", "LA": "LAK", "SJ": "SJS", "MON": "MTL",
-    "JAC": "JAX"
+MERCADOS_CONFIG = {
+    "nba": {
+        "puntos": ("PTS", "Puntos"),
+        "rebotes": ("REB", "Rebotes"),
+        "asistencias": ("AST", "Asistencias"),
+        "pra": ("PRA", "Pts + Reb + Ast"),
+        "pr": ("PR", "Pts + Reb"),
+        "pa": ("PA", "Pts + Ast"),
+        "triples": ("3PM", "Triples"),
+    },
+    "nhl": {
+        "tiros": ("SOG", "Tiros a Puerta"),
+        "puntos": ("PTS", "Puntos"),
+        "goles": ("G", "Goles"),
+        "asistencias": ("A", "Asistencias"),
+    },
+    "nfl": {
+        "yardas_pase": ("PASS_YDS", "Yardas Pase"),
+        "yardas_tierra": ("RUSH_YDS", "Yardas Tierra"),
+        "yardas_rec": ("REC_YDS", "Yardas Recepción"),
+        "recepciones": ("REC", "Recepciones"),
+    },
 }
 
 
-def norm_eq(ab, liga):
-    ab = str(ab or "").strip().upper()
-    if liga == "NHL" and ab == "WAS":
-        return "WSH"
-    if liga == "NFL" and ab == "LA":
-        return "LAR"
-    return NORM_TEAM.get(ab, ab)
+def _stat_valor(log: dict, deporte: str, code: str) -> float:
+    s = log.get("stats", log)
+    if deporte == "nba":
+        pts = float(s.get("PTS", s.get("pts", 0)) or 0)
+        reb = float(s.get("REB", s.get("reb", 0)) or 0)
+        ast = float(s.get("AST", s.get("ast", 0)) or 0)
+        tpm = float(s.get("3PM", s.get("tpm", 0)) or 0)
+        return {
+            "PTS": pts,
+            "REB": reb,
+            "AST": ast,
+            "PRA": pts + reb + ast,
+            "PR": pts + reb,
+            "PA": pts + ast,
+            "3PM": tpm,
+        }.get(code, 0.0)
+    if deporte == "nhl":
+        g = float(s.get("G", s.get("g", 0)) or 0)
+        a = float(s.get("A", s.get("a", 0)) or 0)
+        sog = float(s.get("SOG", s.get("sog", 0)) or 0)
+        return {"SOG": sog, "PTS": g + a, "G": g, "A": a}.get(code, 0.0)
+    return float(s.get(code, s.get(code.lower(), 0)) or 0)
 
 
-def limpio(texto):
-    t = unicodedata.normalize("NFKD", str(texto or "")).encode("ascii", "ignore").decode().lower()
-    partes = "".join(c for c in t if c.isalnum() or c == " ").split()
-    return " ".join(p for p in partes if p not in ("jr", "sr", "ii", "iii", "iv"))
-
-
-def media(vals):
-    return sum(vals) / len(vals) if vals else 0.0
-
-
-def impl_prob(amer):
-    if amer is None or amer == 0:
-        return None
-    return 100.0 / (amer + 100.0) if amer > 0 else (-amer) / (-amer + 100.0)
-
-
-def kelly_pct(prob, amer, fraccion=0.25):
-    if amer is None or amer == 0 or prob <= 0 or prob >= 1:
-        return 0.0
-    dec = 1.0 + (amer / 100.0 if amer > 0 else 100.0 / -amer)
-    b = dec - 1.0
-    q = 1.0 - prob
-    f = (b * prob - q) / b
-    return round(max(0.0, min(0.08, f * fraccion)) * 100.0, 2)
-
-
-def descargar_lesiones(liga):
-    """Obtiene lesionados y suspendidos por equipo y por nombre de jugador."""
-    url = INJ_API.format(RUTAS[liga])
+def _minutos(log: dict) -> float:
+    s = log.get("stats", log)
+    raw = s.get("MIN", s.get("min", s.get("TOI", 0)))
+    if isinstance(raw, str) and ":" in raw:
+        p = raw.split(":")
+        try:
+            return float(p[0]) + float(p[1]) / 60.0
+        except ValueError:
+            return 0.0
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "PropLab/3.0"})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            data = json.load(r)
-    except Exception as ex:
-        print(f"Aviso lesiones {liga}: {ex}")
-        return {}, {}
-
-    por_equipo = {}
-    por_jugador = {}
-    for grupo in data.get("injuries", []):
-        eq_nom = grupo.get("displayName", "")
-        eq_ab = norm_eq(grupo.get("abbreviation", ""), liga)
-        lista = []
-        for item in grupo.get("injuries", []):
-            ath = item.get("athlete", {})
-            nombre = ath.get("displayName", "")
-            pos = (ath.get("position") or {}).get("abbreviation", "")
-            status = item.get("status", "")
-            det = (item.get("details") or {})
-            tipo = det.get("type", "") or item.get("shortComment", "")
-            st_low = status.lower()
-            severidad = (
-                "out" if any(w in st_low for w in ("out", "injured reserve", "ir", "suspend"))
-                else "doubtful" if "doubtful" in st_low
-                else "questionable" if any(w in st_low for w in ("questionable", "day-to-day", "probable"))
-                else "info"
-            )
-            reg = {
-                "name": nombre,
-                "pos": pos,
-                "status": status,
-                "severity": severidad,
-                "detail": tipo[:90],
-            }
-            lista.append(reg)
-            por_jugador[limpio(nombre)] = reg
-        if eq_ab:
-            por_equipo[eq_ab] = lista
-        if eq_nom:
-            por_equipo[eq_nom] = lista
-    return por_equipo, por_jugador
+        return float(raw or 0)
+    except ValueError:
+        return 0.0
 
 
-def simular_partido(liga, h_log, a_log, h_bajas_out, a_bajas_out, spread_line=None, total_line=None, n_sim=10000):
-    """Simulacion Monte Carlo de 10,000 escenarios con eficiencia ponderada, localia, descanso y bajas."""
-    rng = random.Random(42)
-    h_r, a_r = h_log[:12], a_log[:12]
-    h_l5, a_l5 = h_log[:5], a_log[:5]
-
-    # Eficiencia ofensiva y defensiva ponderada (60% L12 + 40% L5)
-    h_off = 0.6 * media([j["f"] for j in h_r]) + 0.4 * media([j["f"] for j in h_l5])
-    h_def = 0.6 * media([j["a"] for j in h_r]) + 0.4 * media([j["a"] for j in h_l5])
-    a_off = 0.6 * media([j["f"] for j in a_r]) + 0.4 * media([j["f"] for j in a_l5])
-    a_def = 0.6 * media([j["a"] for j in a_r]) + 0.4 * media([j["a"] for j in a_l5])
-
-    # Splits de localia/visita
-    h_home = [j for j in h_log if j["home"]][:12]
-    a_away = [j for j in a_log if not j["home"]][:12]
-    if len(h_home) >= 4:
-        h_off = 0.75 * h_off + 0.25 * media([j["f"] for j in h_home])
-        h_def = 0.75 * h_def + 0.25 * media([j["a"] for j in h_home])
-    if len(a_away) >= 4:
-        a_off = 0.75 * a_off + 0.25 * media([j["f"] for j in a_away])
-        a_def = 0.75 * a_def + 0.25 * media([j["a"] for j in a_away])
-
-    exp_h = (h_off + a_def) / 2.0
-    exp_a = (a_off + h_def) / 2.0
-
-    # Ajuste por ventaja de localia, fatiga B2B y bajas confirmadas (OUT / IR / Suspendido)
-    b2b_h = False
-    b2b_a = False
-    if h_log:
-        dias_h = (HOY - dt.date.fromisoformat(h_log[0]["d"])).days
-        if dias_h == 1:
-            b2b_h = True
-    if a_log:
-        dias_a = (HOY - dt.date.fromisoformat(a_log[0]["d"])).days
-        if dias_a == 1:
-            b2b_a = True
-
-    if liga == "NBA":
-        exp_h += 1.4
-        exp_a -= 1.4
-        if b2b_h:
-            exp_h -= 1.8
-        if b2b_a:
-            exp_a -= 2.2
-        # Cada baja confirmada resta impacto ofensivo neto (~1.3 pts por baja de rotacion)
-        exp_h -= min(6.5, h_bajas_out * 1.3)
-        exp_a -= min(6.5, a_bajas_out * 1.3)
-        sd_team = 11.2
-    elif liga == "NFL":
-        exp_h += 1.1
-        exp_a -= 1.1
-        exp_h -= min(4.5, h_bajas_out * 0.9)
-        exp_a -= min(4.5, a_bajas_out * 0.9)
-        sd_team = 9.8
-    else:  # NHL
-        exp_h += 0.14
-        exp_a -= 0.14
-        if b2b_h:
-            exp_h -= 0.15
-        if b2b_a:
-            exp_a -= 0.20
-        exp_h = max(1.4, exp_h - min(0.65, h_bajas_out * 0.14))
-        exp_a = max(1.4, exp_a - min(0.65, a_bajas_out * 0.14))
-        sd_team = 0.0
-
-    wins_h = 0
-    cover_h = 0
-    over_cnt = 0
-    sum_h = 0.0
-    sum_a = 0.0
-
-    if liga in ("NBA", "NFL"):
-        for _ in range(n_sim):
-            # Factor de ritmo compartido en el partido
-            pace_shock = rng.gauss(0.0, 3.8 if liga == "NBA" else 2.5)
-            sh = max(0.0, rng.gauss(exp_h + pace_shock, sd_team))
-            sa = max(0.0, rng.gauss(exp_a + pace_shock, sd_team))
-            sum_h += sh
-            sum_a += sa
-            if sh > sa:
-                wins_h += 1
-            elif sh == sa and rng.random() < 0.5:
-                wins_h += 1
-            if spread_line is not None and (sh + spread_line) > sa:
-                cover_h += 1
-            if total_line is not None and (sh + sa) > total_line:
-                over_cnt += 1
-    else:
-        # NHL: Poisson discreto + resolucion OT/Shootout
-        def sample_poisson(lam):
-            L = math.exp(-max(0.2, lam))
-            k = 0
-            p = 1.0
-            while p > L:
-                k += 1
-                p *= rng.random()
-            return k - 1
-
-        for _ in range(n_sim):
-            sh = sample_poisson(exp_h)
-            sa = sample_poisson(exp_a)
-            if sh == sa:
-                # Tiempo extra / shootout ligeramente favorable al local (52%)
-                if rng.random() < 0.52:
-                    sh += 1
-                else:
-                    sa += 1
-            sum_h += sh
-            sum_a += sa
-            if sh > sa:
-                wins_h += 1
-            if spread_line is not None and (sh + spread_line) > sa:
-                cover_h += 1
-            if total_line is not None and (sh + sa) > total_line:
-                over_cnt += 1
-
-    proj_h = round(sum_h / n_sim, 1)
-    proj_a = round(sum_a / n_sim, 1)
-    p_home = round(wins_h / n_sim, 4)
-    p_away = round(1.0 - p_home, 4)
-    p_cover_h = round(cover_h / n_sim, 4) if spread_line is not None else None
-    p_over = round(over_cnt / n_sim, 4) if total_line is not None else None
-
-    return {
-        "proj_h": proj_h,
-        "proj_a": proj_a,
-        "proj_total": round(proj_h + proj_a, 1),
-        "proj_margin": round(proj_h - proj_a, 1),
-        "p_home": p_home,
-        "p_away": p_away,
-        "p_cover_h": p_cover_h,
-        "p_cover_a": round(1.0 - p_cover_h, 4) if p_cover_h is not None else None,
-        "p_over": p_over,
-        "p_under": round(1.0 - p_over, 4) if p_over is not None else None,
-        "b2b_h": b2b_h,
-        "b2b_a": b2b_a,
-    }
+def _prob_implicita(momio: int) -> float:
+    if momio < 0:
+        return abs(momio) / (abs(momio) + 100.0)
+    return 100.0 / (momio + 100.0)
 
 
-def forma_txt(log):
-    return "".join("G" if j["f"] > j["a"] else "P" for j in log[:5])
-
-
-def construir_narrativa(liga, g, h_t, a_t, sim, h_injs, a_injs):
-    unidad = "goles" if liga == "NHL" else "puntos"
-    h_nom, a_nom = h_t["name"], a_t["name"]
-    ganador = h_nom if sim["p_home"] >= sim["p_away"] else a_nom
-    prob_gan = max(sim["p_home"], sim["p_away"])
-    marcador = (
-        f"{h_nom} {round(sim['proj_h'])} - {round(sim['proj_a'])} {a_nom}"
-        if liga in ("NBA", "NFL")
-        else f"{h_nom} {sim['proj_h']:.1f} - {sim['proj_a']:.1f} {a_nom}"
-    )
-
-    h_l10 = h_t["log"][:10]
-    a_l10 = a_t["log"][:10]
-    h_home = [j for j in h_t["log"] if j["home"]][:10]
-    a_away = [j for j in a_t["log"] if not j["home"]][:10]
-
-    partes = []
-    if prob_gan >= 0.66:
-        partes.append(f"Ventaja sólida para {ganador} ({prob_gan:.0%} en 10,000 simulaciones), con marcador proyectado {marcador}.")
-    elif prob_gan >= 0.56:
-        partes.append(f"Ligera inclinación hacia {ganador} ({prob_gan:.0%}), proyectando {marcador}.")
-    else:
-        partes.append(f"Duelo muy cerrado ({prob_gan:.0%} para {ganador}), proyección {marcador}; conviene buscar valor en hándicap o totales.")
-
-    partes.append(
-        f"{h_nom} (racha {forma_txt(h_t['log'])}) anota {media([j['f'] for j in h_l10]):.1f} y recibe {media([j['a'] for j in h_l10]):.1f} {unidad} en L10 "
-        f"({sum(j['f'] > j['a'] for j in h_home)}-{sum(j['f'] < j['a'] for j in h_home)} en casa)."
-    )
-    partes.append(
-        f"{a_nom} (racha {forma_txt(a_t['log'])}) promedia {media([j['f'] for j in a_l10]):.1f} a favor y {media([j['a'] for j in a_l10]):.1f} en contra "
-        f"({sum(j['f'] > j['a'] for j in a_away)}-{sum(j['f'] < j['a'] for j in a_away)} de visita)."
-    )
-
-    if sim["b2b_h"]:
-        partes.append(f"Alerta fatiga: {h_nom} jugó ayer (back-to-back), lo que suele reducir su eficiencia ofensiva.")
-    if sim["b2b_a"]:
-        partes.append(f"Alerta fatiga: {a_nom} viene de jugar ayer (back-to-back) y viaja con menos descanso.")
-
-    h_out = [x["name"] for x in h_injs if x["severity"] == "out"]
-    a_out = [x["name"] for x in a_injs if x["severity"] == "out"]
-    h_q = [x["name"] for x in h_injs if x["severity"] in ("doubtful", "questionable")]
-    a_q = [x["name"] for x in a_injs if x["severity"] in ("doubtful", "questionable")]
-
-    if h_out:
-        partes.append(f"Bajas confirmadas en {h_nom}: {', '.join(h_out[:5])} (redistribuye volumen ofensivo en el quinteto/línea titular).")
-    if a_out:
-        partes.append(f"Bajas confirmadas en {a_nom}: {', '.join(a_out[:5])}.")
-    if h_q or a_q:
-        dudas = [f"{n} ({h_nom})" for n in h_q[:3]] + [f"{n} ({a_nom})" for n in a_q[:3]]
-        partes.append(f"En duda (revisar antes del inicio): {', '.join(dudas)}.")
-
-    h2h = [j for j in h_t["log"] if j["opp"] == g["away"]][:5]
-    if h2h:
-        partes.append(f"Serie directa reciente: {h_nom} ganó {sum(j['f'] > j['a'] for j in h2h)} de los últimos {len(h2h)} enfrentamientos.")
-
-    # Evaluacion de mercados reales
-    odds = g.get("odds", {})
-    recomendaciones = []
-    if "h2h" in odds:
-        for side, nm, p_mod, am, bk in (
-            ("home", h_nom, sim["p_home"], odds["h2h"]["home"], odds["h2h"]["home_book"]),
-            ("away", a_nom, sim["p_away"], odds["h2h"]["away"], odds["h2h"]["away_book"]),
-        ):
-            imp = impl_prob(am)
-            if imp:
-                edge = (p_mod - imp) * 100
-                if edge >= 3.0:
-                    recomendaciones.append({
-                        "market": "Moneyline",
-                        "pick": f"{nm} ML",
-                        "odds": am,
-                        "book": bk,
-                        "model_prob": round(p_mod * 100, 1),
-                        "imp_prob": round(imp * 100, 1),
-                        "edge": round(edge, 1),
-                        "kelly": kelly_pct(p_mod, am),
-                    })
-    if "spread" in odds and sim["p_cover_h"] is not None:
-        sp = odds["spread"]
-        for side, nm, ln, p_mod, am, bk in (
-            ("home", h_nom, sp["home_line"], sim["p_cover_h"], sp["home_odds"], sp["home_book"]),
-            ("away", a_nom, sp["away_line"], sim["p_cover_a"], sp["away_odds"], sp["away_book"]),
-        ):
-            imp = impl_prob(am)
-            if imp:
-                edge = (p_mod - imp) * 100
-                if edge >= 2.5:
-                    recomendaciones.append({
-                        "market": "Hándicap",
-                        "pick": f"{nm} {ln:+.1f}",
-                        "odds": am,
-                        "book": bk,
-                        "model_prob": round(p_mod * 100, 1),
-                        "imp_prob": round(imp * 100, 1),
-                        "edge": round(edge, 1),
-                        "kelly": kelly_pct(p_mod, am),
-                    })
-    if "total" in odds and sim["p_over"] is not None:
-        tot = odds["total"]
-        for side, lbl, p_mod, am, bk in (
-            ("over", f"Over {tot['line']}", sim["p_over"], tot["over"], tot["over_book"]),
-            ("under", f"Under {tot['line']}", sim["p_under"], tot["under"], tot["under_book"]),
-        ):
-            imp = impl_prob(am)
-            if imp:
-                edge = (p_mod - imp) * 100
-                if edge >= 2.5:
-                    recomendaciones.append({
-                        "market": "Total",
-                        "pick": lbl,
-                        "odds": am,
-                        "book": bk,
-                        "model_prob": round(p_mod * 100, 1),
-                        "imp_prob": round(imp * 100, 1),
-                        "edge": round(edge, 1),
-                        "kelly": kelly_pct(p_mod, am),
-                    })
-
-    recomendaciones.sort(key=lambda x: -x["edge"])
-    return marcador, " ".join(partes), recomendaciones
-
-
-def main():
-    with open("sitio/data.json", encoding="utf-8") as f:
-        jug_data = json.load(f)
-    with open("sitio/equipos.json", encoding="utf-8") as f:
-        eq_data = json.load(f)
-
-    partidos_analisis = []
-    for liga in ("NBA", "NHL", "NFL"):
-        por_eq, por_jug = descargar_lesiones(liga)
-        # Marcar lesiones en jugadores e impacto en companeros
-        for p in jug_data.get(liga, []):
-            reg = por_jug.get(limpio(p["name"]))
-            if reg:
-                p["inj"] = reg["status"]
-                p["inj_severity"] = reg["severity"]
-                p["inj_detail"] = reg["detail"]
-            for imp_item in p.get("imp", []):
-                r_comp = por_jug.get(limpio(imp_item["name"]))
-                if r_comp:
-                    imp_item["status"] = r_comp["status"]
-                    imp_item["out"] = r_comp["severity"] == "out"
-
-        lg_obj = eq_data.get("leagues", {}).get(liga, {})
-        teams = lg_obj.get("teams", {})
-        for g in lg_obj.get("next", []):
-            h_t = teams.get(g["home"])
-            a_t = teams.get(g["away"])
-            if not h_t or not a_t or len(h_t["log"]) < 4 or len(a_t["log"]) < 4:
+def procesar_jugadores_y_picks(
+    cache_logs: dict,
+    partidos_hoy: list,
+    lineas_props: dict,
+) -> tuple:
+    """
+    Construye:
+    1. fichas_jugadores: Todos los jugadores de rotación de los equipos que juegan hoy,
+       con promedios Temporada, L10, L5, historial completo y matriz 'sin_companeros'
+       para filtrar cómo rinde un jugador SIN Luka Doncic, SIN LeBron, etc.
+    2. picks_categorizados:
+       - mejor_rendimiento (+EV real)
+       - tendencias_calientes (Hit Rate L10 >= 75%)
+       - factor_entorno (Boost real por compañero OUT hoy)
+       - alertas_trampa (Jugadores/líneas a evitar)
+    """
+    equipos_contexto = {}
+    for p in partidos_hoy:
+        dep = p.get("deporte", "nba").lower()
+        for lado, rival_lado in (("local", "visita"), ("visita", "local")):
+            eq_info = p.get(lado, {})
+            riv_info = p.get(rival_lado, {})
+            abbr = eq_info.get("abbr", "").upper()
+            if not abbr:
                 continue
-            h_injs = por_eq.get(g["home"]) or por_eq.get(g["home_name"]) or []
-            a_injs = por_eq.get(g["away"]) or por_eq.get(g["away_name"]) or []
-            g["injuries"] = {"home": h_injs, "away": a_injs}
-
-            h_out_cnt = sum(1 for x in h_injs if x["severity"] == "out")
-            a_out_cnt = sum(1 for x in a_injs if x["severity"] == "out")
-            sp_line = g.get("odds", {}).get("spread", {}).get("home_line")
-            tot_line = g.get("odds", {}).get("total", {}).get("line")
-
-            sim = simular_partido(liga, h_t["log"], a_t["log"], h_out_cnt, a_out_cnt, sp_line, tot_line)
-            marcador, narrativa, recs = construir_narrativa(liga, g, h_t, a_t, sim, h_injs, a_injs)
-            prob_top = max(sim["p_home"], sim["p_away"])
-            conf = "Alta" if prob_top >= 0.66 else "Media" if prob_top >= 0.56 else "Parejo"
-
-            pick_obj = {
-                "id": g["id"],
-                "league": liga,
-                "time": g["time"],
-                "iso": g["iso"],
-                "day_offset": g.get("day_offset", 0),
-                "home": g["home"],
-                "away": g["away"],
-                "home_name": h_t["name"],
-                "away_name": a_t["name"],
-                "home_rec": h_t.get("record", ""),
-                "away_rec": a_t.get("record", ""),
-                "winner": h_t["name"] if sim["p_home"] >= sim["p_away"] else a_t["name"],
-                "win_prob": round(prob_top * 100, 1),
-                "confidence": conf,
-                "score": marcador,
-                "sim": sim,
-                "odds": g.get("odds", {}),
-                "injuries": {"home": h_injs, "away": a_injs},
-                "narrative": narrativa,
-                "value_bets": recs,
+            bajas_out = {n.lower(): "OUT" for n in eq_info.get("lesionados_out", [])}
+            equipos_contexto[f"{dep}:{abbr}"] = {
+                "deporte": dep,
+                "equipo": abbr,
+                "rival": riv_info.get("abbr", "RIV").upper(),
+                "es_local": lado == "local",
+                "hora_mst": p.get("hora_mst", ""),
+                "bajas_out": bajas_out,
+                "rival_b2b": bool(riv_info.get("es_b2b", False)),
+                "propio_b2b": bool(eq_info.get("es_b2b", False)),
+                "riesgo_blowout": dep == "nba" and abs(
+                    p.get("analisis", {}).get("proy_local", 0) - p.get("analisis", {}).get("proy_visita", 0)
+                ) >= 13,
             }
-            g["pick"] = pick_obj
-            partidos_analisis.append(pick_obj)
 
-    partidos_analisis.sort(key=lambda x: (x["day_offset"], -x["win_prob"]))
-    picks_salida = {
-        "updated": AHORA.strftime("%Y-%m-%d %H:%M MST"),
-        "matches": partidos_analisis,
+    por_equipo = defaultdict(list)
+    for pid, info in cache_logs.items():
+        dep = (info.get("deporte") or "nba").lower()
+        eq = (info.get("equipo") or "").upper()
+        clave_eq = f"{dep}:{eq}"
+        if clave_eq not in equipos_contexto:
+            continue
+
+        # Excluir jugadores que están OUT hoy de la lista de activos
+        nombre = info.get("nombre") or f"Jugador {pid}"
+        if nombre.lower() in equipos_contexto[clave_eq]["bajas_out"]:
+            continue
+
+        logs_validos = [g for g in info.get("logs", []) if _minutos(g) > 0 or dep == "nfl"]
+        if len(logs_validos) < 2:
+            continue
+
+        logs_validos.sort(key=lambda x: x.get("fecha", ""), reverse=True)
+        por_equipo[clave_eq].append({
+            "id": str(pid),
+            "nombre": nombre,
+            "posicion": info.get("posicion", ""),
+            "equipo": eq,
+            "deporte": dep,
+            "logs": logs_validos,
+        })
+
+    fichas_jugadores = []
+    rendimiento = []
+    tendencias = []
+    entorno = []
+    trampas = []
+
+    for clave_eq, roster in por_equipo.items():
+        ctx = equipos_contexto[clave_eq]
+        dep = ctx["deporte"]
+        mercados = MERCADOS_CONFIG.get(dep, {})
+
+        roster.sort(
+            key=lambda j: statistics.mean([_minutos(g) for g in j["logs"][:10]]) if j["logs"] else 0,
+            reverse=True,
+        )
+        rotacion = roster[:12]
+
+        eventos_por_id = {
+            comp["id"]: {str(g.get("event_id")) for g in comp["logs"] if g.get("event_id")}
+            for comp in rotacion
+        }
+
+        for jug in rotacion:
+            logs = jug["logs"]
+            eventos_jug = {str(g.get("event_id")) for g in logs if g.get("event_id")}
+            min_temp = round(statistics.mean([_minutos(g) for g in logs]), 1)
+            min_l10 = round(statistics.mean([_minutos(g) for g in logs[:10]]), 1)
+
+            mercados_ficha = {}
+            for m_slug, (scode, etiqueta) in mercados.items():
+                serie_all = [_stat_valor(g, dep, scode) for g in logs]
+                serie_l10 = serie_all[:10]
+                serie_l5 = serie_all[:5]
+
+                prom_temp = round(statistics.mean(serie_all), 1)
+                prom_l10 = round(statistics.mean(serie_l10), 1)
+                prom_l5 = round(statistics.mean(serie_l5), 1)
+
+                # Omitir mercados irrelevantes (ej. centros sin triples o jugadores con 0.0)
+                if prom_temp < 0.4 and prom_l10 < 0.4:
+                    continue
+
+                clave_prop = f"{jug['nombre'].lower()}|{m_slug}"
+                prop_real = lineas_props.get(clave_prop, {})
+                linea = prop_real.get("linea")
+                es_real = linea is not None
+                if not es_real:
+                    base = (prom_l10 * 0.55) + (prom_temp * 0.45)
+                    linea = max(0.5, math.floor(base) + 0.5)
+
+                momio_over = int(prop_real.get("momio_over", -110))
+                momio_under = int(prop_real.get("momio_under", -110))
+
+                hits_l10 = sum(1 for v in serie_l10 if v > linea)
+                hr_l10 = round((hits_l10 / len(serie_l10)) * 100)
+
+                # Calcular splits SIN cada compañero del equipo
+                sin_companeros = []
+                for comp in rotacion:
+                    if comp["id"] == jug["id"]:
+                        continue
+                    eids_sin = eventos_jug - eventos_por_id[comp["id"]]
+                    if len(eids_sin) < 2:
+                        continue
+
+                    logs_sin = [g for g in logs if str(g.get("event_id")) in eids_sin]
+                    vals_sin = [_stat_valor(g, dep, scode) for g in logs_sin]
+                    mins_sin = [_minutos(g) for g in logs_sin]
+
+                    prom_sin = round(statistics.mean(vals_sin), 1)
+                    diff = round(prom_sin - prom_temp, 1)
+                    hits_sin = sum(1 for v in vals_sin if v > linea)
+                    hr_sin = round((hits_sin / len(vals_sin)) * 100)
+
+                    sin_companeros.append({
+                        "companero_id": comp["id"],
+                        "companero_nombre": comp["nombre"],
+                        "out_hoy": comp["nombre"].lower() in ctx["bajas_out"],
+                        "juegos_sin": len(vals_sin),
+                        "promedio_sin": prom_sin,
+                        "diferencial": diff,
+                        "minutos_sin": round(statistics.mean(mins_sin), 1),
+                        "hit_rate_sin": hr_sin,
+                        "event_ids_sin": list(eids_sin),
+                    })
+
+                sin_companeros.sort(key=lambda x: (x["out_hoy"], abs(x["diferencial"])), reverse=True)
+
+                mercados_ficha[m_slug] = {
+                    "etiqueta": etiqueta,
+                    "linea": linea,
+                    "es_linea_real": es_real,
+                    "momio_over": momio_over,
+                    "momio_under": momio_under,
+                    "prom_temporada": prom_temp,
+                    "prom_l10": prom_l10,
+                    "prom_l5": prom_l5,
+                    "hit_rate_l10": hr_l10,
+                    "sin_companeros": sin_companeros,
+                }
+
+                # --- EVALUACIÓN SINCERA DE PICKS ---
+                splits_out_hoy = [
+                    s for s in sin_companeros
+                    if s["out_hoy"] and s["diferencial"] >= 1.0 and s["juegos_sin"] >= 2
+                ]
+
+                proy = (prom_l10 * 0.50) + (prom_temp * 0.30) + (prom_l5 * 0.20)
+                nota_entorno = ""
+                if splits_out_hoy:
+                    top_s = splits_out_hoy[0]
+                    proy = (proy * 0.55) + (top_s["promedio_sin"] * 0.45)
+                    nota_entorno = (
+                        f"Sin {top_s['companero_nombre']} (OUT hoy), sube de {prom_temp} a "
+                        f"{top_s['promedio_sin']} (+{top_s['diferencial']}) en {top_s['juegos_sin']} juegos."
+                    )
+                if ctx["rival_b2b"]:
+                    proy *= 1.04
+
+                desv = max(1.1, proy * 0.27)
+                z = (proy - linea) / desv
+                prob_est = 0.5 * (1.0 + math.erf(z / math.sqrt(2.0)))
+                edge = round((prob_est - _prob_implicita(momio_over)) * 100, 1)
+
+                base_pick = {
+                    "jugador": jug["nombre"],
+                    "equipo": jug["equipo"],
+                    "rival": ctx["rival"],
+                    "deporte": dep.upper(),
+                    "mercado": etiqueta,
+                    "pick": f"Over {linea}",
+                    "linea": linea,
+                    "momio": momio_over,
+                    "proyeccion": round(proy, 1),
+                    "prom_l10": prom_l10,
+                    "hit_rate_l10": hr_l10,
+                    "edge": edge,
+                    "es_linea_real": es_real,
+                }
+
+                # 1. Mejor rendimiento (+EV)
+                if edge >= 6.0 and proy >= linea + 0.7 and not ctx["riesgo_blowout"]:
+                    c1 = dict(base_pick)
+                    extra = nota_entorno if nota_entorno else f"Promedia {prom_l10} en L10 ({min_l10} min)."
+                    c1["razon"] = f"Proyección PropLab {round(proy, 1)} vs línea {linea} (Edge +{edge}%). {extra}"
+                    rendimiento.append(c1)
+
+                # 2. Tendencias calientes
+                if hr_l10 >= 75 and prom_l5 >= prom_l10 * 0.95:
+                    c2 = dict(base_pick)
+                    c2["razon"] = (
+                        f"Cumplió la línea en {hr_l10}% de sus últimos 10 partidos "
+                        f"(L5: {prom_l5} | L10: {prom_l10}) con rol estable."
+                    )
+                    tendencias.append(c2)
+
+                # 3. Factor Entorno (lesiones / B2B rival)
+                if splits_out_hoy or (ctx["rival_b2b"] and proy > linea + 0.8):
+                    c3 = dict(base_pick)
+                    if splits_out_hoy:
+                        c3["razon"] = f"Efecto lesión: {nota_entorno} Hit Rate sin él: {splits_out_hoy[0]['hit_rate_sin']}%."
+                    else:
+                        c3["razon"] = (
+                            f"Rival ({ctx['rival']}) llega cansado en Back-to-Back; "
+                            f"proyección ajustada sube a {round(proy, 1)}."
+                        )
+                    entorno.append(c3)
+
+                # 4. Alertas trampa
+                if min_temp >= 18 and min_l10 <= min_temp - 4.5 and prom_temp > linea:
+                    t1 = dict(base_pick)
+                    t1["pick"] = f"EVITAR Over {linea}"
+                    t1["razon"] = (
+                        f"Trampa de promedio anual: su media de temporada ({prom_temp}) engaña porque sus minutos "
+                        f"cayeron de {min_temp} a {min_l10} en L10."
+                    )
+                    trampas.append(t1)
+
+            if not mercados_ficha:
+                continue
+
+            historial_compacto = []
+            for g in logs:
+                vals = {
+                    m_slug: _stat_valor(g, dep, scode)
+                    for m_slug, (scode, _) in mercados.items()
+                    if m_slug in mercados_ficha
+                }
+                historial_compacto.append({
+                    "event_id": str(g.get("event_id", "")),
+                    "fecha": g.get("fecha", "")[:10],
+                    "rival": g.get("rival", "RIV"),
+                    "local": bool(g.get("local", True)),
+                    "min": round(_minutos(g), 1),
+                    "stats": vals,
+                })
+
+            fichas_jugadores.append({
+                "id": jug["id"],
+                "nombre": jug["nombre"],
+                "equipo": jug["equipo"],
+                "rival": ctx["rival"],
+                "deporte": dep,
+                "posicion": jug["posicion"],
+                "min_temporada": min_temp,
+                "min_l10": min_l10,
+                "bajas_equipo_hoy": list(ctx["bajas_out"].keys()),
+                "mercados": mercados_ficha,
+                "historial": historial_compacto,
+            })
+
+    rendimiento.sort(key=lambda x: x["edge"], reverse=True)
+    tendencias.sort(key=lambda x: (x["hit_rate_l10"], x["edge"]), reverse=True)
+    entorno.sort(key=lambda x: x["edge"], reverse=True)
+
+    picks_categorizados = {
+        "mejor_rendimiento": rendimiento[:10],
+        "tendencias_calientes": tendencias[:10],
+        "factor_entorno": entorno[:10],
+        "alertas_trampa": trampas[:6],
     }
-
-    with open("sitio/data.json", "w", encoding="utf-8") as f:
-        json.dump(jug_data, f, ensure_ascii=False, separators=(",", ":"))
-    with open("sitio/equipos.json", "w", encoding="utf-8") as f:
-        json.dump(eq_data, f, ensure_ascii=False, separators=(",", ":"))
-    with open("sitio/picks.json", "w", encoding="utf-8") as f:
-        json.dump(picks_salida, f, ensure_ascii=False, separators=(",", ":"))
-    print(f"picks.json generado con {len(partidos_analisis)} partidos analizados.")
-
-
-if __name__ == "__main__":
-    main()
+    return fichas_jugadores, picks_categorizados
