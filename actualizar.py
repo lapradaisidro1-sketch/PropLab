@@ -22,7 +22,7 @@ CACHE_PROPS_PATH = os.path.join("sitio", ".cache_props_us.json")
 def _get_json(url: str, timeout: int = 12) -> dict:
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": "Mozilla/5.0 (PropLab Analytics; +https://github.com)"},
+        headers={"User-Agent": "Mozilla/5.0 (PropLab Quantitative Engine; +https://github.com)"},
     )
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -67,10 +67,9 @@ def _fmt_ml(val) -> str:
         return str(val)
 
 
-def _parse_stat_token(label: str, raw: str) -> float:
+def _parse_stat_token(raw: str) -> float:
     txt = str(raw or "0").strip()
     if "-" in txt and not txt.startswith("-"):
-        # Ej. "3-8" en triples -> encestados (3)
         txt = txt.split("-")[0]
     try:
         return float(txt)
@@ -85,10 +84,6 @@ def _extraer_boxscore_a_cache(
     cache_logs: dict,
     eventos_ya_procesados: set,
 ) -> None:
-    """
-    Extrae las estadísticas individuales de TODOS los jugadores de un partido terminado
-    desde summary -> boxscore -> players y las guarda en cache_logs.
-    """
     header = summary_data.get("header", {})
     eid = str(header.get("id", ""))
     if not eid or eid in eventos_ya_procesados:
@@ -134,8 +129,10 @@ def _extraer_boxscore_a_cache(
                     if lbl in ("MIN", "TOI"):
                         stats_parsed[lbl] = raw_v
                     else:
-                        num = _parse_stat_token(lbl, raw_v)
-                        if league == "nfl" and lbl == "YDS":
+                        num = _parse_stat_token(raw_v)
+                        if lbl in ("3PT", "3PM"):
+                            stats_parsed["3PM"] = num
+                        elif league == "nfl" and lbl == "YDS":
                             if "pass" in cat_name:
                                 stats_parsed["PASS_YDS"] = num
                             elif "rush" in cat_name:
@@ -156,7 +153,6 @@ def _extraer_boxscore_a_cache(
                 if pos:
                     entry["posicion"] = pos
 
-                # Buscar si ya existe este event_id en los logs del jugador (ej. NFL pase + carrera)
                 existente = next((g for g in entry["logs"] if str(g.get("event_id")) == eid), None)
                 if existente:
                     existente["stats"].update(stats_parsed)
@@ -172,26 +168,35 @@ def _extraer_boxscore_a_cache(
                     entry["logs"] = entry["logs"][:30]
 
 
-def _analizar_last_five(l5_block: dict, team_abbr: str, fecha_ayer_mst: str, deporte: str) -> dict:
-    """Calcula gf_l5, ga_l5, racha_l5, win_pct_l5 y es_b2b reales desde lastFiveGames de ESPN."""
+def _analizar_last_five(l5_block: dict, team_abbr: str, hoy_mst: str, deporte: str) -> dict:
     events = l5_block.get("events", [])
     gf_list = []
     ga_list = []
     wins = 0
     es_b2b = False
+    tres_en_cuatro = False
+    dias_descanso = 2
     ultimos_eids = []
 
-    for idx, ev in enumerate(events[:6]):
+    dt_hoy = datetime.strptime(hoy_mst, "%Y%m%d").replace(tzinfo=TZ_HERMOSILLO)
+    juegos_ultimos_4_dias = 0
+
+    for idx, ev in enumerate(events[:8]):
         eid = str(ev.get("id", ""))
         if eid:
             ultimos_eids.append(eid)
 
         gdate = ev.get("gameDate", "")
-        if idx == 0 and gdate:
+        if gdate:
             try:
                 dt_g = datetime.fromisoformat(gdate.replace("Z", "+00:00")).astimezone(TZ_HERMOSILLO)
-                if dt_g.strftime("%Y%m%d") == fecha_ayer_mst:
-                    es_b2b = True
+                diff_dias = (dt_hoy.date() - dt_g.date()).days
+                if idx == 0 and diff_dias >= 1:
+                    dias_descanso = diff_dias - 1
+                    if diff_dias == 1:
+                        es_b2b = True
+                if 1 <= diff_dias <= 3:
+                    juegos_ultimos_4_dias += 1
             except Exception:
                 pass
 
@@ -212,6 +217,9 @@ def _analizar_last_five(l5_block: dict, team_abbr: str, fecha_ayer_mst: str, dep
         if gf > ga:
             wins += 1
 
+    if juegos_ultimos_4_dias >= 2:
+        tres_en_cuatro = True
+
     total_j = len(gf_list)
     if total_j > 0:
         gf_prom = round(sum(gf_list) / total_j, 2)
@@ -221,7 +229,7 @@ def _analizar_last_five(l5_block: dict, team_abbr: str, fecha_ayer_mst: str, dep
     else:
         gf_prom = 113.5 if deporte == "nba" else (3.0 if deporte == "nhl" else 22.0)
         ga_prom = 113.5 if deporte == "nba" else (3.0 if deporte == "nhl" else 22.0)
-        racha = "3-2"
+        racha = "N/D"
         win_pct = 0.5
 
     return {
@@ -230,21 +238,31 @@ def _analizar_last_five(l5_block: dict, team_abbr: str, fecha_ayer_mst: str, dep
         "racha_l5": racha,
         "win_pct_l5": win_pct,
         "es_b2b": es_b2b,
+        "tres_en_cuatro": tres_en_cuatro,
+        "dias_descanso": dias_descanso,
         "ultimos_eids": ultimos_eids,
     }
 
 
-def _obtener_momios_props_opcional() -> dict:
+def _obtener_momios_reales() -> tuple[dict, dict]:
+    """
+    Consulta The Odds API si ODDS_API_KEY está configurada en GitHub Secrets.
+    Retorna (props_map, juegos_odds_map). Nunca inventa cuotas si no hay respuesta.
+    """
     api_key = os.environ.get("ODDS_API_KEY", "").strip()
     cache = _cargar_json(CACHE_PROPS_PATH, {})
     if not api_key:
-        return cache.get("props", {}) if isinstance(cache, dict) else {}
+        return (
+            cache.get("props", {}) if isinstance(cache, dict) else {},
+            cache.get("juegos", {}) if isinstance(cache, dict) else {},
+        )
 
     ahora_ts = time.time()
     if cache.get("_ts") and (ahora_ts - cache["_ts"]) < 1800 and cache.get("props"):
-        return cache["props"]
+        return cache.get("props", {}), cache.get("juegos", {})
 
     props_map = {}
+    juegos_map = {}
     sport_keys = {
         "nba": ("basketball_nba", "player_points,player_rebounds,player_assists,player_points_rebounds_assists,player_threes"),
         "nhl": ("icehockey_nhl", "player_shots_on_goal,player_points,player_goals,player_assists"),
@@ -276,8 +294,9 @@ def _obtener_momios_props_opcional() -> dict:
                 f"https://api.the-odds-api.com/v4/sports/{skey}/events/{eid}/odds"
                 f"?apiKey={api_key}&regions=us&markets={markets_str}&oddsFormat=american"
             )
-            time.sleep(0.3)
+            time.sleep(0.25)
             for bk in pdata.get("bookmakers", [])[:2]:
+                bk_title = bk.get("title", "The Odds API")
                 for mkt in bk.get("markets", []):
                     slug = market_alias.get(mkt.get("key"))
                     if not slug:
@@ -290,7 +309,10 @@ def _obtener_momios_props_opcional() -> dict:
                         if not jug or punto is None:
                             continue
                         clave = f"{jug}|{slug}"
-                        entry = props_map.setdefault(clave, {"linea": float(punto), "momio_over": -110, "momio_under": -110})
+                        entry = props_map.setdefault(
+                            clave,
+                            {"linea": float(punto), "momio_over": -110, "momio_under": -110, "casa": bk_title},
+                        )
                         if lado == "over":
                             entry["linea"] = float(punto)
                             entry["momio_over"] = int(precio)
@@ -298,15 +320,18 @@ def _obtener_momios_props_opcional() -> dict:
                             entry["momio_under"] = int(precio)
 
     if props_map:
-        _guardar_json(CACHE_PROPS_PATH, {"_ts": ahora_ts, "props": props_map})
-        return props_map
-    return cache.get("props", {}) if isinstance(cache, dict) else {}
+        _guardar_json(CACHE_PROPS_PATH, {"_ts": ahora_ts, "props": props_map, "juegos": juegos_map})
+        return props_map, juegos_map
+    return (
+        cache.get("props", {}) if isinstance(cache, dict) else {},
+        cache.get("juegos", {}) if isinstance(cache, dict) else {},
+    )
 
 
 def ejecutar_actualizacion() -> None:
     ayer, hoy, manana, actualizado_mst = _fechas_hermosillo()
     cache_logs = _cargar_json(CACHE_LOGS_PATH, {})
-    lineas_props = _obtener_momios_props_opcional()
+    lineas_props, _ = _obtener_momios_reales()
 
     partidos_todos = []
     eventos_boxscore_descargados = set()
@@ -341,34 +366,31 @@ def ejecutar_actualizacion() -> None:
                 home_c = next((c for c in competitors if c.get("homeAway") == "home"), competitors[0])
                 away_c = next((c for c in competitors if c.get("homeAway") == "away"), competitors[1])
 
-                # Descargar summary completo del partido (predictor, pickcenter, lastFiveGames, injuries, news)
+                venue = comp.get("venue", {})
+                sede_str = f"{venue.get('fullName', 'Arena Oficial')}, {venue.get('address', {}).get('city', '')}".strip(", ")
+
                 summary = _get_json(f"https://site.api.espn.com/apis/site/v2/sports/{sport}/{liga_espn}/summary?event={eid}")
                 time.sleep(0.15)
 
-                # 1. Momios reales del partido desde pickcenter / odds
                 pickcenter = summary.get("pickcenter", [])
                 odds_source = pickcenter[0] if pickcenter else ((comp.get("odds") or [{}])[0])
                 linea_total = odds_source.get("overUnder")
                 spread_txt = odds_source.get("details", "")
+                spread_loc_num = odds_source.get("spread")
                 ml_loc = _fmt_ml(odds_source.get("homeTeamOdds", {}).get("moneyLine"))
                 ml_vis = _fmt_ml(odds_source.get("awayTeamOdds", {}).get("moneyLine"))
-                spread_odds_loc = _fmt_ml(odds_source.get("homeTeamOdds", {}).get("spreadOdds"))
-                spread_odds_vis = _fmt_ml(odds_source.get("awayTeamOdds", {}).get("spreadOdds"))
                 over_odds = _fmt_ml(odds_source.get("overOdds"))
                 under_odds = _fmt_ml(odds_source.get("underOdds"))
 
-                # 2. Predictor BPI de ESPN
                 predictor = summary.get("predictor", {})
                 bpi_loc = predictor.get("homeTeam", {}).get("gameProjection")
 
-                # 3. Last Five Games por equipo (para estadísticas reales y descargar boxscores de jugadores)
                 l5_por_abbr = {}
                 for l5_item in summary.get("lastFiveGames", []):
                     t_abbr = l5_item.get("team", {}).get("abbreviation", "").upper()
                     if t_abbr:
                         l5_por_abbr[t_abbr] = l5_item
 
-                # 4. Reporte de lesiones oficial del partido
                 injuries_por_abbr = {}
                 notas_lesiones = []
                 for inj_team in summary.get("injuries", []):
@@ -382,13 +404,12 @@ def ejecutar_actualizacion() -> None:
                             continue
                         if any(k in status for k in ("OUT", "DOUBTFUL", "IR", "SUSP")):
                             outs.append(aname)
-                            if detalle and len(notas_lesiones) < 3:
+                            if detalle and len(notas_lesiones) < 4:
                                 notas_lesiones.append(f"{aname} ({t_abbr} - {status}): {detalle}")
                         elif any(k in status for k in ("QUESTIONABLE", "DAY-TO-DAY", "GTD")):
                             gtds.append(aname)
                     injuries_por_abbr[t_abbr] = (outs, gtds)
 
-                # 5. Titulares de previas de ESPN y serie particular
                 titulares_espn = [
                     art.get("headline", "")
                     for art in summary.get("news", {}).get("articles", [])[:2]
@@ -399,7 +420,6 @@ def ejecutar_actualizacion() -> None:
                 if ss and isinstance(ss, list):
                     h2h_resumen = ss[0].get("summary", "")
 
-                # 6. ATS records
                 ats_por_abbr = {}
                 for ats_item in summary.get("againstTheSpread", []):
                     t_abbr = ats_item.get("team", {}).get("abbreviation", "").upper()
@@ -408,10 +428,7 @@ def ejecutar_actualizacion() -> None:
                         ats_por_abbr[t_abbr] = recs[0].get("summary", "")
 
                 info_lados = {}
-                for tag, cobj, ml_val, sp_odds in (
-                    ("local", home_c, ml_loc, spread_odds_loc),
-                    ("visita", away_c, ml_vis, spread_odds_vis),
-                ):
+                for tag, cobj, ml_val in (("local", home_c, ml_loc), ("visita", away_c, ml_vis)):
                     t = cobj.get("team", {})
                     tid = str(t.get("id", ""))
                     abbr = t.get("abbreviation", "EQ").upper()
@@ -419,12 +436,13 @@ def ejecutar_actualizacion() -> None:
 
                     records = cobj.get("records", [])
                     record_str = records[0].get("summary", "0-0") if records else "0-0"
+                    rec_loc = next((r.get("summary", "") for r in records if r.get("type") == "home"), "")
+                    rec_vis = next((r.get("summary", "") for r in records if r.get("type") == "road"), "")
 
-                    l5_stats = _analizar_last_five(l5_por_abbr.get(abbr, {}), abbr, ayer, league)
+                    l5_stats = _analizar_last_five(l5_por_abbr.get(abbr, {}), abbr, hoy, league)
                     outs, gtds = injuries_por_abbr.get(abbr, ([], []))
 
-                    # Descargar boxscores de los últimos 5 juegos de este equipo para poblar todos los jugadores
-                    for past_eid in l5_stats["ultimos_eids"][:5]:
+                    for past_eid in l5_stats["ultimos_eids"][:6]:
                         if past_eid and past_eid not in eventos_boxscore_descargados:
                             past_sum = _get_json(
                                 f"https://site.api.espn.com/apis/site/v2/sports/{sport}/{liga_espn}/summary?event={past_eid}"
@@ -444,10 +462,13 @@ def ejecutar_actualizacion() -> None:
                         "abbr": abbr,
                         "nombre": nombre_eq,
                         "record": record_str,
+                        "record_local": rec_loc,
+                        "record_visita": rec_vis,
                         "moneyline": ml_val,
-                        "spread_odds": sp_odds,
                         "ats_record": ats_por_abbr.get(abbr, ""),
                         "es_b2b": l5_stats["es_b2b"],
+                        "tres_en_cuatro": l5_stats["tres_en_cuatro"],
+                        "dias_descanso": l5_stats["dias_descanso"],
                         "gf_l5": l5_stats["gf_l5"],
                         "ga_l5": l5_stats["ga_l5"],
                         "racha_l5": l5_stats["racha_l5"],
@@ -466,8 +487,11 @@ def ejecutar_actualizacion() -> None:
                     "id": eid,
                     "deporte": league,
                     "hora_mst": hora_mst,
+                    "hora_consulta_mst": actualizado_mst,
+                    "sede": sede_str,
                     "estado": ev.get("status", {}).get("type", {}).get("shortDetail", "Programado"),
                     "spread_mercado": spread_txt,
+                    "spread_local_num": spread_loc_num,
                     "linea_total": linea_total,
                     "over_odds": over_odds,
                     "under_odds": under_odds,
@@ -484,12 +508,18 @@ def ejecutar_actualizacion() -> None:
 
     _guardar_json(CACHE_LOGS_PATH, cache_logs)
 
-    fichas_jugadores, picks_categorizados = procesar_jugadores_y_picks(
-        cache_logs, partidos_todos, lineas_props
+    fichas_jugadores, tablas_props, fichas_individuales, clasificacion_final = procesar_jugadores_y_picks(
+        cache_logs, partidos_todos, lineas_props, actualizado_mst
     )
 
     salida_final = {
         "actualizado_mst": actualizado_mst,
+        "fuentes": "ESPN Official API (Scoreboard, Summary, Boxscores, Injuries) + The Odds API (si configurada)",
+        "banca_referencia": {
+            "unidades_totales": 100,
+            "metodo_staking": "Kelly Fraccionado (1/4 Kelly, tope 2.5u-3.0u por jugada)",
+            "regla_control": "Sin apuestas garantizadas. Si incertidumbre > ventaja o falta cuota verificada, se descarta.",
+        },
         "resumen": {
             "total_partidos": len(partidos_todos),
             "total_jugadores": len(fichas_jugadores),
@@ -498,7 +528,9 @@ def ejecutar_actualizacion() -> None:
             "nfl": sum(1 for p in partidos_todos if p["deporte"] == "nfl"),
         },
         "partidos": partidos_todos,
-        "picks_categorizados": picks_categorizados,
+        "tablas_props": tablas_props,
+        "fichas_individuales": fichas_individuales,
+        "clasificacion_final": clasificacion_final,
         "jugadores_fichas": fichas_jugadores,
     }
 
