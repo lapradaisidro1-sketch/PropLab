@@ -1,72 +1,79 @@
 <!DOCTYPE html>
 <html lang="es" data-theme="dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>PropLab PRO · NBA · NHL · NFL · Momios Reales y Análisis</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="icon-192.png">
-  <meta name="theme-color" content="#090D16">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="PropLab PRO">
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PropLab — Análisis Deportivo & Player Props</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="topbar">
-    <div class="wrap">
-      <div class="brand-row">
-        <div class="brand">
-          <span class="logo-dot"></span>
-          <strong>Prop<span class="accent">Lab</span></strong>
-          <span class="pro-tag">PRO</span>
-        </div>
-        <div class="top-actions">
-          <button id="btn-bankroll" class="pill-btn" title="Configurar Bankroll y Kelly">💰 <span id="hdr-bankroll">$5,000 MXN</span></button>
-          <button id="btn-theme" class="icon-btn" title="Cambiar tema claro/oscuro">☀️</button>
-        </div>
-      </div>
-
-      <div class="status-bar" id="status-bar">Cargando estadísticas, lesiones y momios reales…</div>
-
-      <div class="controls-row">
-        <div class="seg-group" id="sport-tabs">
-          <button data-sport="NBA" class="seg on">🏀 NBA <span class="cnt" id="cnt-NBA">0</span></button>
-          <button data-sport="NHL" class="seg">🏒 NHL <span class="cnt" id="cnt-NHL">0</span></button>
-          <button data-sport="NFL" class="seg">🏈 NFL <span class="cnt" id="cnt-NFL">0</span></button>
-        </div>
-
-        <div class="seg-group" id="day-tabs">
-          <button data-day="all" class="seg on">3 Días</button>
-          <button data-day="0" class="seg">Hoy</button>
-          <button data-day="1" class="seg">Mañana</button>
-          <button data-day="2" class="seg">Pasado</button>
-        </div>
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <div>
+        <h1>PropLab <small>PRO</small></h1>
+        <p id="lbl-actualizado">Cargando cartelera MST...</p>
       </div>
     </div>
+    <button id="btn-theme" class="icon-btn" title="Cambiar tema">🌓</button>
   </header>
 
-  <main class="wrap main-content" id="app-root">
-    <!-- Vista dinámica -->
+  <section class="controls-bar">
+    <div class="sport-pills" id="sport-filters">
+      <button class="pill active" data-sport="ALL">Todos</button>
+      <button class="pill" data-sport="NBA">🏀 NBA</button>
+      <button class="pill" data-sport="NHL">🏒 NHL</button>
+      <button class="pill" data-sport="NFL">🏈 NFL</button>
+    </div>
+
+    <div class="main-tabs" id="main-tabs">
+      <button class="tab-btn active" data-tab="partidos">🏟️ Partidos & Análisis</button>
+      <button class="tab-btn" data-tab="picks">🎯 Picks Sinceros</button>
+      <button class="tab-btn" data-tab="jugadores">👤 Jugadores & Splits</button>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- VISTA 1: PARTIDOS & ANÁLISIS PROFUNDO -->
+    <section id="view-partidos" class="view-section active">
+      <div id="lista-partidos" class="cards-grid"></div>
+    </section>
+
+    <!-- VISTA 2: PICKS SINCEROS CATEGORIZADOS -->
+    <section id="view-picks" class="view-section">
+      <div class="sub-pills" id="picks-subtabs">
+        <button class="pill active" data-pickcat="mejor_rendimiento">🔥 Mejor Rendimiento (+EV)</button>
+        <button class="pill" data-pickcat="tendencias_calientes">📈 Tendencias Calientes</button>
+        <button class="pill" data-pickcat="factor_entorno">🧠 Factor Entorno / Bajas</button>
+        <button class="pill" data-pickcat="alertas_trampa">⚠️ Alertas Trampa</button>
+      </div>
+      <div id="lista-picks" class="cards-grid"></div>
+    </section>
+
+    <!-- VISTA 3: TODOS LOS JUGADORES & SIMULADOR SIN COMPAÑERO -->
+    <section id="view-jugadores" class="view-section">
+      <div class="search-row">
+        <input
+          type="search"
+          id="input-buscar-jugador"
+          placeholder="Buscar jugador o equipo (ej. Austin Reaves, LAL, McDavid)..."
+        />
+        <select id="select-equipo-filtro">
+          <option value="ALL">Todos los equipos</option>
+        </select>
+      </div>
+      <p class="helper-hint">
+        💡 Toca cualquier jugador para ver sus estadísticas por categoría, ajustar líneas y simular cómo rinde <strong>SIN</strong> otro compañero.
+      </p>
+      <div id="lista-jugadores" class="players-grid"></div>
+    </section>
   </main>
 
-  <!-- Modal profundo estilo Linemate (Jugador o Partido) -->
-  <div id="modal" class="modal" hidden>
-    <div class="modal-inner wrap" id="modal-body"></div>
+  <!-- MODAL INTERACTIVO DE JUGADOR + SPLITS "SIN JUGADOR X" -->
+  <div id="proplab-player-modal" class="pl-modal-overlay">
+    <div id="proplab-modal-body" class="pl-modal-card"></div>
   </div>
-
-  <!-- Boleto / Parlay Builder -->
-  <div id="slip-drawer" class="slip-drawer card" hidden></div>
-  <button id="slip-fab" class="slip-fab">🎫 Boleto (<span id="slip-count">0</span>)</button>
-
-  <!-- Navegación principal -->
-  <nav class="bottom-nav">
-    <button data-tab="picks" class="nav-btn on"><span>⭐</span><small>Picks +EV</small></button>
-    <button data-tab="players" class="nav-btn"><span>👤</span><small>Jugadores</small></button>
-    <button data-tab="games" class="nav-btn"><span>🏟️</span><small>Partidos</small></button>
-    <button data-tab="trends" class="nav-btn"><span>🔥</span><small>Rachas</small></button>
-    <button data-tab="tools" class="nav-btn"><span>🧮</span><small>Herramientas</small></button>
-  </nav>
 
   <script src="app.js"></script>
 </body>
