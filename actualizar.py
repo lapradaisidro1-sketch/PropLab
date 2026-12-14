@@ -1,6 +1,7 @@
 import json
 import os
 import time
+import unicodedata
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -19,7 +20,12 @@ CACHE_LOGS_PATH = os.path.join("sitio", ".cache_espn_logs.json")
 CACHE_PROPS_PATH = os.path.join("sitio", ".cache_props_us.json")
 
 
-def _get_json(url: str, timeout: int = 12) -> dict:
+def _norm_name(s: str) -> str:
+    txt = unicodedata.normalize("NFKD", str(s or "")).encode("ascii", "ignore").decode("ascii")
+    return txt.lower().replace(".", "").replace("'", "").replace("-", " ").strip()
+
+
+def _get_json(url: str, timeout: int = 12) -> dict | list:
     req = urllib.request.Request(
         url,
         headers={"User-Agent": "Mozilla/5.0 (PropLab Quantitative Engine; +https://github.com)"},
@@ -84,6 +90,8 @@ def _extraer_boxscore_a_cache(
     cache_logs: dict,
     eventos_ya_procesados: set,
 ) -> None:
+    if not isinstance(summary_data, dict):
+        return
     header = summary_data.get("header", {})
     eid = str(header.get("id", ""))
     if not eid or eid in eventos_ya_procesados:
@@ -246,10 +254,13 @@ def _analizar_last_five(l5_block: dict, team_abbr: str, hoy_mst: str, deporte: s
 
 def _obtener_momios_reales() -> tuple[dict, dict]:
     """
-    Consulta The Odds API si ODDS_API_KEY está configurada en GitHub Secrets.
-    Retorna (props_map, juegos_odds_map). Nunca inventa cuotas si no hay respuesta.
+    Lee PROPLINE_API_KEY (o ODDS_API_KEY) desde GitHub Secrets para descargar
+    momios reales de partidos (h2h, spreads, totals) y de player props.
     """
-    api_key = os.environ.get("ODDS_API_KEY", "").strip()
+    api_key = (
+        os.environ.get("PROPLINE_API_KEY", "").strip()
+        or os.environ.get("ODDS_API_KEY", "").strip()
+    )
     cache = _cargar_json(CACHE_PROPS_PATH, {})
     if not api_key:
         return (
@@ -258,7 +269,7 @@ def _obtener_momios_reales() -> tuple[dict, dict]:
         )
 
     ahora_ts = time.time()
-    if cache.get("_ts") and (ahora_ts - cache["_ts"]) < 1800 and cache.get("props"):
+    if cache.get("_ts") and (ahora_ts - cache["_ts"]) < 1500 and (cache.get("props") or cache.get("juegos")):
         return cache.get("props", {}), cache.get("juegos", {})
 
     props_map = {}
@@ -283,26 +294,68 @@ def _obtener_momios_reales() -> tuple[dict, dict]:
     }
 
     for _, (skey, markets_str) in sport_keys.items():
-        eventos = _get_json(f"https://api.the-odds-api.com/v4/sports/{skey}/events?apiKey={api_key}")
-        if not isinstance(eventos, list):
+        # 1. Momios principales de cada partido (Moneyline, Spread, Total)
+        odds_juegos = _get_json(
+            f"https://api.the-odds-api.com/v4/sports/{skey}/odds"
+            f"?apiKey={api_key}&regions=us&markets=h2h,spreads,totals&oddsFormat=american"
+        )
+        if not isinstance(odds_juegos, list):
             continue
-        for ev in eventos[:8]:
+
+        for ev in odds_juegos[:12]:
             eid = ev.get("id")
-            if not eid:
+            home_n = _norm_name(ev.get("home_team", ""))
+            away_n = _norm_name(ev.get("away_team", ""))
+            if not eid or not home_n or not away_n:
                 continue
+
+            j_entry = {
+                "ml_loc": "",
+                "ml_vis": "",
+                "spread_loc_num": None,
+                "linea_total": None,
+                "over_odds": "",
+                "under_odds": "",
+            }
+            for bk in ev.get("bookmakers", [])[:2]:
+                for mkt in bk.get("markets", []):
+                    mkey = mkt.get("key")
+                    for out in mkt.get("outcomes", []):
+                        oname = _norm_name(out.get("name", ""))
+                        price = out.get("price")
+                        point = out.get("point")
+                        if mkey == "h2h":
+                            if oname == home_n and not j_entry["ml_loc"]:
+                                j_entry["ml_loc"] = _fmt_ml(price)
+                            elif oname == away_n and not j_entry["ml_vis"]:
+                                j_entry["ml_vis"] = _fmt_ml(price)
+                        elif mkey == "spreads" and oname == home_n and point is not None and j_entry["spread_loc_num"] is None:
+                            j_entry["spread_loc_num"] = float(point)
+                        elif mkey == "totals":
+                            if oname == "over" and point is not None and j_entry["linea_total"] is None:
+                                j_entry["linea_total"] = float(point)
+                                j_entry["over_odds"] = _fmt_ml(price)
+                            elif oname == "under" and not j_entry["under_odds"]:
+                                j_entry["under_odds"] = _fmt_ml(price)
+
+            juegos_map[f"{away_n}|{home_n}"] = j_entry
+
+            # 2. Momios de Player Props del partido
             pdata = _get_json(
                 f"https://api.the-odds-api.com/v4/sports/{skey}/events/{eid}/odds"
                 f"?apiKey={api_key}&regions=us&markets={markets_str}&oddsFormat=american"
             )
-            time.sleep(0.25)
+            time.sleep(0.2)
+            if not isinstance(pdata, dict):
+                continue
             for bk in pdata.get("bookmakers", [])[:2]:
-                bk_title = bk.get("title", "The Odds API")
+                bk_title = bk.get("title", "Sportsbook US")
                 for mkt in bk.get("markets", []):
                     slug = market_alias.get(mkt.get("key"))
                     if not slug:
                         continue
                     for out in mkt.get("outcomes", []):
-                        jug = (out.get("description") or "").lower().strip()
+                        jug = _norm_name(out.get("description", ""))
                         lado = (out.get("name") or "").lower()
                         punto = out.get("point")
                         precio = out.get("price", -110)
@@ -319,7 +372,7 @@ def _obtener_momios_reales() -> tuple[dict, dict]:
                         elif lado == "under":
                             entry["momio_under"] = int(precio)
 
-    if props_map:
+    if props_map or juegos_map:
         _guardar_json(CACHE_PROPS_PATH, {"_ts": ahora_ts, "props": props_map, "juegos": juegos_map})
         return props_map, juegos_map
     return (
@@ -331,7 +384,7 @@ def _obtener_momios_reales() -> tuple[dict, dict]:
 def ejecutar_actualizacion() -> None:
     ayer, hoy, manana, actualizado_mst = _fechas_hermosillo()
     cache_logs = _cargar_json(CACHE_LOGS_PATH, {})
-    lineas_props, _ = _obtener_momios_reales()
+    lineas_props, juegos_odds_map = _obtener_momios_reales()
 
     partidos_todos = []
     eventos_boxscore_descargados = set()
@@ -341,6 +394,8 @@ def ejecutar_actualizacion() -> None:
 
         for fecha_q in (hoy, manana):
             sb = _get_json(f"https://site.api.espn.com/apis/site/v2/sports/{sport}/{liga_espn}/scoreboard?dates={fecha_q}")
+            if not isinstance(sb, dict):
+                continue
 
             for ev in sb.get("events", []):
                 eid = str(ev.get("id", ""))
@@ -366,10 +421,17 @@ def ejecutar_actualizacion() -> None:
                 home_c = next((c for c in competitors if c.get("homeAway") == "home"), competitors[0])
                 away_c = next((c for c in competitors if c.get("homeAway") == "away"), competitors[1])
 
+                home_abbr = home_c.get("team", {}).get("abbreviation", "LOC").upper()
+                away_abbr = away_c.get("team", {}).get("abbreviation", "VIS").upper()
+                home_disp = home_c.get("team", {}).get("displayName", home_abbr)
+                away_disp = away_c.get("team", {}).get("displayName", away_abbr)
+
                 venue = comp.get("venue", {})
                 sede_str = f"{venue.get('fullName', 'Arena Oficial')}, {venue.get('address', {}).get('city', '')}".strip(", ")
 
                 summary = _get_json(f"https://site.api.espn.com/apis/site/v2/sports/{sport}/{liga_espn}/summary?event={eid}")
+                if not isinstance(summary, dict):
+                    summary = {}
                 time.sleep(0.15)
 
                 pickcenter = summary.get("pickcenter", [])
@@ -381,6 +443,29 @@ def ejecutar_actualizacion() -> None:
                 ml_vis = _fmt_ml(odds_source.get("awayTeamOdds", {}).get("moneyLine"))
                 over_odds = _fmt_ml(odds_source.get("overOdds"))
                 under_odds = _fmt_ml(odds_source.get("underOdds"))
+
+                # Completar/actualizar momios del partido desde PROPLINE_API_KEY
+                j_api = juegos_odds_map.get(f"{_norm_name(away_disp)}|{_norm_name(home_disp)}", {})
+                if j_api:
+                    if j_api.get("ml_loc"):
+                        ml_loc = j_api["ml_loc"]
+                    if j_api.get("ml_vis"):
+                        ml_vis = j_api["ml_vis"]
+                    if j_api.get("linea_total") is not None:
+                        linea_total = j_api["linea_total"]
+                    if j_api.get("over_odds"):
+                        over_odds = j_api["over_odds"]
+                    if j_api.get("under_odds"):
+                        under_odds = j_api["under_odds"]
+                    if j_api.get("spread_loc_num") is not None:
+                        sp_n = float(j_api["spread_loc_num"])
+                        spread_loc_num = sp_n
+                        if sp_n < 0:
+                            spread_txt = f"{home_abbr} {sp_n}"
+                        elif sp_n > 0:
+                            spread_txt = f"{away_abbr} -{sp_n}"
+                        else:
+                            spread_txt = "PK (0)"
 
                 predictor = summary.get("predictor", {})
                 bpi_loc = predictor.get("homeTeam", {}).get("gameProjection")
@@ -452,6 +537,8 @@ def ejecutar_actualizacion() -> None:
                                 past_sum.get("header", {})
                                 .get("competitions", [{}])[0]
                                 .get("date", hoy)
+                                if isinstance(past_sum, dict)
+                                else hoy
                             )
                             _extraer_boxscore_a_cache(
                                 past_sum, league, past_date, cache_logs, eventos_boxscore_descargados
@@ -514,7 +601,7 @@ def ejecutar_actualizacion() -> None:
 
     salida_final = {
         "actualizado_mst": actualizado_mst,
-        "fuentes": "ESPN Official API (Scoreboard, Summary, Boxscores, Injuries) + The Odds API (si configurada)",
+        "fuentes": "ESPN Official API + PROPLINE_API_KEY (Cuotas y Player Props en vivo)",
         "banca_referencia": {
             "unidades_totales": 100,
             "metodo_staking": "Kelly Fraccionado (1/4 Kelly, tope 2.5u-3.0u por jugada)",
@@ -536,7 +623,7 @@ def ejecutar_actualizacion() -> None:
 
     _guardar_json("data.json", salida_final)
     _guardar_json(os.path.join("sitio", "data.json"), salida_final)
-    print(f"PropLab actualizado: {len(partidos_todos)} partidos, {len(fichas_jugadores)} jugadores.")
+    print(f"PropLab actualizado: {len(partidos_todos)} partidos, {len(fichas_jugadores)} jugadores, {len(lineas_props)} props con momio.")
 
 
 if __name__ == "__main__":
