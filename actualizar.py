@@ -1,447 +1,398 @@
-"""Descarga estadisticas reales de NBA, NHL y NFL (solo stats/calendario, CERO momios de ESPN)
-para partidos de HOY hasta 2 DIAS SIGUIENTES en hora de Hermosillo, Sonora (MST, UTC-7)
-y construye sitio/data.json."""
 import json
-import math
 import os
 import time
-import urllib.parse
+import urllib.error
 import urllib.request
-import datetime as dt
+from datetime import datetime, timedelta, timezone
 
-ZONA = dt.timezone(dt.timedelta(hours=-7))  # Hermosillo, Sonora (MST fijo)
-AHORA = dt.datetime.now(ZONA)
-HOY = AHORA.date()
-DIAS_ADELANTE = 2  # Hoy + hasta 2 dias siguientes (3 dias en total)
+from motor_simulacion import simular_y_analizar_partido
+from picks import procesar_jugadores_y_picks
 
-SDV = "https://github.com/sportsdataverse/sportsdataverse-data/releases/download"
-NFLV = "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_{}.csv"
-NFL_JUEGOS = "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv"
-NHL_SKATER = "https://api.nhle.com/stats/rest/en/skater/summary"
-NHL_GOALIE = "https://api.nhle.com/stats/rest/en/goalie/summary"
-ESPN_SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/{}/scoreboard?dates={}&limit=200"
+TZ_HERMOSILLO = timezone(timedelta(hours=-7))
 
-NBA_TEMP = HOY.year + 1 if HOY.month >= 9 else HOY.year
-NFL_TEMP = HOY.year if HOY.month >= 8 else HOY.year - 1
-NHL_TEMP = HOY.year if HOY.month >= 9 else HOY.year - 1
-
-NORM_TEAM = {
-    # NBA
-    "GS": "GSW", "SA": "SAS", "NO": "NOP", "NY": "NYK", "UTAH": "UTA", "WSH": "WAS", "PHO": "PHX",
-    # NHL
-    "TB": "TBL", "NJ": "NJD", "LA": "LAK", "SJ": "SJS", "MON": "MTL", "WAS": "WSH",
-    # NFL
-    "JAC": "JAX", "WSH": "WAS", "LA": "LAR"
+LIGAS = {
+    "nba": ("basketball", "nba"),
+    "nhl": ("hockey", "nhl"),
+    "nfl": ("football", "nfl"),
 }
 
-
-def norm_eq(ab, liga=""):
-    if not ab:
-        return ""
-    ab = str(ab).strip().upper()
-    if liga == "NHL" and ab == "WAS":
-        return "WSH"
-    if liga == "NFL" and ab == "LA":
-        return "LAR"
-    return NORM_TEAM.get(ab, ab)
+CACHE_LOGS_PATH = os.path.join("sitio", ".cache_espn_logs.json")
+CACHE_PROPS_PATH = os.path.join("sitio", ".cache_props_us.json")
 
 
-def num(x):
+def _get_json(url: str, timeout: int = 12) -> dict:
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": "Mozilla/5.0 (PropLab Analytics; +https://github.com)"},
+    )
     try:
-        v = float(x)
-        return 0 if math.isnan(v) else int(round(v))
-    except (TypeError, ValueError):
-        return 0
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except Exception:
+        return {}
 
 
-def flt(x, dec=1):
+def _cargar_json(path: str, default):
+    if os.path.exists(path):
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            return default
+    return default
+
+
+def _guardar_json(path: str, data) -> None:
+    carpeta = os.path.dirname(path)
+    if carpeta:
+        os.makedirs(carpeta, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
+
+def _fechas_hermosillo() -> tuple:
+    ahora = datetime.now(TZ_HERMOSILLO)
+    ayer = (ahora - timedelta(days=1)).strftime("%Y%m%d")
+    hoy = ahora.strftime("%Y%m%d")
+    manana = (ahora + timedelta(days=1)).strftime("%Y%m%d")
+    return ayer, hoy, manana, ahora.strftime("%Y-%m-%d %H:%M MST")
+
+
+def _equipos_que_jugaron_ayer(sport: str, league: str, fecha_ayer: str) -> set:
+    url = f"https://site.api.espn.com/apis/site/v2/sports/{sport}/{league}/scoreboard?dates={fecha_ayer}"
+    data = _get_json(url)
+    equipos = set()
+    for ev in data.get("events", []):
+        for comp in ev.get("competitions", []):
+            for c in comp.get("competitors", []):
+                abbr = c.get("team", {}).get("abbreviation", "").upper()
+                if abbr:
+                    equipos.add(abbr)
+    return equipos
+
+
+def _obtener_lesionados_equipo(sport: str, league: str, team_id: str) -> tuple:
+    url = f"https://site.api.espn.com/apis/site/v2/sports/{sport}/{league}/teams/{team_id}/injuries"
+    data = _get_json(url)
+    outs = []
+    gtds = []
+    for item in data.get("injuries", []):
+        nombre = item.get("athlete", {}).get("displayName", "")
+        status = (item.get("status") or "").upper()
+        if not nombre:
+            continue
+        if any(k in status for k in ("OUT", "DOUBTFUL", "IR", "SUSP")):
+            outs.append(nombre)
+        elif any(k in status for k in ("QUESTIONABLE", "DAY-TO-DAY", "GTD")):
+            gtds.append(nombre)
+    return outs, gtds
+
+
+def _obtener_roster_equipo(sport: str, league: str, team_id: str) -> list:
+    url = f"https://site.api.espn.com/apis/site/v2/sports/{sport}/{league}/teams/{team_id}/roster"
+    data = _get_json(url)
+    atletas = []
+    # NBA/NHL devuelven athletes directamente; NFL agrupa por offense/defense
+    raw_list = data.get("athletes", [])
+    for entry in raw_list:
+        if "items" in entry:
+            for item in entry.get("items", []):
+                atletas.append(item)
+        else:
+            atletas.append(entry)
+    return atletas
+
+
+def _parsear_valor_gamelog(col_name: str, val_raw: str) -> float:
+    val_str = str(val_raw or "0").strip()
+    if "-" in val_str and not val_str.startswith("-"):
+        # Ej. "3-7" en triples -> tomar encestados (3)
+        val_str = val_str.split("-")[0]
     try:
-        v = float(x)
-        return 0.0 if math.isnan(v) else round(v, dec)
-    except (TypeError, ValueError):
+        return float(val_str)
+    except ValueError:
         return 0.0
 
 
-def bajar_json(url, intentos=3):
-    for i in range(intentos):
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": "PropLab/3.0"})
-            with urllib.request.urlopen(req, timeout=35) as r:
-                return json.load(r)
-        except Exception:
-            if i == intentos - 1:
-                raise
-            time.sleep(1.5 * (i + 1))
+def _actualizar_gamelog_jugador(
+    sport: str,
+    league: str,
+    athlete_id: str,
+    nombre: str,
+    posicion: str,
+    equipo_abbr: str,
+    cache_logs: dict,
+) -> None:
+    hoy_iso = datetime.now(TZ_HERMOSILLO).strftime("%Y-%m-%d")
+    existente = cache_logs.get(str(athlete_id), {})
+    if existente.get("updated_date") == hoy_iso and len(existente.get("logs", [])) >= 5:
+        return
 
+    url = f"https://site.web.api.espn.com/apis/common/v3/sports/{sport}/{league}/athletes/{athlete_id}/gamelog"
+    data = _get_json(url)
+    time.sleep(0.18)
 
-def calendario_espn(ruta, liga):
-    """Obtiene SOLO fechas, horarios (Hermosillo MST) y cruces de HOY hasta +2 dias (sin momios)."""
-    prox = {}
-    for delta in range(DIAS_ADELANTE + 1):
-        d = HOY + dt.timedelta(days=delta)
-        try:
-            data = bajar_json(ESPN_SCOREBOARD.format(ruta, d.strftime("%Y%m%d")))
-        except Exception as ex:
-            print(f"Aviso calendario {liga} {d}: {ex}")
-            continue
-        for ev in data.get("events", []):
-            estado = ev.get("status", {}).get("type", {}).get("state", "")
-            if estado == "post":
-                continue
-            inicio = dt.datetime.fromisoformat(ev["date"].replace("Z", "+00:00")).astimezone(ZONA)
-            if not (HOY <= inicio.date() <= HOY + dt.timedelta(days=DIAS_ADELANTE)):
-                continue
-            comp = ev["competitions"][0]
-            lados = {c["homeAway"]: c for c in comp.get("competitors", [])}
-            if set(lados) != {"home", "away"}:
-                continue
-            h = norm_eq(lados["home"]["team"].get("abbreviation"), liga)
-            v = norm_eq(lados["away"]["team"].get("abbreviation"), liga)
-            t_str = inicio.strftime("%d/%m %H:%M")
-            iso_str = inicio.isoformat()
-            day_offset = (inicio.date() - HOY).days
-            prox.setdefault(h, {"opp": v, "home": True, "time": t_str, "iso": iso_str, "day_offset": day_offset})
-            prox.setdefault(v, {"opp": h, "home": False, "time": t_str, "iso": iso_str, "day_offset": day_offset})
-    return prox
+    names = [n.upper() for n in data.get("names", [])]
+    events_meta = data.get("events", {})
+    if not names or not events_meta:
+        return
 
+    logs_nuevos = []
+    for st in data.get("seasonTypes", []):
+        for cat in st.get("categories", []):
+            cat_name = (cat.get("name") or "").lower()
+            for ev in cat.get("events", []):
+                eid = str(ev.get("eventId", ""))
+                meta = events_meta.get(eid, {})
+                raw_stats = ev.get("stats", [])
+                if not eid or not raw_stats:
+                    continue
 
-def calcular_racha(valores, linea, lado="over"):
-    racha = 0
-    for v in valores:
-        ok = v > linea if lado == "over" else v < linea
-        if ok:
-            racha += 1
-        else:
-            break
-    return racha
+                stats_dict = {}
+                for idx, cname in enumerate(names):
+                    if idx >= len(raw_stats):
+                        break
+                    val_txt = str(raw_stats[idx])
+                    if cname in ("MIN", "TOI"):
+                        stats_dict[cname] = val_txt
+                    else:
+                        num = _parsear_valor_gamelog(cname, val_txt)
+                        if league == "nfl" and cname == "YDS":
+                            if "pass" in cat_name:
+                                stats_dict["PASS_YDS"] = num
+                            elif "rush" in cat_name:
+                                stats_dict["RUSH_YDS"] = num
+                            elif "receiv" in cat_name:
+                                stats_dict["REC_YDS"] = num
+                        else:
+                            stats_dict[cname] = num
 
-
-def impacto_companeros(df, actual, u, mercados):
-    """Analiza el rendimiento del jugador CON vs SIN sus 6 companeros de mayor participacion."""
-    try:
-        eq = df[(df["team"] == u["team"]) & df["cur"] & (df["pid"] != u["pid"])]
-        act_eq = actual[actual["team"] == u["team"]]
-        if len(act_eq) < 5 or eq.empty:
-            return []
-        t = eq.groupby("pid").agg(
-            nombre=("name", "first"),
-            mi=("min", "mean"),
-            vo=("vol", "mean"),
-            n=("date", "count"),
-        )
-        t = t[t["n"] >= 4].assign(k=lambda x: x["mi"] if x["mi"].max() > 0 else x["vo"]).nlargest(6, "k")
-        res = []
-        for pid, r in t.iterrows():
-            fechas_con = set(eq[eq["pid"] == pid]["date"])
-            con = act_eq[act_eq["date"].isin(fechas_con)]
-            sin = act_eq[~act_eq["date"].isin(fechas_con)]
-            if len(con) >= 3 and len(sin) >= 2:
-                diffs = {}
-                for m in mercados:
-                    c_mean = float(con[m].mean())
-                    s_mean = float(sin[m].mean())
-                    diffs[m] = [round(c_mean, 1), round(s_mean, 1)]
-                res.append({
-                    "name": str(r["nombre"]),
-                    "with_games": int(len(con)),
-                    "without_games": int(len(sin)),
-                    "n": int(len(sin)),
-                    "status": "",
-                    "out": False,
-                    "d": diffs,
+                logs_nuevos.append({
+                    "event_id": eid,
+                    "fecha": (meta.get("gameDate") or "")[:10],
+                    "rival": meta.get("opponent", {}).get("abbreviation", "RIV"),
+                    "local": meta.get("atVs", "vs") == "vs",
+                    "stats": stats_dict,
                 })
-        return res
-    except Exception:
-        return []
+
+    if logs_nuevos:
+        # Eliminar duplicados por event_id
+        unicos = {}
+        for lg in logs_nuevos:
+            if lg["event_id"] not in unicos:
+                unicos[lg["event_id"]] = lg
+            else:
+                unicos[lg["event_id"]]["stats"].update(lg["stats"])
+
+        lista_ordenada = sorted(unicos.values(), key=lambda x: x["fecha"], reverse=True)
+        cache_logs[str(athlete_id)] = {
+            "nombre": nombre,
+            "posicion": posicion,
+            "equipo": equipo_abbr,
+            "deporte": league,
+            "updated_date": hoy_iso,
+            "logs": lista_ordenada[:35],
+        }
 
 
-def armar_jugadores(df, mercados, proximos, filtro_fn):
-    if df.empty or not proximos:
-        return []
-    df = df.sort_values("date", ascending=False)
-    cur_df = df[df["cur"]]
-    # Defensa vs Posicion (DvP) en temporada actual
-    juego = cur_df.groupby(["opp", "pos", "date"])[mercados].sum()
-    permitido = juego.groupby(level=["opp", "pos"]).mean()
-    promedio = permitido.groupby(level="pos").mean()
-    ranking = permitido.groupby(level="pos").rank(method="first")
-    equipos_cnt = permitido.groupby(level="pos").size()
+def _obtener_momios_reales_opcional() -> dict:
+    """Si existe ODDS_API_KEY en entorno, descarga líneas reales; si no, usa caché o vacío."""
+    api_key = os.environ.get("ODDS_API_KEY", "").strip()
+    cache = _cargar_json(CACHE_PROPS_PATH, {})
+    if not api_key:
+        return cache if isinstance(cache, dict) else {}
 
-    jugadores = []
-    for pid, g in df.groupby("pid", sort=False):
-        u = g.iloc[0]
-        actual = g[g["cur"]]
-        eq = u["team"]
-        if len(actual) < 3 or eq not in proximos or not filtro_fn(u["pos"], actual):
+    # Refrescar cada 30 min máximo para cuidar cuota
+    ahora_ts = time.time()
+    if cache.get("_ts") and (ahora_ts - cache["_ts"]) < 1800 and cache.get("props"):
+        return cache["props"]
+
+    props_map = {}
+    sport_keys = {
+        "nba": ("basketball_nba", "player_points,player_rebounds,player_assists,player_points_rebounds_assists,player_threes"),
+        "nhl": ("icehockey_nhl", "player_shots_on_goal,player_points,player_goals,player_assists"),
+        "nfl": ("americanfootball_nfl", "player_pass_yds,player_rush_yds,player_reception_yds,player_receptions"),
+    }
+    market_alias = {
+        "player_points": "puntos",
+        "player_rebounds": "rebotes",
+        "player_assists": "asistencias",
+        "player_points_rebounds_assists": "pra",
+        "player_threes": "triples",
+        "player_shots_on_goal": "tiros",
+        "player_goals": "goles",
+        "player_pass_yds": "yardas_pase",
+        "player_rush_yds": "yardas_tierra",
+        "player_reception_yds": "yardas_rec",
+        "player_receptions": "recepciones",
+    }
+
+    for _, (skey, markets_str) in sport_keys.items():
+        ev_url = f"https://api.the-odds-api.com/v4/sports/{skey}/events?apiKey={api_key}"
+        eventos = _get_json(ev_url)
+        if not isinstance(eventos, list):
             continue
-        sig = proximos[eq]
-        rival, pos = sig["opp"], u["pos"]
-        log = pd.concat([g.head(max(40, len(actual))), g[g["opp"] == rival].head(10)])
-        log = log.drop_duplicates("date").sort_values("date", ascending=False)
-
-        props, dvp = [], {}
-        for m in mercados:
-            s_l10 = actual[m].head(10)
-            s_cur = actual[m]
-            media = (float(s_l10.mean()) * 0.6 + float(s_cur.mean()) * 0.4)
-            min_umbral = 0.25 if m in ("td", "tpm", "g", "stl", "blk", "pass_td") else 1.5
-            if media < min_umbral:
+        for ev in eventos[:8]:
+            eid = ev.get("id")
+            if not eid:
                 continue
-            ref_line = max(0.5, math.floor(media) + 0.5)
-            std_val = round(float(s_cur.std(ddof=0)) if len(s_cur) > 1 else max(0.5, media * 0.35), 2)
-            vals_recientes = [float(x) for x in s_cur.tolist()]
-            props.append({
-                "m": m,
-                "line": ref_line,
-                "ref_line": ref_line,
-                "over": None,
-                "under": None,
-                "has_real_odds": False,
-                "std": std_val,
-                "streak_over": calcular_racha(vals_recientes, ref_line, "over"),
-                "streak_under": calcular_racha(vals_recientes, ref_line, "under"),
-            })
-            if (rival, pos) in permitido.index and promedio.loc[pos, m] > 0:
-                dvp[m] = {
-                    "rank": int(ranking.loc[(rival, pos), m]),
-                    "of": int(equipos_cnt[pos]),
-                    "allowed": round(float(permitido.loc[(rival, pos), m]), 1),
-                    "avg": round(float(promedio.loc[pos, m]), 1),
-                }
-        if not props:
-            continue
-        cols = ["date", "opp", "home", "cur", "min", "vol"] + mercados
-        jugadores.append({
-            "id": str(pid),
-            "name": str(u["name"]),
-            "pos": str(pos),
-            "team": eq,
-            "opp": rival,
-            "home": bool(sig["home"]),
-            "time": sig["time"],
-            "iso": sig.get("iso", ""),
-            "day_offset": int(sig.get("day_offset", 0)),
-            "inj": "",
-            "inj_detail": "",
-            "props": props,
-            "dvp": dvp,
-            "log": log[cols].to_dict("records"),
-            "imp": impacto_companeros(df, actual, u, mercados),
-        })
-    return jugadores
-
-
-def nba():
-    prox = calendario_espn("basketball/nba", "NBA")
-    if not prox:
-        return []
-    filas = []
-    for anio in (NBA_TEMP - 1, NBA_TEMP):
-        try:
-            d = pd.read_parquet(f"{SDV}/espn_nba_player_boxscores/player_box_{anio}.parquet")
-        except Exception as ex:
-            print(f"Aviso parquet NBA {anio}: {ex}")
-            continue
-        d = d[d["season_type"].isin([2, 3]) & d["minutes"].notna() & (d["minutes"].astype(float) > 0)]
-        for r in d.to_dict("records"):
-            p, rb, a = num(r["points"]), num(r["rebounds"]), num(r["assists"])
-            st, bk = num(r.get("steals")), num(r.get("blocks"))
-            filas.append({
-                "pid": num(r["athlete_id"]),
-                "name": r["athlete_display_name"],
-                "pos": r.get("athlete_position_abbreviation") or "G-F",
-                "team": norm_eq(r["team_abbreviation"], "NBA"),
-                "opp": norm_eq(r["opponent_team_abbreviation"], "NBA"),
-                "home": r["home_away"] == "home",
-                "date": str(r["game_date"])[:10],
-                "cur": anio == NBA_TEMP,
-                "min": num(r["minutes"]),
-                "vol": num(r["field_goals_attempted"]),
-                "pts": p,
-                "reb": rb,
-                "ast": a,
-                "tpm": num(r["three_point_field_goals_made"]),
-                "pra": p + rb + a,
-                "pr": p + rb,
-                "pa": p + a,
-                "ra": rb + a,
-                "stl": st,
-                "blk": bk,
-            })
-    mercados = ["pts", "reb", "ast", "tpm", "pra", "pr", "pa", "ra", "stl", "blk"]
-    return armar_jugadores(pd.DataFrame(filas), mercados, prox, lambda pos, g: g["min"].head(10).mean() >= 16)
-
-
-def nfl():
-    prox = calendario_espn("football/nfl", "NFL")
-    if not prox:
-        return []
-    juegos = pd.read_csv(NFL_JUEGOS)
-    fechas = {}
-    for r in juegos[juegos["season"] >= NFL_TEMP - 1].to_dict("records"):
-        for eq in (r["home_team"], r["away_team"]):
-            fechas[(r["season"], r["week"], norm_eq(eq, "NFL"))] = (r["gameday"], eq == r["home_team"])
-    filas = []
-    for anio in (NFL_TEMP - 1, NFL_TEMP):
-        try:
-            d = pd.read_csv(NFLV.format(anio), low_memory=False)
-        except Exception as ex:
-            print(f"Aviso nflverse {anio}: {ex}")
-            continue
-        d = d[d["position"].isin(["QB", "RB", "WR", "TE"])]
-        for r in d.to_dict("records"):
-            eq = norm_eq(r["team"], "NFL")
-            info = fechas.get((anio, r["week"], eq))
-            if not info:
-                continue
-            pos = r["position"]
-            att = num(r.get("attempts"))
-            car = num(r.get("carries"))
-            tgt = num(r.get("targets"))
-            vol = att if pos == "QB" else car + tgt
-            rush_y = num(r.get("rushing_yards"))
-            rec_y = num(r.get("receiving_yards"))
-            td = num(r.get("rushing_tds")) + num(r.get("receiving_tds")) + (num(r.get("passing_tds")) if pos == "QB" else 0)
-            filas.append({
-                "pid": r["player_id"],
-                "name": r["player_display_name"],
-                "pos": pos,
-                "team": eq,
-                "opp": norm_eq(r["opponent_team"], "NFL"),
-                "home": info[1],
-                "date": info[0],
-                "cur": anio == NFL_TEMP,
-                "min": 0,
-                "vol": vol,
-                "pass": num(r.get("passing_yards")),
-                "comp": num(r.get("completions")),
-                "pass_td": num(r.get("passing_tds")),
-                "rush": rush_y,
-                "carries": car,
-                "rec_yds": rec_y,
-                "rec": num(r.get("receptions")),
-                "rush_rec": rush_y + rec_y,
-                "td": td,
-            })
-    mercados = ["pass", "comp", "pass_td", "rush", "carries", "rec_yds", "rec", "rush_rec", "td"]
-    return armar_jugadores(pd.DataFrame(filas), mercados, prox, lambda pos, g: g["vol"].head(5).mean() >= (14 if pos == "QB" else 3.5))
-
-
-def nhl():
-    prox = calendario_espn("hockey/nhl", "NHL")
-    if not prox:
-        return []
-    filas = []
-    for anio in (NHL_TEMP - 1, NHL_TEMP):
-        for mes in (10, 11, 12, 1, 2, 3, 4, 5, 6):
-            a = anio if mes >= 10 else anio + 1
-            desde = dt.date(a, mes, 1)
-            if desde > HOY:
-                continue
-            hasta = (desde + dt.timedelta(days=32)).replace(day=1)
-            filtro = f'seasonId={anio}{anio + 1} and gameTypeId=2 and gameDate>="{desde}" and gameDate<"{hasta}"'
-            n = 0
-            while True:
-                q = urllib.parse.urlencode({
-                    "isGame": "true",
-                    "isAggregate": "false",
-                    "start": n,
-                    "limit": 100,
-                    "sort": '[{"property":"gameId"},{"property":"playerId"}]',
-                    "cayenneExp": filtro,
-                })
-                try:
-                    r = bajar_json(f"{NHL_SKATER}?{q}")
-                except Exception:
-                    break
-                batch = r.get("data", [])
-                for x in batch:
-                    pos = "D" if x.get("positionCode") == "D" else "F"
-                    filas.append({
-                        "pid": x["playerId"],
-                        "name": x["skaterFullName"],
-                        "pos": pos,
-                        "team": norm_eq(x["teamAbbrev"], "NHL"),
-                        "opp": norm_eq(x["opponentTeamAbbrev"], "NHL"),
-                        "home": x.get("homeRoad") == "H",
-                        "date": str(x["gameDate"])[:10],
-                        "cur": anio == NHL_TEMP,
-                        "min": round((x.get("timeOnIcePerGame") or 0) / 60),
-                        "vol": num(x.get("shots")),
-                        "g": num(x.get("goals")),
-                        "as": num(x.get("assists")),
-                        "pt": num(x.get("points")),
-                        "sog": num(x.get("shots")),
-                        "ppp": num(x.get("ppPoints")),
-                        "sv": 0,
-                    })
-                n += len(batch)
-                if not batch or n >= r.get("total", 0):
-                    break
-            # Porteros (Saves)
-            n_g = 0
-            while True:
-                qg = urllib.parse.urlencode({
-                    "isGame": "true",
-                    "isAggregate": "false",
-                    "start": n_g,
-                    "limit": 100,
-                    "sort": '[{"property":"gameId"},{"property":"playerId"}]',
-                    "cayenneExp": filtro,
-                })
-                try:
-                    rg = bajar_json(f"{NHL_GOALIE}?{qg}")
-                except Exception:
-                    break
-                batch_g = rg.get("data", [])
-                for x in batch_g:
-                    if (x.get("timeOnIce") or 0) < 1800:
+            p_url = (
+                f"https://api.the-odds-api.com/v4/sports/{skey}/events/{eid}/odds"
+                f"?apiKey={api_key}&regions=us&markets={markets_str}&oddsFormat=american"
+            )
+            pdata = _get_json(p_url)
+            time.sleep(0.35)
+            for bk in pdata.get("bookmakers", [])[:2]:
+                for mkt in bk.get("markets", []):
+                    slug = market_alias.get(mkt.get("key"))
+                    if not slug:
                         continue
-                    filas.append({
-                        "pid": x["playerId"],
-                        "name": x["goalieFullName"],
-                        "pos": "G",
-                        "team": norm_eq(x["teamAbbrev"], "NHL"),
-                        "opp": norm_eq(x["opponentTeamAbbrev"], "NHL"),
-                        "home": x.get("homeRoad") == "H",
-                        "date": str(x["gameDate"])[:10],
-                        "cur": anio == NHL_TEMP,
-                        "min": round((x.get("timeOnIce") or 0) / 60),
-                        "vol": num(x.get("shotsAgainst")),
-                        "g": 0,
-                        "as": 0,
-                        "pt": 0,
-                        "sog": 0,
-                        "ppp": 0,
-                        "sv": num(x.get("saves")),
-                    })
-                n_g += len(batch_g)
-                if not batch_g or n_g >= rg.get("total", 0):
-                    break
-    mercados = ["g", "as", "pt", "sog", "ppp", "sv"]
-    return armar_jugadores(pd.DataFrame(filas), mercados, prox, lambda pos, g: g["min"].head(10).mean() >= 11)
+                    for out in mkt.get("outcomes", []):
+                        jug = (out.get("description") or "").lower().strip()
+                        lado = (out.get("name") or "").lower()
+                        punto = out.get("point")
+                        precio = out.get("price", -110)
+                        if not jug or punto is None:
+                            continue
+                        clave = f"{jug}|{slug}"
+                        entry = props_map.setdefault(clave, {"linea": float(punto), "momio_over": -110, "momio_under": -110})
+                        if lado == "over":
+                            entry["linea"] = float(punto)
+                            entry["momio_over"] = int(precio)
+                        elif lado == "under":
+                            entry["momio_under"] = int(precio)
+
+    if props_map:
+        _guardar_json(CACHE_PROPS_PATH, {"_ts": ahora_ts, "props": props_map})
+        return props_map
+    return cache.get("props", {}) if isinstance(cache, dict) else {}
+
+
+def ejecutar_actualizacion() -> None:
+    ayer, hoy, manana, actualizado_mst = _fechas_hermosillo()
+    cache_logs = _cargar_json(CACHE_LOGS_PATH, {})
+    lineas_props = _obtener_momios_reales_opcional()
+
+    partidos_todos = []
+    equipos_procesados = set()
+
+    for league, (sport, liga_espn) in LIGAS.items():
+        equipos_ayer = _equipos_que_jugaron_ayer(sport, liga_espn, ayer)
+        eventos_vistos = set()
+
+        for fecha_q in (hoy, manana):
+            sb_url = f"https://site.api.espn.com/apis/site/v2/sports/{sport}/{liga_espn}/scoreboard?dates={fecha_q}"
+            sb = _get_json(sb_url)
+
+            for ev in sb.get("events", []):
+                eid = str(ev.get("id", ""))
+                if not eid or eid in eventos_vistos:
+                    continue
+
+                # Filtrar estrictamente al día de hoy en Hermosillo MST
+                fecha_utc_str = ev.get("date", "")
+                try:
+                    dt_utc = datetime.fromisoformat(fecha_utc_str.replace("Z", "+00:00"))
+                    dt_mst = dt_utc.astimezone(TZ_HERMOSILLO)
+                    if dt_mst.strftime("%Y%m%d") != hoy:
+                        continue
+                    hora_mst = dt_mst.strftime("%I:%M %p MST")
+                except Exception:
+                    hora_mst = "Hoy MST"
+
+                eventos_vistos.add(eid)
+                comp = (ev.get("competitions") or [{}])[0]
+                competitors = comp.get("competitors", [])
+                if len(competitors) < 2:
+                    continue
+
+                home_c = next((c for c in competitors if c.get("homeAway") == "home"), competitors[0])
+                away_c = next((c for c in competitors if c.get("homeAway") == "away"), competitors[1])
+
+                odds_list = comp.get("odds", [])
+                linea_total = None
+                spread_txt = ""
+                if odds_list:
+                    linea_total = odds_list[0].get("overUnder")
+                    spread_txt = odds_list[0].get("details", "")
+
+                info_lados = {}
+                for tag, cobj in (("local", home_c), ("visita", away_c)):
+                    t = cobj.get("team", {})
+                    tid = str(t.get("id", ""))
+                    abbr = t.get("abbreviation", "EQ").upper()
+                    nombre_eq = t.get("displayName", abbr)
+                    logo = t.get("logo", "")
+
+                    records = cobj.get("records", [])
+                    record_str = records[0].get("summary", "0-0") if records else "0-0"
+
+                    outs, gtds = _obtener_lesionados_equipo(sport, liga_espn, tid)
+
+                    # Descargar roster y game logs de rotación (top 13 jugadores)
+                    clave_eq_proc = f"{league}:{tid}"
+                    if tid and clave_eq_proc not in equipos_procesados:
+                        equipos_procesados.add(clave_eq_proc)
+                        roster = _obtener_roster_equipo(sport, liga_espn, tid)
+                        for atl in roster[:14]:
+                            aid = str(atl.get("id", ""))
+                            aname = atl.get("displayName", "")
+                            apos = atl.get("position", {}).get("abbreviation", "")
+                            if aid and aname:
+                                _actualizar_gamelog_jugador(
+                                    sport, liga_espn, aid, aname, apos, abbr, cache_logs
+                                )
+
+                    info_lados[tag] = {
+                        "id": tid,
+                        "abbr": abbr,
+                        "nombre": nombre_eq,
+                        "logo": logo,
+                        "record": record_str,
+                        "es_b2b": abbr in equipos_ayer,
+                        "lesionados_out": outs,
+                        "lesionados_gtd": gtds,
+                        "racha_l5": record_str,
+                        "win_pct_l5": 0.5,
+                    }
+
+                partido_obj = {
+                    "id": eid,
+                    "deporte": league,
+                    "hora_mst": hora_mst,
+                    "estado": ev.get("status", {}).get("type", {}).get("shortDetail", "Programado"),
+                    "spread_mercado": spread_txt,
+                    "linea_total": linea_total,
+                    "local": info_lados["local"],
+                    "visita": info_lados["visita"],
+                }
+                partido_obj["analisis"] = simular_y_analizar_partido(partido_obj)
+                partidos_todos.append(partido_obj)
+
+    _guardar_json(CACHE_LOGS_PATH, cache_logs)
+
+    fichas_jugadores, picks_categorizados = procesar_jugadores_y_picks(
+        cache_logs, partidos_todos, lineas_props
+    )
+
+    salida_final = {
+        "actualizado_mst": actualizado_mst,
+        "resumen": {
+            "total_partidos": len(partidos_todos),
+            "total_jugadores": len(fichas_jugadores),
+            "nba": sum(1 for p in partidos_todos if p["deporte"] == "nba"),
+            "nhl": sum(1 for p in partidos_todos if p["deporte"] == "nhl"),
+            "nfl": sum(1 for p in partidos_todos if p["deporte"] == "nfl"),
+        },
+        "partidos": partidos_todos,
+        "picks_categorizados": picks_categorizados,
+        "jugadores_fichas": fichas_jugadores,
+    }
+
+    _guardar_json("data.json", salida_final)
+    _guardar_json(os.path.join("sitio", "data.json"), salida_final)
+    print(f"PropLab actualizado: {len(partidos_todos)} partidos, {len(fichas_jugadores)} jugadores.")
 
 
 if __name__ == "__main__":
-    salida = {
-        "updated": AHORA.strftime("%Y-%m-%d %H:%M MST"),
-        "updated_date": HOY.isoformat(),
-        "window_days": DIAS_ADELANTE,
-        "days": [
-            {"offset": i, "date": (HOY + dt.timedelta(days=i)).isoformat(), "label": ["Hoy", "Mañana", "Pasado mañana"][i], "dm": (HOY + dt.timedelta(days=i)).strftime("%d/%m")}
-            for i in range(DIAS_ADELANTE + 1)
-        ],
-        "errors": [],
-    }
-    for liga, fn in (("NBA", nba), ("NHL", nhl), ("NFL", nfl)):
-        try:
-            salida[liga] = fn()
-            print(f"{liga}: {len(salida[liga])} jugadores activos en ventana de 3 dias")
-        except Exception as e:
-            salida[liga] = []
-            salida["errors"].append(f"{liga}: {e}")
-            print("ERROR", liga, repr(e))
-
-    os.makedirs("sitio", exist_ok=True)
-    with open("sitio/data.json", "w", encoding="utf-8") as f:
-        json.dump(salida, f, ensure_ascii=False, separators=(",", ":"))
+    ejecutar_actualizacion()
