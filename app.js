@@ -101,7 +101,7 @@ async function cargarDatos() {
   }
 
   document.getElementById("lbl-actualizado").textContent =
-    `Actualizado: ${APP_DATA.actualizado_mst || "Hoy"} · ${APP_DATA.partidos?.length || 0} partidos`;
+    `Actualizado: ${APP_DATA.actualizado_mst || "Hoy"} · ${APP_DATA.partidos?.length || 0} partidos · ${APP_DATA.jugadores_fichas?.length || 0} jugadores`;
 
   poblarSelectorEquipos();
   renderizarTodo();
@@ -141,19 +141,28 @@ function renderizarPartidos() {
   cont.innerHTML = lista
     .map((p) => {
       const a = p.analisis || {};
+      const sec = a.secciones_analisis || {};
       const vis = p.visita || {};
       const loc = p.local || {};
-      const factoresHtml = (a.factores_clave || []).map((f) => `<li>${f}</li>`).join("");
 
       const badges = [];
       if (vis.es_b2b) badges.push(`<span class="badge warn">${vis.abbr} B2B</span>`);
       if (loc.es_b2b) badges.push(`<span class="badge warn">${loc.abbr} B2B</span>`);
       if ((vis.lesionados_out || []).length) {
-        badges.push(`<span class="badge out">${vis.abbr} OUT: ${vis.lesionados_out.slice(0, 2).join(", ")}</span>`);
+        badges.push(`<span class="badge out">${vis.abbr} OUT: ${vis.lesionados_out.slice(0, 3).join(", ")}</span>`);
       }
       if ((loc.lesionados_out || []).length) {
-        badges.push(`<span class="badge out">${loc.abbr} OUT: ${loc.lesionados_out.slice(0, 2).join(", ")}</span>`);
+        badges.push(`<span class="badge out">${loc.abbr} OUT: ${loc.lesionados_out.slice(0, 3).join(", ")}</span>`);
       }
+
+      const tieneMomios = p.spread_mercado || p.linea_total || vis.moneyline || loc.moneyline;
+      const momiosHtml = tieneMomios
+        ? `<div class="odds-strip">
+            <div><span>Spread</span><strong>${p.spread_mercado || "N/D"}</strong></div>
+            <div><span>ML ${vis.abbr} / ${loc.abbr}</span><strong>${vis.moneyline || "-"} / ${loc.moneyline || "-"}</strong></div>
+            <div><span>Total O/U</span><strong>${p.linea_total ? `O/U ${p.linea_total}` : "N/D"}</strong></div>
+          </div>`
+        : "";
 
       return `
       <article class="match-card">
@@ -165,7 +174,7 @@ function renderizarPartidos() {
         <div class="match-scoreline">
           <div class="team-col">
             <strong>${vis.abbr}</strong>
-            <small>${vis.record || ""}</small>
+            <small>${vis.record || ""} (L5: ${vis.racha_l5 || "-"})</small>
             <span class="proj-num">${a.proy_visita ?? "-"}</span>
           </div>
           <div class="vs-col">
@@ -174,23 +183,39 @@ function renderizarPartidos() {
               <div style="width:${a.prob_visita || 50}%"></div>
             </div>
             <small>${a.prob_visita || 50}% — ${a.prob_local || 50}%</small>
+            ${a.pick_partido ? `<span class="pick-pill-mini">🎯 ${a.pick_partido}</span>` : ""}
           </div>
           <div class="team-col">
             <strong>${loc.abbr}</strong>
-            <small>${loc.record || ""}</small>
+            <small>${loc.record || ""} (L5: ${loc.racha_l5 || "-"})</small>
             <span class="proj-num">${a.proy_local ?? "-"}</span>
           </div>
         </div>
 
+        ${momiosHtml}
+
         ${badges.length ? `<div class="badges-row">${badges.join("")}</div>` : ""}
 
-        <ul class="factors-list">${factoresHtml}</ul>
+        <div class="analysis-essay">
+          <div class="essay-block">
+            <h4>📰 Panorama y Momento Actual</h4>
+            <p>${sec.contexto || ""}</p>
+          </div>
+          <div class="essay-block">
+            <h4>🏥 Bajas, Rotación y Desgaste</h4>
+            <p>${sec.rotacion || ""}</p>
+          </div>
+          <div class="essay-block">
+            <h4>⚙️ Clave Táctica y Mercado</h4>
+            <p>${sec.tactico || ""}</p>
+          </div>
+        </div>
 
         <div class="verdict-box">${a.veredicto_sincero || ""}</div>
 
         <div class="match-actions">
           <button class="btn-outline" data-eq1="${vis.abbr}" data-eq2="${loc.abbr}" onclick="filtrarJugadoresPorPartido(this.dataset.eq1, this.dataset.eq2)">
-            Ver jugadores de ${vis.abbr} vs ${loc.abbr} →
+            Ver jugadores y props de ${vis.abbr} vs ${loc.abbr} →
           </button>
         </div>
       </article>`;
@@ -241,13 +266,13 @@ function renderizarPicks() {
             <strong>${pk.jugador}</strong>
             <small>(${pk.equipo} vs ${pk.rival})</small>
           </div>
-          <span class="pick-badge ${esTrampa ? "bad" : "good"}">${pk.pick} ${pk.mercado}</span>
+          <span class="pick-badge ${esTrampa ? "bad" : "good"}">${pk.pick} ${pk.mercado} (${pk.momio || "-110"})</span>
         </div>
 
         <div class="pick-metrics">
           <div><span>Proyección</span><strong>${pk.proyeccion}</strong></div>
           <div><span>Prom. L10</span><strong>${pk.prom_l10}</strong></div>
-          <div><span>Hit Rate L10</span><strong>${pk.hit_rate_l10}%</strong></div>
+          <div><span>Hit Rate</span><strong>${pk.hit_rate_l10}%</strong></div>
           <div><span>Edge</span><strong>${pk.edge >= 0 ? "+" : ""}${pk.edge}%</strong></div>
         </div>
 
@@ -291,8 +316,8 @@ function pintarTarjetasJugadores(cont, lista) {
           ${tieneBaja ? `<span class="split-chip">⚡ Compañero OUT hoy — Ver split</span>` : ""}
         </div>
         <div class="pr-right">
-          <span>${m0.etiqueta || "Stat"}</span>
-          <strong>${m0.prom_temporada ?? "-"} <small>/ ${m0.linea ?? "-"}</small></strong>
+          <span>${m0.etiqueta || "Stat"} (${m0.momio_over_txt || "-110"})</span>
+          <strong>${m0.prom_temporada ?? "-"} <small>/ Línea ${m0.linea ?? "-"}</small></strong>
           <small class="${(m0.hit_rate_l10 || 0) >= 65 ? "pl-hit" : ""}">HR L10: ${m0.hit_rate_l10 ?? 0}%</small>
         </div>
       </div>`;
@@ -420,7 +445,7 @@ function renderizarModalJugador() {
     <div class="pl-modal-header">
       <div>
         <h3>${jugador.nombre} <span class="sport-tag">${jugador.equipo} · ${jugador.posicion}</span></h3>
-        <small>Minutos: ${jugador.min_l10} L10 · ${jugador.min_temporada} Temporada</small>
+        <small>Minutos: ${jugador.min_l10} L10 · ${jugador.min_temporada} Temporada · Over ${mdata.momio_over_txt || "-110"} / Under ${mdata.momio_under_txt || "-110"}</small>
       </div>
       <button class="pl-close" onclick="cerrarFichaJugador()">✕</button>
     </div>
@@ -437,7 +462,7 @@ function renderizarModalJugador() {
     </div>
 
     <div class="pl-line-stepper">
-      <span>Línea (${mdata.es_linea_real ? "Momio Real" : "Proyectada"}):</span>
+      <span>Línea (${mdata.es_linea_real ? "Momio Mercado" : "Línea PropLab"}):</span>
       <div class="pl-stepper-controls">
         <button onclick="ajustarLineaModal(-0.5)">-0.5</button>
         <strong>${lineaActual}</strong>
