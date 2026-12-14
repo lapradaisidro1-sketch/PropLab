@@ -2,6 +2,7 @@ import hashlib
 import math
 import random
 import statistics
+import unicodedata
 from collections import defaultdict
 
 
@@ -34,6 +35,11 @@ MERCADOS_CONFIG = {
         "recepciones": ("REC", "Recepciones", "normal"),
     },
 }
+
+
+def _norm_name(s: str) -> str:
+    txt = unicodedata.normalize("NFKD", str(s or "")).encode("ascii", "ignore").decode("ascii")
+    return txt.lower().replace(".", "").replace("'", "").replace("-", " ").strip()
 
 
 def _stat_valor(log: dict, deporte: str, code: str) -> float:
@@ -123,11 +129,6 @@ def _simular_prop_10k(
     min_cv: float,
     iteraciones: int = 10000,
 ) -> tuple[float, float, float, float]:
-    """
-    Ejecuta 10,000 simulaciones Monte Carlo por prop incorporando incertidumbre
-    en minutos/ritmo (multiplicador compartido) y distribución estadística adecuada.
-    Retorna: (over_pct, under_pct, p10, p90).
-    """
     seed_int = int(hashlib.md5(seed_str.encode("utf-8")).hexdigest()[:8], 16)
     rng = random.Random(seed_int)
 
@@ -137,14 +138,12 @@ def _simular_prop_10k(
     sigma = max(std_hist, proy * 0.24, 0.45)
 
     for _ in range(iteraciones):
-        # Factor compartido de entorno/minutos/ritmo (incertidumbre de guion de partido)
         factor_entorno = max(0.65, min(1.35, rng.gauss(1.0, min_cv)))
         media_trial = max(0.0, proy * factor_entorno)
 
         if modelo == "poisson":
             val = float(_poisson(media_trial, rng))
         elif modelo == "combo":
-            # Simulación conjunta correlacionada (el factor_entorno afecta a todos los componentes a la vez)
             val = max(0.0, rng.gauss(media_trial, sigma * 0.92))
         else:
             val = max(0.0, rng.gauss(media_trial, sigma))
@@ -169,14 +168,6 @@ def procesar_jugadores_y_picks(
     lineas_props: dict,
     actualizado_mst: str = "",
 ) -> tuple:
-    """
-    Construye:
-    - fichas_jugadores: Plantilla completa de rotación con Temporada, L20, L10, L5,
-      Local/Visita, momios verificados (cuando existen) y splits 'SIN [Compañero X]'.
-    - tablas_props: Tablas separadas para NBA, NHL y NFL (Partes 13.2, 13.3, 13.4).
-    - fichas_individuales: Justificación completa de 5 argumentos + 3 riesgos por pick (Parte 14).
-    - clasificacion_final: 4 categorías exactas (Parte 15) + control de riesgo 100u (Parte 16).
-    """
     equipos_contexto = {}
     for p in partidos_hoy:
         dep = p.get("deporte", "nba").lower()
@@ -281,7 +272,7 @@ def procesar_jugadores_y_picks(
 
                 std_hist = statistics.stdev(serie_l10) if len(serie_l10) >= 3 else max(0.8, prom_l10 * 0.28)
 
-                clave_prop = f"{jug['nombre'].lower()}|{m_slug}"
+                clave_prop = f"{_norm_name(jug['nombre'])}|{m_slug}"
                 prop_real = lineas_props.get(clave_prop, {})
                 linea = prop_real.get("linea")
                 es_verificada = linea is not None
@@ -291,7 +282,7 @@ def procesar_jugadores_y_picks(
                     momio_under_am = int(prop_real.get("momio_under", -110))
                     dec_over = _am_to_dec(momio_over_am)
                     dec_under = _am_to_dec(momio_under_am)
-                    fuente_cuota = prop_real.get("casa", "The Odds API")
+                    fuente_cuota = prop_real.get("casa", "Sportsbook US")
                 else:
                     base_ref = (prom_l10 * 0.50) + (prom_temp * 0.50)
                     linea = max(0.5, math.floor(base_ref) + 0.5)
@@ -304,7 +295,6 @@ def procesar_jugadores_y_picks(
                 hits_l10 = sum(1 for v in serie_l10 if v > linea)
                 hr_l10 = round((hits_l10 / len(serie_l10)) * 100)
 
-                # Splits SIN cada compañero del equipo
                 sin_companeros = []
                 for comp in rotacion:
                     if comp["id"] == jug["id"]:
@@ -331,7 +321,6 @@ def procesar_jugadores_y_picks(
                     })
                 sin_companeros.sort(key=lambda x: (x["out_hoy"], abs(x["diferencial"])), reverse=True)
 
-                # Proyección ponderada (Volumen + Eficiencia + Splits por baja OUT + Fatiga)
                 proy = (prom_l10 * 0.40) + (prom_l20 * 0.25) + (prom_temp * 0.20) + (prom_l5 * 0.15)
                 splits_out_hoy = [s for s in sin_companeros if s["out_hoy"] and abs(s["diferencial"]) >= 0.7]
                 nota_split = ""
@@ -349,7 +338,6 @@ def procesar_jugadores_y_picks(
                     proy *= 0.97
                 proy = round(proy, 1)
 
-                # 10,000 Simulaciones Monte Carlo bilaterales (Over % y Under %)
                 over_pct, under_pct, p10, p90 = _simular_prop_10k(
                     seed_str=f"{jug['id']}-{m_slug}-{linea}",
                     proy=proy,
@@ -379,7 +367,6 @@ def procesar_jugadores_y_picks(
                     "sin_companeros": sin_companeros,
                 }
 
-                # Evaluar ambos lados: OVER y UNDER
                 lado_elegido = "Over" if over_pct >= under_pct else "Under"
                 prob_lado = over_pct if lado_elegido == "Over" else under_pct
                 dec_lado = dec_over if lado_elegido == "Over" else dec_under
@@ -389,7 +376,6 @@ def procesar_jugadores_y_picks(
                 ev_pct = round(((prob_lado / 100.0) * (dec_lado - 1.0) - (1.0 - prob_lado / 100.0)) * 100.0, 2) if dec_lado else None
                 cuota_min_dec = round(100.0 / max(1.0, prob_lado), 2)
 
-                # Kelly fraccionado (1/4 Kelly en banca de 100u)
                 kelly_u = 0.0
                 if dec_lado and ev_pct and ev_pct > 0:
                     b = dec_lado - 1.0
@@ -400,10 +386,9 @@ def procesar_jugadores_y_picks(
                 cv_prop = round((std_hist / max(0.5, proy)), 2)
                 incertidumbre = "Alta" if (cv_prop >= 0.45 or len(logs) < 5 or es_gtd) else ("Media" if cv_prop >= 0.28 else "Baja")
 
-                # Filtros de Calidad (Parte 12)
                 razon_descarte = None
                 if not es_verificada:
-                    razon_descarte = "Cuota de mercado no verificada (sin llave Odds API activa para este prop)."
+                    razon_descarte = "Cuota de mercado no verificada para este prop."
                 elif es_gtd:
                     razon_descarte = f"{jug['nombre']} figura como Cuestionable (GTD); incertidumbre de minutos."
                 elif len(logs) < 4:
@@ -485,7 +470,6 @@ def procesar_jugadores_y_picks(
                     ),
                 }
 
-                # Agregar a Tabla 2 / 3 / 4 si es relevante (top props por jugador)
                 if len(tablas_props[dep]) < 35 and (es_verificada or abs(proy - linea) >= 0.8):
                     tablas_props[dep].append(ficha_apuesta)
 
@@ -529,7 +513,6 @@ def procesar_jugadores_y_picks(
                 "historial": historial_compacto,
             })
 
-    # Ordenar tablas por probabilidad / EV
     for dep in ("nba", "nhl", "nfl"):
         tablas_props[dep].sort(
             key=lambda x: (x["verificada"], x["ev"] if x["ev"] is not None else -99, x["prob_estimada"]),
@@ -537,7 +520,6 @@ def procesar_jugadores_y_picks(
         )
         tablas_props[dep] = tablas_props[dep][:20]
 
-    # Parte 15: Clasificación Final en 4 categorías exactas
     mayor_prob = sorted(todos_candidatos, key=lambda x: x["prob_estimada"], reverse=True)[:10]
     mayor_ev = sorted(todos_candidatos, key=lambda x: x["ev"] or -99, reverse=True)[:10]
     menor_vol = sorted(
