@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PropLab — Análisis Deportivo & Player Props</title>
+  <title>PropLab PRO — Análisis Estadístico & Valor Esperado</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -12,14 +12,18 @@
     <div class="brand">
       <span class="logo-dot"></span>
       <div>
-        <h1>PropLab <small>PRO</small></h1>
-        <p id="lbl-actualizado">Cargando cartelera MST...</p>
+        <h1>PropLab <small>PRO · +EV</small></h1>
+        <p id="lbl-actualizado">Cargando cartelera Hermosillo (MST)...</p>
       </div>
     </div>
     <button id="btn-theme" class="icon-btn" title="Cambiar tema">🌓</button>
   </header>
 
   <section class="controls-bar">
+    <div class="risk-banner">
+      🛡️ <strong>Control de Riesgo (Banca 100u · Kelly 1/4):</strong> Sin cuotas verificadas o con EV negativo, el modelo descarta la apuesta. Ningún resultado está garantizado.
+    </div>
+
     <div class="sport-pills" id="sport-filters">
       <button class="pill active" data-sport="ALL">Todos</button>
       <button class="pill" data-sport="NBA">🏀 NBA</button>
@@ -28,30 +32,58 @@
     </div>
 
     <div class="main-tabs" id="main-tabs">
-      <button class="tab-btn active" data-tab="partidos">🏟️ Partidos & Análisis</button>
-      <button class="tab-btn" data-tab="picks">🎯 Picks & Momios</button>
-      <button class="tab-btn" data-tab="jugadores">👤 Jugadores & Splits</button>
+      <button class="tab-btn active" data-tab="partidos">🏟️ Tabla 1: Ganadores & Análisis</button>
+      <button class="tab-btn" data-tab="props">📊 Tablas 2-4: Props & Fichas</button>
+      <button class="tab-btn" data-tab="clasificacion">🏆 Clasificación Final</button>
+      <button class="tab-btn" data-tab="jugadores">👤 Jugadores & Splits SIN</button>
     </div>
   </section>
 
   <main class="container">
-    <!-- VISTA 1: PARTIDOS & ANÁLISIS PROFUNDO -->
+    <!-- VISTA 1: TABLA 1 GANADORES + ANÁLISIS EXHAUSTIVO POR PARTIDO -->
     <section id="view-partidos" class="view-section active">
+      <div class="table-card">
+        <h2 class="sec-title">📋 Tabla 1. Resumen Probabilístico de Ganadores y Totales (10,000 Sims)</h2>
+        <div class="table-scroll">
+          <table class="pro-table" id="tabla-ganadores">
+            <thead>
+              <tr>
+                <th>Partido</th>
+                <th>Mercado</th>
+                <th>Cuota Dec.</th>
+                <th>Prob. Est.</th>
+                <th>Prob. Impl.</th>
+                <th>EV %</th>
+                <th>Confianza / Kelly</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <h2 class="sec-title" style="margin-top:18px;">🧠 Análisis Detallado por Encuentro (Fuentes Verificadas)</h2>
       <div id="lista-partidos" class="cards-grid"></div>
     </section>
 
-    <!-- VISTA 2: PICKS SINCEROS CATEGORIZADOS -->
-    <section id="view-picks" class="view-section">
-      <div class="sub-pills" id="picks-subtabs">
-        <button class="pill active" data-pickcat="mejor_rendimiento">🔥 Mejor Rendimiento (+EV)</button>
-        <button class="pill" data-pickcat="tendencias_calientes">📈 Tendencias Calientes</button>
-        <button class="pill" data-pickcat="factor_entorno">🧠 Factor Entorno / Bajas</button>
-        <button class="pill" data-pickcat="alertas_trampa">⚠️ Alertas Trampa</button>
-      </div>
-      <div id="lista-picks" class="cards-grid"></div>
+    <!-- VISTA 2: TABLAS 2, 3, 4 PROPS NBA / NHL / NFL + FICHAS INDIVIDUALES -->
+    <section id="view-props" class="view-section">
+      <div id="banner-estado-valor" class="status-banner"></div>
+      <div id="contenedor-tablas-props"></div>
     </section>
 
-    <!-- VISTA 3: TODOS LOS JUGADORES & SIMULADOR SIN COMPAÑERO -->
+    <!-- VISTA 3: CLASIFICACIÓN FINAL EN 4 CATEGORÍAS (PARTE 15) -->
+    <section id="view-clasificacion" class="view-section">
+      <div class="sub-pills" id="clasif-subtabs">
+        <button class="pill active" data-clasif="mayor_probabilidad">🎯 A. Mayor Probabilidad</button>
+        <button class="pill" data-clasif="mayor_ev">💰 B. Mayor Valor Esperado (+EV)</button>
+        <button class="pill" data-clasif="menor_volatilidad">🛡️ C. Menor Volatilidad</button>
+        <button class="pill" data-clasif="descartadas">🚫 D. Apuestas Descartadas</button>
+      </div>
+      <div id="lista-clasificacion" class="cards-grid"></div>
+    </section>
+
+    <!-- VISTA 4: EXPLORADOR DE JUGADORES & SIMULADOR SIN COMPAÑERO -->
     <section id="view-jugadores" class="view-section">
       <div class="search-row">
         <input
@@ -64,13 +96,13 @@
         </select>
       </div>
       <p class="helper-hint">
-        💡 Toca cualquier jugador para ver sus estadísticas por categoría, momios, ajustar líneas y simular cómo rinde <strong>SIN</strong> otro compañero.
+        💡 Toca cualquier jugador para ver <strong>Temporada, L20, L10 y L5</strong>, ajustar líneas (-0.5 / +0.5) y simular cómo rinde <strong>SIN</strong> otro compañero.
       </p>
       <div id="lista-jugadores" class="players-grid"></div>
     </section>
   </main>
 
-  <!-- MODAL INTERACTIVO DE JUGADOR + SPLITS "SIN JUGADOR X" -->
+  <!-- MODAL INTERACTIVO DE JUGADOR / FICHA JUSTIFICACIÓN -->
   <div id="proplab-player-modal" class="pl-modal-overlay">
     <div id="proplab-modal-body" class="pl-modal-card"></div>
   </div>
