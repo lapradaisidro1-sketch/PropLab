@@ -22,6 +22,7 @@ jobs:
 
       - name: Ejecutar actualización PropLab
         env:
+          PROPLINE_API_KEY: ${{ secrets.PROPLINE_API_KEY }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: python actualizar.py
 
@@ -30,5 +31,5 @@ jobs:
           git config user.name "PropLab Bot"
           git config user.email "bot@proplab.local"
           git add data.json sitio/
-          git diff --staged --quiet || git commit -m "Actualizar cartelera y props PropLab"
+          git diff --staged --quiet || git commit -m "Actualizar cartelera y momios PropLab"
           git push
