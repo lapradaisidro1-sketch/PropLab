@@ -1,1 +1,807 @@
-{"updated":"2026-12-14 14:56 MST","updated_date":"2026-12-14","window_days":2,"days":[{"offset":0,"date":"2026-12-14","label":"Hoy","dm":"14/12"},{"offset":1,"date":"2026-12-15","label":"Mañana","dm":"15/12"},{"offset":2,"date":"2026-12-16","label":"Pasado mañana","dm":"16/12"}],"errors":["NBA: name 'pd' is not defined","NHL: name 'pd' is not defined","NFL: name 'pd' is not defined"],"NBA":[],"NHL":[],"NFL":[],"partidos":[],"props":[]}
+{
+  "actualizado_mst": "2026-12-14 15:50 MST",
+  "resumen": {
+    "total_partidos": 17,
+    "total_jugadores": 0,
+    "nba": 11,
+    "nhl": 5,
+    "nfl": 1
+  },
+  "partidos": [
+    {
+      "id": "401910104",
+      "deporte": "nba",
+      "hora_mst": "05:00 PM MST",
+      "estado": "12/14 - 7:00 PM EST",
+      "spread_mercado": "TOR -1.5",
+      "linea_total": 211.5,
+      "local": {
+        "id": "30",
+        "abbr": "CHA",
+        "nombre": "Charlotte Hornets",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
+        "record": "6-17",
+        "es_b2b": false,
+        "lesionados_out": [],
+        "lesionados_gtd": [],
+        "racha_l5": "6-17",
+        "win_pct_l5": 0.5
+      },
+      "visita": {
+        "id": "28",
+        "abbr": "TOR",
+        "nombre": "Toronto Raptors",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
+        "record": "10-14",
+        "es_b2b": true,
+        "lesionados_out": [],
+        "lesionados_gtd": [],
+        "racha_l5": "10-14",
+        "win_pct_l5": 0.5
+      },
+      "analisis": {
+        "marcador_proyectado": "TOR 109 - 117 CHA",
+        "proy_visita": 109,
+        "proy_local": 117,
+        "total_proyectado": 226,
+        "prob_local": 68.0,
+        "prob_visita": 32.0,
+        "prob_over": 82.7,
+        "linea_total_ref": 211.5,
+        "factores_clave": [
+          "🔋 Ventaja física para CHA: TOR juega en Back-to-Back de visita; suele caer su intensidad defensiva y efectividad en la segunda mitad.",
+          "⚡ Ritmo proyectado Equilibrado: CHA (6-17) vs TOR (10-14)."
+        ],
+        "veredicto_sincero": "✅ JUGADA FUERTE: CHA (68.0% prob. simulada) tiene clara ventaja de rotación y entorno. Total proyectado: 226 pts."
+      }
+    },
+    {
+      "id": "401910105",
+      "deporte": "nba",
+      "hora_mst": "05:00 PM MST",
+      "estado": "12/14 - 7:00 PM EST",
+      "spread_mercado": "DET -9.5",
+      "linea_total": 213.5,
+      "local": {
+        "id": "8",
+        "abbr": "DET",
+        "nombre": "Detroit Pistons",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png",
+        "record": "15-9",
+        "es_b2b": true,
+        "lesionados_out": [],
+        "lesionados_gtd": [],
+        "racha_l5": "15-9",
+        "win_pct_l5": 0.5
+      },
+      "visita": {
+        "id": "17",
+        "abbr": "BKN",
+        "nombre": "Brooklyn Nets",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
+        "record": "8-16",
+        "es_b2b": true,
+        "lesionados_out": [],
+        "lesionados_gtd": [],
+        "racha_l5": "8-16",
+        "win_pct_l5": 0.5
+      },
+      "analisis": {
+        "marcador_proyectado": "BKN 111 - 114 DET",
+        "proy_visita": 111,
+        "proy_local": 114,
+        "total_proyectado": 225,
+        "prob_local": 59.1,
+        "prob_visita": 40.9,
+        "prob_over": 77.1,
+        "linea_total_ref": 213.5,
+        "factores_clave": [
+          "🪫 Doble Back-to-Back: ambos equipos juegan sin descanso; escenario propenso a ritmo trabado e imprecisiones.",
+          "⚡ Ritmo proyectado Equilibrado: DET (15-9) vs BKN (8-16)."
+        ],
+        "veredicto_sincero": "📊 VALOR EN EL TOTAL (OVER 213.5): 77.1% de simulaciones respaldan esta tendencia (proyección 225). Partido cerrado en ganador."
+      }
+    },
+    {
+      "id": "401910106",
+      "deporte": "nba",
+      "hora_mst": "05:00 PM MST",
+      "estado": "12/14 - 7:00 PM EST",
+      "spread_mercado": "PHI -1.5",
+      "linea_total": 210.5,
+      "local": {
+        "id": "19",
+        "abbr": "ORL",
+        "nombre": "Orlando Magic",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png",
+        "record": "12-11",
+        "es_b2b": false,
+        "lesionados_out": [],
+        "lesionados_gtd": [],
+        "racha_l5": "12-11",
+        "win_pct_l5": 0.5
+      },
+      "visita": {
+        "id": "20",
+        "abbr": "PHI",
+        "nombre": "Philadelphia 76ers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
+        "record": "18-8",
+        "es_b2b": false,
+        "lesionados_out": [],
+        "lesionados_gtd": [],
+        "racha_l5": "18-8",
+        "win_pct_l5": 0.5
+      },
+      "analisis": {
+        "marcador_proyectado": "PHI 112 - 116 ORL",
+        "proy_visita": 112,
+        "proy_local": 116,
+        "total_proyectado": 228,
+        "prob_local": 58.8,
+        "prob_visita": 41.2,
+        "prob_over": 87.0,
+        "linea_total_ref": 210.5,
+        "factores_clave": [
+          "⚡ Ritmo proyectado Equilibrado: ORL (12-11) vs PHI (18-8)."
+        ],
+        "veredicto_sincero": "📊 VALOR EN EL TOTAL (OVER 210.5): 87.0% de simulaciones respaldan esta tendencia (proyección 228). Partido cerrado en ganador."
+      }
+    },
+    {
+      "id": "401910107",
+      "deporte": "nba",
+      "hora_mst": "05:30 PM MST",
+      "estado": "12/14 - 7:30 PM EST",
+      "spread_mercado": "BOS -8.5",
+      "linea_total": 212.5,
+      "local": {
+        "id": "2",
+        "abbr": "BOS",
+        "nombre": "Boston Celtics",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
+        "record": "17-8",
+        "es_b2b": true,
+        "lesionados_out": [],
+        "lesionados_gtd": [],
+        "racha_l5": "17-8",
+        "win_pct_l5": 0.5
+      },
+      "visita": {
+        "id": "27",
+        "abbr": "WSH",
+        "nombre": "Washington Wizards",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
+        "record": "9-16",
+        "es_b2b": false,
+        "lesionados_out": [],
+        "lesionados_gtd": [],
+        "racha_l5": "9-16",
+        "win_pct_l5": 0.5
+      },
+      "analisis": {
+        "marcador_proyectado": "WSH 112 - 114 BOS",
+        "proy_visita": 112,
+        "proy_local": 114,
+        "total_proyectado": 226,
+        "prob_local": 54.0,
+        "prob_visita": 46.0,
+        "prob_over": 79.7,
+        "linea_total_ref": 212.5,
+        "factores_clave": [
+          "🔋 Fatiga en BOS: llega en Back-to-Back, riesgo de piernas pesadas en el cierre.",
+          "⚡ Ritmo proyectado Equilibrado: BOS (17-8) vs WSH (9-16)."
+        ],
+        "veredicto_sincero": "📊 VALOR EN EL TOTAL (OVER 212.5): 79.7% de simulaciones respaldan esta tendencia (proyección 226). Partido cerrado en ganador."
+      }
+    },
+    {
+      "id": "401910108",
+      "deporte": "nba",
+      "hora_mst": "06:00 PM MST",
+      "estado": "12/14 - 8:00 PM EST",
+      "spread_mercado": "MIA -8.5",
+      "linea_total": 233.5,
+      "local": {
+        "id": "4",
+        "abbr": "CHI",
+        "nombre": "Chicago Bulls",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png",
+        "record": "10-14",
+        "es_b2b": true,
+        "lesionados_out": [],
+        "lesionados_gtd": [],
+        "racha_l5": "10-14",
+        "win_pct_l5": 0.5
+      },
+      "visita": {
+        "id": "14",
+        "abbr": "MIA",
+        "nombre": "Miami Heat",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
+        "record": "16-8",
+        "es_b2b": false,
+        "lesionados_out": [],
+        "lesionados_gtd": [],
+        "racha_l5": "16-8",
+        "win_pct_l5": 0.5
+      },
+      "analisis": {
+        "marcador_proyectado": "MIA 112 - 114 CHI",
+        "proy_visita": 112,
+        "proy_local": 114,
+        "total_proyectado": 226,
+        "prob_local": 54.3,
+        "prob_visita": 45.7,
+        "prob_over": 32.8,
+        "linea_total_ref": 233.5,
+        "factores_clave": [
+          "🔋 Fatiga en CHI: llega en Back-to-Back, riesgo de piernas pesadas en el cierre.",
+          "⚡ Ritmo proyectado Equilibrado: CHI (10-14) vs MIA (16-8)."
+        ],
+        "veredicto_sincero": "📊 VALOR EN EL TOTAL (UNDER 233.5): 67.2% de simulaciones respaldan esta tendencia (proyección 226). Partido cerrado en ganador."
+      }
+    },
+    {
+      "id": "401910109",
+      "deporte": "nba",
+      "hora_mst": "06:00 PM MST",
+      "estado": "12/14 - 8:00 PM EST",
+      "spread_mercado": "DAL -7.5",
+      "linea_total": 232.5,
+      "local": {
+        "id": "6",
+        "abbr": "DAL",
+        "nombre": "Dallas Mavericks",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
+        "record": "13-10",
+        "es_b2b": false,
+        "lesionados_out": [],
+        "lesionados_gtd": [],
+        "racha_l5": "13-10",
+        "win_pct_l5": 0.5
+      },
+      "visita": {
+        "id": "15",
+        "abbr": "MIL",
+        "nombre": "Milwaukee Bucks",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
+        "record": "5-21",
+        "es_b2b": false,
+        "lesionados_out": [],
+        "lesionados_gtd": [],
+        "racha_l5": "5-21",
+        "win_pct_l5": 0.5
+      },
+      "analisis": {
+        "marcador_proyectado": "MIL 112 - 116 DAL",
+        "proy_visita": 112,
+        "proy_local": 116,
+        "total_proyectado": 228,
+        "prob_local": 59.2,
+        "prob_visita": 40.8,
+        "prob_over": 39.1,
+        "linea_total_ref": 232.5,
+        "factores_clave": [
+          "⚡ Ritmo proyectado Equilibrado: DAL (13-10) vs MIL (5-21)."
+        ],
+        "veredicto_sincero": "⚖️ PARTIDO PAREJO (MIL 112 - 116 DAL): poca ventaja en ganador directo; mejor buscar props individuales de jugadores con volumen seguro."
+      }
+    },
+    {
+      "id": "401910110",
+      "deporte": "nba",
+      "hora_mst": "06:00 PM MST",
+      "estado": "12/14 - 8:00 PM EST",
+      "spread_mercado": "MEM -1.5",
+      "linea_total": 224.5,
+      "local": {
+        "id": "29",
+        "abbr": "MEM",
+        "nombre": "Memphis Grizzlies",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
+        "record": "17-9",
+        "es_b2b": false,
+        "lesionados_out": [],
+        "lesionados_gtd": [],
+        "racha_l5": "17-9",
+        "win_pct_l5": 0.5
+      },
+      "visita": {
+        "id": "9",
+        "abbr": "GS",
+        "nombre": "Golden State Warriors",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
+        "record": "14-10",
+        "es_b2b": false,
+        "lesionados_out": [],
+        "lesionados_gtd": [],
+        "racha_l5": "14-10",
+        "win_pct_l5": 0.5
+      },
+      "analisis": {
+        "marcador_proyectado": "GS 112 - 116 MEM",
+        "proy_visita": 112,
+        "proy_local": 116,
+        "total_proyectado": 228,
+        "prob_local": 59.1,
+        "prob_visita": 40.9,
+        "prob_over": 58.4,
+        "linea_total_ref": 224.5,
+        "factores_clave": [
+          "⚡ Ritmo proyectado Equilibrado: MEM (17-9) vs GS (14-10)."
+        ],
+        "veredicto_sincero": "⚖️ PARTIDO PAREJO (GS 112 - 116 MEM): poca ventaja en ganador directo; mejor buscar props individuales de jugadores con volumen seguro."
+      }
+    },
+    {
+      "id": "401910111",
+      "deporte": "nba",
+      "hora_mst": "06:30 PM MST",
+      "estado": "12/14 - 8:30 PM EST",
+      "spread_mercado": "HOU -2.5",
+      "linea_total": 214.5,
+      "local": {
+        "id": "10",
+        "abbr": "HOU",
+        "nombre": "Houston Rockets",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png",
+        "record": "19-6",
+        "es_b2b": true,
+        "lesionados_out": [],
+        "lesionados_gtd": [],
+        "racha_l5": "19-6",
+        "win_pct_l5": 0.5
+      },
+      "visita": {
+        "id": "18",
+        "abbr": "NY",
+        "nombre": "New York Knicks",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+        "record": "13-12",
+        "es_b2b": false,
+        "lesionados_out": [],
+        "lesionados_gtd": [],
+        "racha_l5": "13-12",
+        "win_pct_l5": 0.5
+      },
+      "analisis": {
+        "marcador_proyectado": "NY 112 - 114 HOU",
+        "proy_visita": 112,
+        "proy_local": 114,
+        "total_proyectado": 226,
+        "prob_local": 54.1,
+        "prob_visita": 45.9,
+        "prob_over": 77.3,
+        "linea_total_ref": 214.5,
+        "factores_clave": [
+          "🔋 Fatiga en HOU: llega en Back-to-Back, riesgo de piernas pesadas en el cierre.",
+          "⚡ Ritmo proyectado Equilibrado: HOU (19-6) vs NY (13-12)."
+        ],
+        "veredicto_sincero": "📊 VALOR EN EL TOTAL (OVER 214.5): 77.3% de simulaciones respaldan esta tendencia (proyección 226). Partido cerrado en ganador."
+      }
+    },
+    {
+      "id": "401910112",
+      "deporte": "nba",
+      "hora_mst": "07:00 PM MST",
+      "estado": "12/14 - 9:00 PM EST",
+      "spread_mercado": "PHX -1.5",
+      "linea_total": 222.5,
+      "local": {
+        "id": "21",
+        "abbr": "PHX",
+        "nombre": "Phoenix Suns",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png",
+        "record": "10-14",
+        "es_b2b": false,
+        "lesionados_out": [],
+        "lesionados_gtd": [],
+        "racha_l5": "10-14",
+        "win_pct_l5": 0.5
+      },
+      "visita": {
+        "id": "1",
+        "abbr": "ATL",
+        "nombre": "Atlanta Hawks",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
+        "record": "15-9",
+        "es_b2b": false,
+        "lesionados_out": [],
+        "lesionados_gtd": [],
+        "racha_l5": "15-9",
+        "win_pct_l5": 0.5
+      },
+      "analisis": {
+        "marcador_proyectado": "ATL 112 - 116 PHX",
+        "proy_visita": 112,
+        "proy_local": 116,
+        "total_proyectado": 228,
+        "prob_local": 58.4,
+        "prob_visita": 41.6,
+        "prob_over": 64.2,
+        "linea_total_ref": 222.5,
+        "factores_clave": [
+          "⚡ Ritmo proyectado Equilibrado: PHX (10-14) vs ATL (15-9)."
+        ],
+        "veredicto_sincero": "📊 VALOR EN EL TOTAL (OVER 222.5): 64.2% de simulaciones respaldan esta tendencia (proyección 228). Partido cerrado en ganador."
+      }
+    },
+    {
+      "id": "401910113",
+      "deporte": "nba",
+      "hora_mst": "07:00 PM MST",
+      "estado": "12/14 - 9:00 PM EST",
+      "spread_mercado": "MIN -5.5",
+      "linea_total": 228.5,
+      "local": {
+        "id": "26",
+        "abbr": "UTAH",
+        "nombre": "Utah Jazz",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png",
+        "record": "7-19",
+        "es_b2b": false,
+        "lesionados_out": [],
+        "lesionados_gtd": [],
+        "racha_l5": "7-19",
+        "win_pct_l5": 0.5
+      },
+      "visita": {
+        "id": "16",
+        "abbr": "MIN",
+        "nombre": "Minnesota Timberwolves",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png",
+        "record": "19-7",
+        "es_b2b": false,
+        "lesionados_out": [],
+        "lesionados_gtd": [],
+        "racha_l5": "19-7",
+        "win_pct_l5": 0.5
+      },
+      "analisis": {
+        "marcador_proyectado": "MIN 112 - 116 UTAH",
+        "proy_visita": 112,
+        "proy_local": 116,
+        "total_proyectado": 228,
+        "prob_local": 59.3,
+        "prob_visita": 40.7,
+        "prob_over": 48.8,
+        "linea_total_ref": 228.5,
+        "factores_clave": [
+          "⚡ Ritmo proyectado Equilibrado: UTAH (7-19) vs MIN (19-7)."
+        ],
+        "veredicto_sincero": "⚖️ PARTIDO PAREJO (MIN 112 - 116 UTAH): poca ventaja en ganador directo; mejor buscar props individuales de jugadores con volumen seguro."
+      }
+    },
+    {
+      "id": "401910114",
+      "deporte": "nba",
+      "hora_mst": "08:00 PM MST",
+      "estado": "12/14 - 10:00 PM EST",
+      "spread_mercado": "LAL -7.5",
+      "linea_total": 225.5,
+      "local": {
+        "id": "13",
+        "abbr": "LAL",
+        "nombre": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
+        "record": "18-6",
+        "es_b2b": false,
+        "lesionados_out": [],
+        "lesionados_gtd": [],
+        "racha_l5": "18-6",
+        "win_pct_l5": 0.5
+      },
+      "visita": {
+        "id": "3",
+        "abbr": "NO",
+        "nombre": "New Orleans Pelicans",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
+        "record": "8-18",
+        "es_b2b": true,
+        "lesionados_out": [],
+        "lesionados_gtd": [],
+        "racha_l5": "8-18",
+        "win_pct_l5": 0.5
+      },
+      "analisis": {
+        "marcador_proyectado": "NO 110 - 117 LAL",
+        "proy_visita": 110,
+        "proy_local": 117,
+        "total_proyectado": 227,
+        "prob_local": 68.5,
+        "prob_visita": 31.5,
+        "prob_over": 52.7,
+        "linea_total_ref": 225.5,
+        "factores_clave": [
+          "🔋 Ventaja física para LAL: NO juega en Back-to-Back de visita; suele caer su intensidad defensiva y efectividad en la segunda mitad.",
+          "⚡ Ritmo proyectado Equilibrado: LAL (18-6) vs NO (8-18)."
+        ],
+        "veredicto_sincero": "✅ JUGADA FUERTE: LAL (68.5% prob. simulada) tiene clara ventaja de rotación y entorno. Total proyectado: 227 pts."
+      }
+    },
+    {
+      "id": "401892926",
+      "deporte": "nhl",
+      "hora_mst": "12:00 PM MST",
+      "estado": "Final/OT",
+      "spread_mercado": "",
+      "linea_total": null,
+      "local": {
+        "id": "14",
+        "abbr": "OTT",
+        "nombre": "Ottawa Senators",
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/ott.png",
+        "record": "22-9-5",
+        "es_b2b": false,
+        "lesionados_out": [],
+        "lesionados_gtd": [],
+        "racha_l5": "22-9-5",
+        "win_pct_l5": 0.5
+      },
+      "visita": {
+        "id": "2",
+        "abbr": "BUF",
+        "nombre": "Buffalo Sabres",
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/buf.png",
+        "record": "15-13-5",
+        "es_b2b": false,
+        "lesionados_out": [],
+        "lesionados_gtd": [],
+        "racha_l5": "15-13-5",
+        "win_pct_l5": 0.5
+      },
+      "analisis": {
+        "marcador_proyectado": "BUF 3 - 4 OTT",
+        "proy_visita": 3,
+        "proy_local": 4,
+        "total_proyectado": 7,
+        "prob_local": 56.5,
+        "prob_visita": 43.5,
+        "prob_over": 47.1,
+        "linea_total_ref": 6.1,
+        "factores_clave": [
+          "🥅 Ritmo de hielo y portería: OTT (3.15 GF/J) vs BUF (2.95 GF/J). Verifica confirmación de portero titular antes de entrar al Total."
+        ],
+        "veredicto_sincero": "⚖️ PARTIDO PAREJO (BUF 3 - 4 OTT): poca ventaja en ganador directo; mejor buscar props individuales de jugadores con volumen seguro."
+      }
+    },
+    {
+      "id": "401892927",
+      "deporte": "nhl",
+      "hora_mst": "05:00 PM MST",
+      "estado": "12/14 - 7:00 PM EST",
+      "spread_mercado": "FLA -122",
+      "linea_total": 5.5,
+      "local": {
+        "id": "15",
+        "abbr": "PHI",
+        "nombre": "Philadelphia Flyers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/phi.png",
+        "record": "11-17-6",
+        "es_b2b": false,
+        "lesionados_out": [],
+        "lesionados_gtd": [],
+        "racha_l5": "11-17-6",
+        "win_pct_l5": 0.5
+      },
+      "visita": {
+        "id": "26",
+        "abbr": "FLA",
+        "nombre": "Florida Panthers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/fla.png",
+        "record": "20-10-3",
+        "es_b2b": false,
+        "lesionados_out": [],
+        "lesionados_gtd": [],
+        "racha_l5": "20-10-3",
+        "win_pct_l5": 0.5
+      },
+      "analisis": {
+        "marcador_proyectado": "FLA 3 - 4 PHI",
+        "proy_visita": 3,
+        "proy_local": 4,
+        "total_proyectado": 7,
+        "prob_local": 56.6,
+        "prob_visita": 43.4,
+        "prob_over": 57.3,
+        "linea_total_ref": 5.5,
+        "factores_clave": [
+          "🥅 Ritmo de hielo y portería: PHI (3.15 GF/J) vs FLA (2.95 GF/J). Verifica confirmación de portero titular antes de entrar al Total."
+        ],
+        "veredicto_sincero": "⚖️ PARTIDO PAREJO (FLA 3 - 4 PHI): poca ventaja en ganador directo; mejor buscar props individuales de jugadores con volumen seguro."
+      }
+    },
+    {
+      "id": "401892928",
+      "deporte": "nhl",
+      "hora_mst": "05:30 PM MST",
+      "estado": "12/14 - 7:30 PM EST",
+      "spread_mercado": "MTL -120",
+      "linea_total": 6.5,
+      "local": {
+        "id": "10",
+        "abbr": "MTL",
+        "nombre": "Montreal Canadiens",
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/mtl.png",
+        "record": "16-12-6",
+        "es_b2b": false,
+        "lesionados_out": [],
+        "lesionados_gtd": [],
+        "racha_l5": "16-12-6",
+        "win_pct_l5": 0.5
+      },
+      "visita": {
+        "id": "6",
+        "abbr": "EDM",
+        "nombre": "Edmonton Oilers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/edm.png",
+        "record": "24-7-4",
+        "es_b2b": false,
+        "lesionados_out": [],
+        "lesionados_gtd": [],
+        "racha_l5": "24-7-4",
+        "win_pct_l5": 0.5
+      },
+      "analisis": {
+        "marcador_proyectado": "EDM 3 - 4 MTL",
+        "proy_visita": 3,
+        "proy_local": 4,
+        "total_proyectado": 7,
+        "prob_local": 57.0,
+        "prob_visita": 43.0,
+        "prob_over": 45.8,
+        "linea_total_ref": 6.5,
+        "factores_clave": [
+          "🥅 Ritmo de hielo y portería: MTL (3.15 GF/J) vs EDM (2.95 GF/J). Verifica confirmación de portero titular antes de entrar al Total."
+        ],
+        "veredicto_sincero": "⚖️ PARTIDO PAREJO (EDM 3 - 4 MTL): poca ventaja en ganador directo; mejor buscar props individuales de jugadores con volumen seguro."
+      }
+    },
+    {
+      "id": "401892929",
+      "deporte": "nhl",
+      "hora_mst": "07:00 PM MST",
+      "estado": "12/14 - 9:00 PM EST",
+      "spread_mercado": "COL -155",
+      "linea_total": 6.5,
+      "local": {
+        "id": "17",
+        "abbr": "COL",
+        "nombre": "Colorado Avalanche",
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/col.png",
+        "record": "20-9-3",
+        "es_b2b": false,
+        "lesionados_out": [],
+        "lesionados_gtd": [],
+        "racha_l5": "20-9-3",
+        "win_pct_l5": 0.5
+      },
+      "visita": {
+        "id": "129764",
+        "abbr": "UTA",
+        "nombre": "Utah Mammoth",
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/uta.png",
+        "record": "18-13-3",
+        "es_b2b": false,
+        "lesionados_out": [],
+        "lesionados_gtd": [],
+        "racha_l5": "18-13-3",
+        "win_pct_l5": 0.5
+      },
+      "analisis": {
+        "marcador_proyectado": "UTA 3 - 4 COL",
+        "proy_visita": 3,
+        "proy_local": 4,
+        "total_proyectado": 7,
+        "prob_local": 56.8,
+        "prob_visita": 43.2,
+        "prob_over": 46.3,
+        "linea_total_ref": 6.5,
+        "factores_clave": [
+          "🥅 Ritmo de hielo y portería: COL (3.15 GF/J) vs UTA (2.95 GF/J). Verifica confirmación de portero titular antes de entrar al Total."
+        ],
+        "veredicto_sincero": "⚖️ PARTIDO PAREJO (UTA 3 - 4 COL): poca ventaja en ganador directo; mejor buscar props individuales de jugadores con volumen seguro."
+      }
+    },
+    {
+      "id": "401892930",
+      "deporte": "nhl",
+      "hora_mst": "08:00 PM MST",
+      "estado": "12/14 - 10:00 PM EST",
+      "spread_mercado": "SJ -218",
+      "linea_total": 6.5,
+      "local": {
+        "id": "18",
+        "abbr": "SJ",
+        "nombre": "San Jose Sharks",
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/sj.png",
+        "record": "15-18-3",
+        "es_b2b": false,
+        "lesionados_out": [],
+        "lesionados_gtd": [],
+        "racha_l5": "15-18-3",
+        "win_pct_l5": 0.5
+      },
+      "visita": {
+        "id": "22",
+        "abbr": "VAN",
+        "nombre": "Vancouver Canucks",
+        "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/van.png",
+        "record": "7-26-2",
+        "es_b2b": false,
+        "lesionados_out": [],
+        "lesionados_gtd": [],
+        "racha_l5": "7-26-2",
+        "win_pct_l5": 0.5
+      },
+      "analisis": {
+        "marcador_proyectado": "VAN 3 - 4 SJ",
+        "proy_visita": 3,
+        "proy_local": 4,
+        "total_proyectado": 7,
+        "prob_local": 56.8,
+        "prob_visita": 43.2,
+        "prob_over": 46.1,
+        "linea_total_ref": 6.5,
+        "factores_clave": [
+          "🥅 Ritmo de hielo y portería: SJ (3.15 GF/J) vs VAN (2.95 GF/J). Verifica confirmación de portero titular antes de entrar al Total."
+        ],
+        "veredicto_sincero": "⚖️ PARTIDO PAREJO (VAN 3 - 4 SJ): poca ventaja en ganador directo; mejor buscar props individuales de jugadores con volumen seguro."
+      }
+    },
+    {
+      "id": "401873123",
+      "deporte": "nfl",
+      "hora_mst": "06:15 PM MST",
+      "estado": "12/14 - 8:15 PM EST",
+      "spread_mercado": "JAX -5.5",
+      "linea_total": 37.5,
+      "local": {
+        "id": "30",
+        "abbr": "JAX",
+        "nombre": "Jacksonville Jaguars",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/jax.png",
+        "record": "8-4",
+        "es_b2b": false,
+        "lesionados_out": [],
+        "lesionados_gtd": [],
+        "racha_l5": "8-4",
+        "win_pct_l5": 0.5
+      },
+      "visita": {
+        "id": "23",
+        "abbr": "PIT",
+        "nombre": "Pittsburgh Steelers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/pit.png",
+        "record": "8-4",
+        "es_b2b": false,
+        "lesionados_out": [],
+        "lesionados_gtd": [],
+        "racha_l5": "8-4",
+        "win_pct_l5": 0.5
+      },
+      "analisis": {
+        "marcador_proyectado": "PIT 21 - 24 JAX",
+        "proy_visita": 21,
+        "proy_local": 24,
+        "total_proyectado": 45,
+        "prob_local": 59.9,
+        "prob_visita": 40.1,
+        "prob_over": 71.7,
+        "linea_total_ref": 37.5,
+        "factores_clave": [
+          "🏈 Entorno NFL: Estadio controlado / condiciones estables. Eficiencia anotadora: JAX (23.2 pts) vs PIT (21.5 pts)."
+        ],
+        "veredicto_sincero": "📊 VALOR EN EL TOTAL (OVER 37.5): 71.7% de simulaciones respaldan esta tendencia (proyección 45). Partido cerrado en ganador."
+      }
+    }
+  ],
+  "picks_categorizados": {
+    "mejor_rendimiento": [],
+    "tendencias_calientes": [],
+    "factor_entorno": [],
+    "alertas_trampa": []
+  },
+  "jugadores_fichas": []
+}
