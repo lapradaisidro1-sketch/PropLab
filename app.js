@@ -86,13 +86,16 @@ function inicializarEventos() {
 
 async function cargarDatos() {
   const ts = Date.now();
-  const rutas = [`./data.json?t=${ts}`, `./sitio/data.json?t=${ts}`];
+  const rutas = [`./sitio/data.json?t=${ts}`, `./data.json?t=${ts}`];
   for (const ruta of rutas) {
     try {
-      const resp = await fetch(ruta);
+      const resp = await fetch(ruta, { cache: "no-store" });
       if (resp.ok) {
-        APP_DATA = await resp.json();
-        break;
+        const json = await resp.json();
+        if (json && Array.isArray(json.partidos)) {
+          APP_DATA = json;
+          break;
+        }
       }
     } catch (_) {}
   }
@@ -186,7 +189,7 @@ function renderizarPartidos() {
         <div class="verdict-box">${a.veredicto_sincero || ""}</div>
 
         <div class="match-actions">
-          <button class="btn-outline" onclick="filtrarJugadoresPorPartido('${vis.abbr}', '${loc.abbr}')">
+          <button class="btn-outline" data-eq1="${vis.abbr}" data-eq2="${loc.abbr}" onclick="filtrarJugadoresPorPartido(this.dataset.eq1, this.dataset.eq2)">
             Ver jugadores de ${vis.abbr} vs ${loc.abbr} →
           </button>
         </div>
@@ -205,7 +208,6 @@ function filtrarJugadoresPorPartido(eq1, eq2) {
   document.querySelectorAll(".view-section").forEach((v) => v.classList.remove("active"));
   document.getElementById("view-jugadores").classList.add("active");
 
-  // Mostrar jugadores de ambos equipos del partido
   const cont = document.getElementById("lista-jugadores");
   const filtrados = (APP_DATA.jugadores_fichas || []).filter(
     (j) => j.equipo === eq1 || j.equipo === eq2
@@ -229,9 +231,10 @@ function renderizarPicks() {
   const esTrampa = cat === "alertas_trampa";
 
   cont.innerHTML = lista
-    .map(
-      (pk) => `
-      <article class="pick-card ${esTrampa ? "trap-card" : ""}" onclick="abrirJugadorPorNombre('${pk.jugador.replace(/'/g, "\\'")}')">
+    .map((pk) => {
+      const safeName = (pk.jugador || "").replace(/"/g, "&quot;");
+      return `
+      <article class="pick-card ${esTrampa ? "trap-card" : ""}" data-jugador="${safeName}" onclick="abrirJugadorPorNombre(this.dataset.jugador)">
         <div class="pick-header">
           <div>
             <span class="sport-tag">${pk.deporte}</span>
@@ -249,8 +252,8 @@ function renderizarPicks() {
         </div>
 
         <p class="pick-reason">${pk.razon}</p>
-      </article>`
-    )
+      </article>`;
+    })
     .join("");
 }
 
@@ -281,7 +284,7 @@ function pintarTarjetasJugadores(cont, lista) {
       const m0 = j.mercados[mKeys[0]] || {};
       const tieneBaja = (j.bajas_equipo_hoy || []).length > 0;
       return `
-      <div class="player-row-card" onclick="abrirJugadorPorId('${j.id}')">
+      <div class="player-row-card" data-id="${j.id}" onclick="abrirJugadorPorId(this.dataset.id)">
         <div class="pr-left">
           <strong>${j.nombre}</strong>
           <small>${j.deporte.toUpperCase()} · ${j.equipo} vs ${j.rival} · ${j.min_l10} min L10</small>
@@ -304,7 +307,7 @@ function abrirJugadorPorId(id) {
 
 function abrirJugadorPorNombre(nombre) {
   const jug = (APP_DATA.jugadores_fichas || []).find(
-    (x) => x.nombre.toLowerCase() === nombre.toLowerCase()
+    (x) => x.nombre.toLowerCase() === (nombre || "").toLowerCase()
   );
   if (jug) abrirFichaJugador(jug);
 }
@@ -375,7 +378,7 @@ function renderizarModalJugador() {
   const tabsHtml = Object.entries(jugador.mercados)
     .map(
       ([slug, info]) => `
-      <button class="pl-pill ${slug === mercado ? "active" : ""}" onclick="cambiarMercadoModal('${slug}')">
+      <button class="pl-pill ${slug === mercado ? "active" : ""}" data-slug="${slug}" onclick="cambiarMercadoModal(this.dataset.slug)">
         ${info.etiqueta}
       </button>`
     )
@@ -394,7 +397,7 @@ function renderizarModalJugador() {
   const bajaHoy = splits.find((s) => s.out_hoy);
   const alertaBaja =
     bajaHoy && sinCompaneroId === "ALL"
-      ? `<div class="pl-alert-split" onclick="cambiarFiltroSinCompanero('${bajaHoy.companero_id}')">
+      ? `<div class="pl-alert-split" data-comp="${bajaHoy.companero_id}" onclick="cambiarFiltroSinCompanero(this.dataset.comp)">
           ⚡ <strong>${bajaHoy.companero_nombre} está OUT hoy.</strong> Toca aquí para filtrar cómo rinde ${jugador.nombre} sin él (${mdata.prom_temporada} → ${bajaHoy.promedio_sin}).
         </div>`
       : "";
