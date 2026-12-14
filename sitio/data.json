@@ -1,5 +1,5 @@
 {
-  "actualizado_mst": "2026-12-14 16:02 MST",
+  "actualizado_mst": "2026-12-14 16:06 MST",
   "resumen": {
     "total_partidos": 17,
     "total_jugadores": 0,
@@ -40,19 +40,19 @@
         "win_pct_l5": 0.5
       },
       "analisis": {
-        "marcador_proyectado": "TOR 109 - 117 CHA",
-        "proy_visita": 109,
+        "marcador_proyectado": "TOR 110 - 117 CHA",
+        "proy_visita": 110,
         "proy_local": 117,
-        "total_proyectado": 226,
+        "total_proyectado": 227,
         "prob_local": 68.5,
         "prob_visita": 31.5,
-        "prob_over": 82.8,
+        "prob_over": 83.4,
         "linea_total_ref": 211.5,
         "factores_clave": [
           "🔋 Ventaja física para CHA: TOR juega en Back-to-Back de visita; suele caer su intensidad defensiva y efectividad en la segunda mitad.",
           "⚡ Ritmo proyectado Equilibrado: CHA (6-17) vs TOR (10-14)."
         ],
-        "veredicto_sincero": "✅ JUGADA FUERTE: CHA (68.5% prob. simulada) tiene clara ventaja de rotación y entorno. Total proyectado: 226 pts."
+        "veredicto_sincero": "✅ JUGADA FUERTE: CHA (68.5% prob. simulada) tiene clara ventaja de rotación y entorno. Total proyectado: 227 pts."
       }
     },
     {
@@ -91,15 +91,15 @@
         "proy_visita": 111,
         "proy_local": 114,
         "total_proyectado": 225,
-        "prob_local": 58.5,
-        "prob_visita": 41.5,
-        "prob_over": 77.2,
+        "prob_local": 58.7,
+        "prob_visita": 41.3,
+        "prob_over": 76.5,
         "linea_total_ref": 213.5,
         "factores_clave": [
           "🪫 Doble Back-to-Back: ambos equipos juegan sin descanso; escenario propenso a ritmo trabado e imprecisiones.",
           "⚡ Ritmo proyectado Equilibrado: DET (15-9) vs BKN (8-16)."
         ],
-        "veredicto_sincero": "📊 VALOR EN EL TOTAL (OVER 213.5): 77.2% de simulaciones respaldan esta tendencia (proyección 225). Partido cerrado en ganador."
+        "veredicto_sincero": "📊 VALOR EN EL TOTAL (OVER 213.5): 76.5% de simulaciones respaldan esta tendencia (proyección 225). Partido cerrado en ganador."
       }
     },
     {
@@ -138,14 +138,14 @@
         "proy_visita": 112,
         "proy_local": 116,
         "total_proyectado": 228,
-        "prob_local": 58.8,
-        "prob_visita": 41.2,
-        "prob_over": 87.1,
+        "prob_local": 58.2,
+        "prob_visita": 41.8,
+        "prob_over": 87.0,
         "linea_total_ref": 210.5,
         "factores_clave": [
           "⚡ Ritmo proyectado Equilibrado: ORL (12-11) vs PHI (18-8)."
         ],
-        "veredicto_sincero": "📊 VALOR EN EL TOTAL (OVER 210.5): 87.1% de simulaciones respaldan esta tendencia (proyección 228). Partido cerrado en ganador."
+        "veredicto_sincero": "📊 VALOR EN EL TOTAL (OVER 210.5): 87.0% de simulaciones respaldan esta tendencia (proyección 228). Partido cerrado en ganador."
       }
     },
     {
@@ -184,15 +184,15 @@
         "proy_visita": 112,
         "proy_local": 114,
         "total_proyectado": 226,
-        "prob_local": 54.8,
-        "prob_visita": 45.2,
-        "prob_over": 80.0,
+        "prob_local": 53.7,
+        "prob_visita": 46.3,
+        "prob_over": 80.5,
         "linea_total_ref": 212.5,
         "factores_clave": [
           "🔋 Fatiga en BOS: llega en Back-to-Back, riesgo de piernas pesadas en el cierre.",
           "⚡ Ritmo proyectado Equilibrado: BOS (17-8) vs WSH (9-16)."
         ],
-        "veredicto_sincero": "📊 VALOR EN EL TOTAL (OVER 212.5): 80.0% de simulaciones respaldan esta tendencia (proyección 226). Partido cerrado en ganador."
+        "veredicto_sincero": "📊 VALOR EN EL TOTAL (OVER 212.5): 80.5% de simulaciones respaldan esta tendencia (proyección 226). Partido cerrado en ganador."
       }
     },
     {
@@ -231,15 +231,15 @@
         "proy_visita": 112,
         "proy_local": 114,
         "total_proyectado": 226,
-        "prob_local": 53.3,
-        "prob_visita": 46.7,
-        "prob_over": 32.4,
+        "prob_local": 54.4,
+        "prob_visita": 45.6,
+        "prob_over": 32.6,
         "linea_total_ref": 233.5,
         "factores_clave": [
           "🔋 Fatiga en CHI: llega en Back-to-Back, riesgo de piernas pesadas en el cierre.",
           "⚡ Ritmo proyectado Equilibrado: CHI (10-14) vs MIA (16-8)."
         ],
-        "veredicto_sincero": "📊 VALOR EN EL TOTAL (UNDER 233.5): 67.6% de simulaciones respaldan esta tendencia (proyección 226). Partido cerrado en ganador."
+        "veredicto_sincero": "📊 VALOR EN EL TOTAL (UNDER 233.5): 67.4% de simulaciones respaldan esta tendencia (proyección 226). Partido cerrado en ganador."
       }
     },
     {
@@ -278,9 +278,9 @@
         "proy_visita": 112,
         "proy_local": 116,
         "total_proyectado": 228,
-        "prob_local": 59.0,
-        "prob_visita": 41.0,
-        "prob_over": 39.3,
+        "prob_local": 58.5,
+        "prob_visita": 41.5,
+        "prob_over": 39.8,
         "linea_total_ref": 232.5,
         "factores_clave": [
           "⚡ Ritmo proyectado Equilibrado: DAL (13-10) vs MIL (5-21)."
@@ -320,18 +320,18 @@
         "win_pct_l5": 0.5
       },
       "analisis": {
-        "marcador_proyectado": "GS 113 - 116 MEM",
-        "proy_visita": 113,
+        "marcador_proyectado": "GS 112 - 116 MEM",
+        "proy_visita": 112,
         "proy_local": 116,
-        "total_proyectado": 229,
-        "prob_local": 59.0,
-        "prob_visita": 41.0,
-        "prob_over": 60.2,
+        "total_proyectado": 228,
+        "prob_local": 59.3,
+        "prob_visita": 40.7,
+        "prob_over": 58.3,
         "linea_total_ref": 224.5,
         "factores_clave": [
           "⚡ Ritmo proyectado Equilibrado: MEM (17-9) vs GS (14-10)."
         ],
-        "veredicto_sincero": "⚖️ PARTIDO PAREJO (GS 113 - 116 MEM): poca ventaja en ganador directo; mejor buscar props individuales de jugadores con volumen seguro."
+        "veredicto_sincero": "⚖️ PARTIDO PAREJO (GS 112 - 116 MEM): poca ventaja en ganador directo; mejor buscar props individuales de jugadores con volumen seguro."
       }
     },
     {
@@ -370,8 +370,8 @@
         "proy_visita": 112,
         "proy_local": 114,
         "total_proyectado": 226,
-        "prob_local": 53.0,
-        "prob_visita": 47.0,
+        "prob_local": 53.5,
+        "prob_visita": 46.5,
         "prob_over": 77.0,
         "linea_total_ref": 214.5,
         "factores_clave": [
@@ -417,14 +417,14 @@
         "proy_visita": 112,
         "proy_local": 116,
         "total_proyectado": 228,
-        "prob_local": 58.8,
-        "prob_visita": 41.2,
-        "prob_over": 64.0,
+        "prob_local": 59.9,
+        "prob_visita": 40.1,
+        "prob_over": 64.5,
         "linea_total_ref": 222.5,
         "factores_clave": [
           "⚡ Ritmo proyectado Equilibrado: PHX (10-14) vs ATL (15-9)."
         ],
-        "veredicto_sincero": "📊 VALOR EN EL TOTAL (OVER 222.5): 64.0% de simulaciones respaldan esta tendencia (proyección 228). Partido cerrado en ganador."
+        "veredicto_sincero": "📊 VALOR EN EL TOTAL (OVER 222.5): 64.5% de simulaciones respaldan esta tendencia (proyección 228). Partido cerrado en ganador."
       }
     },
     {
@@ -463,9 +463,9 @@
         "proy_visita": 112,
         "proy_local": 116,
         "total_proyectado": 228,
-        "prob_local": 59.7,
-        "prob_visita": 40.3,
-        "prob_over": 50.1,
+        "prob_local": 59.1,
+        "prob_visita": 40.9,
+        "prob_over": 48.9,
         "linea_total_ref": 228.5,
         "factores_clave": [
           "⚡ Ritmo proyectado Equilibrado: UTAH (7-19) vs MIN (19-7)."
@@ -509,15 +509,15 @@
         "proy_visita": 110,
         "proy_local": 117,
         "total_proyectado": 227,
-        "prob_local": 67.8,
-        "prob_visita": 32.2,
-        "prob_over": 52.5,
+        "prob_local": 68.1,
+        "prob_visita": 31.9,
+        "prob_over": 53.3,
         "linea_total_ref": 225.5,
         "factores_clave": [
           "🔋 Ventaja física para LAL: NO juega en Back-to-Back de visita; suele caer su intensidad defensiva y efectividad en la segunda mitad.",
           "⚡ Ritmo proyectado Equilibrado: LAL (18-6) vs NO (8-18)."
         ],
-        "veredicto_sincero": "✅ JUGADA FUERTE: LAL (67.8% prob. simulada) tiene clara ventaja de rotación y entorno. Total proyectado: 227 pts."
+        "veredicto_sincero": "✅ JUGADA FUERTE: LAL (68.1% prob. simulada) tiene clara ventaja de rotación y entorno. Total proyectado: 227 pts."
       }
     },
     {
@@ -556,9 +556,9 @@
         "proy_visita": 3,
         "proy_local": 4,
         "total_proyectado": 7,
-        "prob_local": 56.9,
-        "prob_visita": 43.1,
-        "prob_over": 46.0,
+        "prob_local": 57.0,
+        "prob_visita": 43.0,
+        "prob_over": 46.1,
         "linea_total_ref": 6.1,
         "factores_clave": [
           "🥅 Ritmo de hielo y portería: OTT (3.15 GF/J) vs BUF (2.95 GF/J). Verifica confirmación de portero titular antes de entrar al Total."
@@ -602,9 +602,9 @@
         "proy_visita": 3,
         "proy_local": 4,
         "total_proyectado": 7,
-        "prob_local": 56.5,
-        "prob_visita": 43.5,
-        "prob_over": 57.6,
+        "prob_local": 57.1,
+        "prob_visita": 42.9,
+        "prob_over": 57.7,
         "linea_total_ref": 5.5,
         "factores_clave": [
           "🥅 Ritmo de hielo y portería: PHI (3.15 GF/J) vs FLA (2.95 GF/J). Verifica confirmación de portero titular antes de entrar al Total."
@@ -648,8 +648,8 @@
         "proy_visita": 3,
         "proy_local": 4,
         "total_proyectado": 7,
-        "prob_local": 57.2,
-        "prob_visita": 42.8,
+        "prob_local": 56.6,
+        "prob_visita": 43.4,
         "prob_over": 46.9,
         "linea_total_ref": 6.5,
         "factores_clave": [
@@ -694,8 +694,8 @@
         "proy_visita": 3,
         "proy_local": 4,
         "total_proyectado": 7,
-        "prob_local": 56.5,
-        "prob_visita": 43.5,
+        "prob_local": 56.6,
+        "prob_visita": 43.4,
         "prob_over": 46.2,
         "linea_total_ref": 6.5,
         "factores_clave": [
@@ -740,9 +740,9 @@
         "proy_visita": 3,
         "proy_local": 4,
         "total_proyectado": 7,
-        "prob_local": 56.3,
-        "prob_visita": 43.7,
-        "prob_over": 46.7,
+        "prob_local": 56.9,
+        "prob_visita": 43.1,
+        "prob_over": 46.8,
         "linea_total_ref": 6.5,
         "factores_clave": [
           "🥅 Ritmo de hielo y portería: SJ (3.15 GF/J) vs VAN (2.95 GF/J). Verifica confirmación de portero titular antes de entrar al Total."
@@ -786,14 +786,14 @@
         "proy_visita": 21,
         "proy_local": 24,
         "total_proyectado": 45,
-        "prob_local": 59.7,
-        "prob_visita": 40.3,
-        "prob_over": 72.0,
+        "prob_local": 59.8,
+        "prob_visita": 40.2,
+        "prob_over": 71.4,
         "linea_total_ref": 37.5,
         "factores_clave": [
           "🏈 Entorno NFL: Estadio controlado / condiciones estables. Eficiencia anotadora: JAX (23.2 pts) vs PIT (21.5 pts)."
         ],
-        "veredicto_sincero": "📊 VALOR EN EL TOTAL (OVER 37.5): 72.0% de simulaciones respaldan esta tendencia (proyección 45). Partido cerrado en ganador."
+        "veredicto_sincero": "📊 VALOR EN EL TOTAL (OVER 37.5): 71.4% de simulaciones respaldan esta tendencia (proyección 45). Partido cerrado en ganador."
       }
     }
   ],
