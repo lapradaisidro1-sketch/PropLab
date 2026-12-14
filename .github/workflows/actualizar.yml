@@ -2,41 +2,33 @@ name: PropLab Bot
 
 on:
   schedule:
-    - cron: '0 * * * *'
+    - cron: "0 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 jobs:
-  build:
+  actualizar:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.10
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-      - name: Ejecutar PropLab
+          python-version: "3.10"
+
+      - name: Ejecutar actualización PropLab
         env:
-          PROPLINE_API_KEY: ${{ secrets.PROPLINE_API_KEY }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python actualizar.py
+
+      - name: Guardar cambios en GitHub
         run: |
-          set -e
-          python3 actualizar.py
-          python3 motor_simulacion.py
-          python3 picks.py
           git config user.name "PropLab Bot"
           git config user.email "bot@proplab.local"
-          git add sitio/
-          git diff --staged --quiet || git commit -m "chore: update [skip ci]"
+          git add data.json sitio/data.json sitio/.cache_espn_logs.json sitio/.cache_props_us.json
+          git diff --staged --quiet || git commit -m "Actualizar cartelera y props PropLab"
           git push
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: sitio
-      - id: deployment
-        uses: actions/deploy-pages@v4
