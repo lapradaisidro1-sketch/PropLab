@@ -1,659 +1,701 @@
 {
-  "_ts": 1797320634.7700105,
+  "_ts": 1797328522.251013,
   "props": {
     "donovan mitchell|asistencias": {
       "linea": 4.5,
-      "momio_over": 114,
-      "momio_under": -157,
+      "momio_over": -111,
+      "momio_under": -118,
       "casa": "FanDuel"
     },
     "james harden|asistencias": {
       "linea": 6.5,
-      "momio_over": 102,
+      "momio_over": 104,
       "momio_under": -137,
       "casa": "FanDuel"
     },
     "dylan harper|asistencias": {
       "linea": 4.5,
-      "momio_over": -137,
-      "momio_under": 102,
+      "momio_over": -123,
+      "momio_under": -107,
       "casa": "FanDuel"
     },
     "evan mobley|asistencias": {
       "linea": 3.5,
-      "momio_over": 130,
-      "momio_under": -180,
+      "momio_over": 129,
+      "momio_under": -171,
       "casa": "FanDuel"
     },
     "devin vassell|asistencias": {
       "linea": 3.5,
-      "momio_over": 120,
-      "momio_under": -165,
+      "momio_over": 135,
+      "momio_under": -178,
       "casa": "FanDuel"
     },
     "stephon castle|asistencias": {
       "linea": 7.5,
-      "momio_over": 102,
-      "momio_under": -137,
+      "momio_over": -105,
+      "momio_under": -125,
       "casa": "FanDuel"
     },
     "victor wembanyama|asistencias": {
       "linea": 3.5,
-      "momio_over": 120,
-      "momio_under": -162,
+      "momio_over": 108,
+      "momio_under": -143,
       "casa": "FanDuel"
     },
     "jarrett allen|puntos": {
-      "linea": 9.5,
-      "momio_over": -141,
-      "momio_under": 105,
+      "linea": 11.5,
+      "momio_over": -102,
+      "momio_under": -125,
       "casa": "FanDuel"
     },
     "james harden|puntos": {
       "linea": 16.5,
       "momio_over": -117,
-      "momio_under": -117,
+      "momio_under": -109,
       "casa": "FanDuel"
     },
     "dylan harper|puntos": {
-      "linea": 18.5,
-      "momio_over": -124,
-      "momio_under": -109,
+      "linea": 17.5,
+      "momio_over": -121,
+      "momio_under": -105,
       "casa": "FanDuel"
     },
     "julian champagnie|puntos": {
       "linea": 10.5,
-      "momio_over": -104,
-      "momio_under": -132,
+      "momio_over": -103,
+      "momio_under": -124,
       "casa": "FanDuel"
     },
     "meleek thomas|puntos": {
       "linea": 7.5,
-      "momio_over": -129,
-      "momio_under": -105,
+      "momio_over": -130,
+      "momio_under": 102,
       "casa": "FanDuel"
     },
     "sam merrill|puntos": {
       "linea": 7.5,
-      "momio_over": -109,
-      "momio_under": -125,
+      "momio_over": -102,
+      "momio_under": -124,
       "casa": "FanDuel"
     },
     "evan mobley|puntos": {
       "linea": 15.5,
-      "momio_over": -106,
-      "momio_under": -129,
+      "momio_over": -115,
+      "momio_under": -111,
       "casa": "FanDuel"
     },
     "tobias harris|puntos": {
-      "linea": 8.5,
-      "momio_over": -106,
-      "momio_under": -129,
+      "linea": 7.5,
+      "momio_over": -130,
+      "momio_under": 102,
       "casa": "FanDuel"
     },
     "stephon castle|puntos": {
       "linea": 17.5,
-      "momio_over": -115,
-      "momio_under": -117,
+      "momio_over": -110,
+      "momio_under": -116,
       "casa": "FanDuel"
     },
     "devin vassell|puntos": {
-      "linea": 11.5,
-      "momio_over": -109,
-      "momio_under": -124,
+      "linea": 12.5,
+      "momio_over": -105,
+      "momio_under": -122,
       "casa": "FanDuel"
     },
     "donovan mitchell|puntos": {
       "linea": 24.5,
-      "momio_over": -112,
-      "momio_under": -121,
+      "momio_over": -119,
+      "momio_under": -107,
       "casa": "FanDuel"
     },
     "victor wembanyama|puntos": {
       "linea": 32.5,
-      "momio_over": -108,
-      "momio_under": -125,
+      "momio_over": -114,
+      "momio_under": -112,
       "casa": "FanDuel"
     },
     "peyton watson|puntos": {
       "linea": 10.5,
-      "momio_over": -115,
-      "momio_under": -118,
+      "momio_over": -107,
+      "momio_under": -119,
       "casa": "FanDuel"
     },
     "jarrett allen|pra": {
-      "linea": 19.5,
-      "momio_over": -118,
-      "momio_under": -112,
+      "linea": 20.5,
+      "momio_over": -112,
+      "momio_under": -117,
       "casa": "FanDuel"
     },
     "victor wembanyama|pra": {
-      "linea": 48.5,
-      "momio_over": -118,
-      "momio_under": -114,
+      "linea": 49.5,
+      "momio_over": -108,
+      "momio_under": -122,
       "casa": "FanDuel"
     },
     "james harden|pra": {
       "linea": 28.5,
-      "momio_over": -103,
-      "momio_under": -132,
+      "momio_over": -104,
+      "momio_under": -126,
       "casa": "FanDuel"
     },
     "dylan harper|pra": {
-      "linea": 28.5,
-      "momio_over": -117,
-      "momio_under": -115,
+      "linea": 27.5,
+      "momio_over": -111,
+      "momio_under": -118,
       "casa": "FanDuel"
     },
     "julian champagnie|pra": {
       "linea": 17.5,
-      "momio_over": -110,
-      "momio_under": -124,
+      "momio_over": -111,
+      "momio_under": -119,
       "casa": "FanDuel"
     },
     "evan mobley|pra": {
       "linea": 26.5,
-      "momio_over": -108,
-      "momio_under": -127,
+      "momio_over": -122,
+      "momio_under": -107,
       "casa": "FanDuel"
     },
     "sam merrill|pra": {
-      "linea": 12.5,
-      "momio_over": 102,
-      "momio_under": -139,
+      "linea": 11.5,
+      "momio_over": -111,
+      "momio_under": -118,
       "casa": "FanDuel"
     },
     "peyton watson|pra": {
-      "linea": 17.5,
-      "momio_over": -103,
-      "momio_under": -134,
+      "linea": 16.5,
+      "momio_over": -112,
+      "momio_under": -117,
       "casa": "FanDuel"
     },
     "stephon castle|pra": {
       "linea": 30.5,
-      "momio_over": -121,
-      "momio_under": -112,
+      "momio_over": -125,
+      "momio_under": -105,
       "casa": "FanDuel"
     },
     "devin vassell|pra": {
       "linea": 19.5,
-      "momio_over": 100,
-      "momio_under": -136,
+      "momio_over": -120,
+      "momio_under": -109,
       "casa": "FanDuel"
     },
     "donovan mitchell|pra": {
-      "linea": 33.5,
-      "momio_over": -120,
+      "linea": 34.5,
+      "momio_over": -116,
       "momio_under": -113,
       "casa": "FanDuel"
     },
     "jarrett allen|rebotes": {
       "linea": 7.5,
-      "momio_over": -110,
-      "momio_under": -122,
+      "momio_over": -114,
+      "momio_under": -115,
       "casa": "FanDuel"
     },
     "donovan mitchell|rebotes": {
       "linea": 4.5,
-      "momio_over": -132,
-      "momio_under": -103,
+      "momio_over": -123,
+      "momio_under": -107,
       "casa": "FanDuel"
     },
     "james harden|rebotes": {
       "linea": 4.5,
-      "momio_over": -122,
-      "momio_under": -110,
+      "momio_over": -119,
+      "momio_under": -111,
       "casa": "FanDuel"
     },
     "dylan harper|rebotes": {
       "linea": 4.5,
-      "momio_over": -115,
-      "momio_under": -117,
+      "momio_over": -110,
+      "momio_under": -120,
       "casa": "FanDuel"
     },
     "evan mobley|rebotes": {
       "linea": 7.5,
-      "momio_over": -115,
-      "momio_under": -117,
+      "momio_over": -120,
+      "momio_under": -109,
       "casa": "FanDuel"
     },
     "julian champagnie|rebotes": {
       "linea": 5.5,
-      "momio_over": 112,
-      "momio_under": -152,
+      "momio_over": 107,
+      "momio_under": -142,
       "casa": "FanDuel"
     },
     "tobias harris|rebotes": {
       "linea": 3.5,
-      "momio_over": -113,
-      "momio_under": -120,
+      "momio_over": -112,
+      "momio_under": -118,
       "casa": "FanDuel"
     },
     "stephon castle|rebotes": {
       "linea": 5.5,
-      "momio_over": -117,
-      "momio_under": -115,
+      "momio_over": -122,
+      "momio_under": -108,
       "casa": "FanDuel"
     },
     "devin vassell|rebotes": {
       "linea": 4.5,
-      "momio_over": 128,
-      "momio_under": -177,
+      "momio_over": 121,
+      "momio_under": -160,
       "casa": "FanDuel"
     },
     "sam merrill|rebotes": {
       "linea": 2.5,
-      "momio_over": 115,
+      "momio_over": 119,
       "momio_under": -157,
       "casa": "FanDuel"
     },
     "victor wembanyama|rebotes": {
       "linea": 12.5,
-      "momio_over": -130,
-      "momio_under": -104,
+      "momio_over": -122,
+      "momio_under": -108,
       "casa": "FanDuel"
     },
     "peyton watson|rebotes": {
-      "linea": 4.5,
-      "momio_over": 116,
-      "momio_under": -157,
+      "linea": 3.5,
+      "momio_over": -159,
+      "momio_under": 121,
       "casa": "FanDuel"
     },
     "dylan harper|triples": {
-      "linea": 1.5,
-      "momio_over": 170,
-      "momio_under": -240,
+      "linea": 0.5,
+      "momio_over": -242,
+      "momio_under": 180,
       "casa": "FanDuel"
     },
     "james harden|triples": {
       "linea": 2.5,
-      "momio_over": 105,
-      "momio_under": -141,
+      "momio_over": 115,
+      "momio_under": -151,
       "casa": "FanDuel"
     },
     "julian champagnie|triples": {
       "linea": 2.5,
-      "momio_over": 105,
-      "momio_under": -141,
+      "momio_over": 108,
+      "momio_under": -142,
       "casa": "FanDuel"
     },
     "evan mobley|triples": {
       "linea": 1.5,
-      "momio_over": 148,
-      "momio_under": -205,
+      "momio_over": 127,
+      "momio_under": -168,
       "casa": "FanDuel"
     },
     "victor wembanyama|triples": {
       "linea": 2.5,
-      "momio_over": 132,
-      "momio_under": -180,
+      "momio_over": 119,
+      "momio_under": -157,
       "casa": "FanDuel"
     },
     "devin vassell|triples": {
       "linea": 2.5,
-      "momio_over": 130,
-      "momio_under": -180,
+      "momio_over": 125,
+      "momio_under": -165,
       "casa": "FanDuel"
     },
     "stephon castle|triples": {
       "linea": 1.5,
-      "momio_over": -165,
-      "momio_under": 120,
+      "momio_over": -171,
+      "momio_under": 129,
       "casa": "FanDuel"
     },
     "donovan mitchell|triples": {
       "linea": 2.5,
-      "momio_over": 110,
-      "momio_under": -150,
+      "momio_over": 111,
+      "momio_under": -146,
       "casa": "FanDuel"
     },
     "peyton watson|triples": {
       "linea": 1.5,
-      "momio_over": 120,
-      "momio_under": -162,
+      "momio_over": 160,
+      "momio_under": -213,
       "casa": "FanDuel"
-    },
-    "sam merrill|asistencias": {
-      "linea": 1.5,
-      "momio_over": -186,
-      "momio_under": 135,
-      "casa": "BetRivers"
     },
     "peyton watson|asistencias": {
       "linea": 1.5,
-      "momio_over": -190,
-      "momio_under": 138,
-      "casa": "BetRivers"
+      "momio_over": -144,
+      "momio_under": 110,
+      "casa": "DraftKings"
+    },
+    "sam merrill|asistencias": {
+      "linea": 1.5,
+      "momio_over": -137,
+      "momio_under": 104,
+      "casa": "DraftKings"
     },
     "julian champagnie|asistencias": {
       "linea": 1.5,
-      "momio_over": -141,
-      "momio_under": 105,
-      "casa": "BetRivers"
+      "momio_over": -133,
+      "momio_under": 101,
+      "casa": "DraftKings"
+    },
+    "jarrett allen|asistencias": {
+      "linea": 1.5,
+      "momio_over": 115,
+      "momio_under": -151,
+      "casa": "DraftKings"
     },
     "sam merrill|triples": {
       "linea": 1.5,
-      "momio_over": -118,
-      "momio_under": -114,
-      "casa": "BetRivers"
-    },
-    "tobias harris|triples": {
-      "linea": 0.5,
-      "momio_over": -175,
-      "momio_under": 125,
-      "casa": "BetRivers"
+      "momio_over": -104,
+      "momio_under": -126,
+      "casa": "DraftKings"
     },
     "meleek thomas|triples": {
       "linea": 1.5,
       "momio_over": 128,
-      "momio_under": -177,
-      "casa": "BetRivers"
+      "momio_under": -170,
+      "casa": "DraftKings"
+    },
+    "tobias harris|triples": {
+      "linea": 0.5,
+      "momio_over": -148,
+      "momio_under": 113,
+      "casa": "DraftKings"
     },
     "nikola jokic|asistencias": {
-      "linea": 9.5,
-      "momio_over": 102,
-      "momio_under": -132,
+      "linea": 10.5,
+      "momio_over": 185,
+      "momio_under": -250,
       "casa": "DraftKings"
     },
     "deni avdija|asistencias": {
-      "linea": 6.5,
-      "momio_over": -122,
-      "momio_under": -106,
+      "linea": 7.5,
+      "momio_over": 145,
+      "momio_under": -190,
       "casa": "DraftKings"
     },
     "ja morant|asistencias": {
-      "linea": 6.5,
-      "momio_over": -106,
-      "momio_under": -122,
+      "linea": 7.5,
+      "momio_over": 170,
+      "momio_under": -230,
       "casa": "DraftKings"
     },
     "jamal murray|asistencias": {
       "linea": 5.5,
-      "momio_over": 115,
-      "momio_under": -149,
+      "momio_over": 125,
+      "momio_under": -165,
+      "casa": "DraftKings"
+    },
+    "scoot henderson|asistencias": {
+      "linea": 2.5,
+      "momio_over": -105,
+      "momio_under": -125,
       "casa": "DraftKings"
     },
     "donovan clingan|asistencias": {
       "linea": 2.5,
-      "momio_over": 107,
-      "momio_under": -139,
+      "momio_over": 100,
+      "momio_under": -130,
       "casa": "DraftKings"
     },
     "christian braun|asistencias": {
       "linea": 2.5,
-      "momio_over": 109,
-      "momio_under": -141,
+      "momio_over": 105,
+      "momio_under": -135,
       "casa": "DraftKings"
     },
     "aaron gordon|asistencias": {
       "linea": 2.5,
-      "momio_over": 118,
-      "momio_under": -154,
+      "momio_over": 120,
+      "momio_under": -160,
       "casa": "DraftKings"
     },
     "cameron johnson|asistencias": {
       "linea": 2.5,
-      "momio_over": 128,
-      "momio_under": -167,
+      "momio_over": 145,
+      "momio_under": -190,
       "casa": "DraftKings"
     },
     "toumani camara|asistencias": {
       "linea": 1.5,
       "momio_over": -120,
-      "momio_under": -108,
+      "momio_under": -110,
       "casa": "DraftKings"
     },
     "deni avdija|puntos": {
-      "linea": 25.5,
-      "momio_over": -109,
-      "momio_under": -119,
+      "linea": 30.5,
+      "momio_over": 215,
+      "momio_under": -295,
       "casa": "DraftKings"
     },
     "nikola jokic|puntos": {
-      "linea": 24.5,
-      "momio_over": -115,
-      "momio_under": -112,
+      "linea": 29.5,
+      "momio_over": 205,
+      "momio_under": -280,
       "casa": "DraftKings"
     },
     "jamal murray|puntos": {
-      "linea": 24.5,
-      "momio_over": -118,
-      "momio_under": -110,
+      "linea": 28.5,
+      "momio_over": 185,
+      "momio_under": -250,
       "casa": "DraftKings"
     },
     "ja morant|puntos": {
-      "linea": 19.5,
-      "momio_over": -118,
-      "momio_under": -110,
+      "linea": 23.5,
+      "momio_over": 210,
+      "momio_under": -290,
+      "casa": "DraftKings"
+    },
+    "scoot henderson|puntos": {
+      "linea": 17.5,
+      "momio_over": 170,
+      "momio_under": -230,
       "casa": "DraftKings"
     },
     "toumani camara|puntos": {
-      "linea": 13.5,
-      "momio_over": -123,
-      "momio_under": -105,
+      "linea": 17.5,
+      "momio_over": 185,
+      "momio_under": -250,
       "casa": "DraftKings"
     },
     "donovan clingan|puntos": {
-      "linea": 12.5,
-      "momio_over": -120,
-      "momio_under": -108,
+      "linea": 16.5,
+      "momio_over": 210,
+      "momio_under": -290,
       "casa": "DraftKings"
     },
     "christian braun|puntos": {
-      "linea": 11.5,
-      "momio_over": -120,
-      "momio_under": -108,
+      "linea": 14.5,
+      "momio_over": 185,
+      "momio_under": -250,
       "casa": "DraftKings"
     },
     "cameron johnson|puntos": {
-      "linea": 11.5,
-      "momio_over": -102,
-      "momio_under": -127,
+      "linea": 14.5,
+      "momio_over": 210,
+      "momio_under": -290,
       "casa": "DraftKings"
     },
     "demar derozan|puntos": {
-      "linea": 9.5,
-      "momio_over": -122,
-      "momio_under": -106,
+      "linea": 13.5,
+      "momio_over": 210,
+      "momio_under": -290,
       "casa": "DraftKings"
     },
     "aaron gordon|puntos": {
+      "linea": 11.5,
+      "momio_over": 165,
+      "momio_under": -220,
+      "casa": "DraftKings"
+    },
+    "julian strawther|puntos": {
+      "linea": 11.5,
+      "momio_over": 205,
+      "momio_under": -280,
+      "casa": "DraftKings"
+    },
+    "sidy cissoko|puntos": {
       "linea": 9.5,
-      "momio_over": -114,
-      "momio_under": -114,
+      "momio_over": 165,
+      "momio_under": -220,
       "casa": "DraftKings"
     },
     "nikola jokic|pra": {
-      "linea": 46.5,
-      "momio_over": -105,
-      "momio_under": -123,
+      "linea": 47.5,
+      "momio_over": 105,
+      "momio_under": -135,
       "casa": "DraftKings"
     },
     "deni avdija|pra": {
-      "linea": 40.5,
-      "momio_over": -102,
-      "momio_under": -127,
+      "linea": 41.5,
+      "momio_over": 105,
+      "momio_under": -135,
       "casa": "DraftKings"
     },
     "jamal murray|pra": {
-      "linea": 34.5,
-      "momio_over": -111,
-      "momio_under": -116,
+      "linea": 35.5,
+      "momio_over": 110,
+      "momio_under": -145,
       "casa": "DraftKings"
     },
     "ja morant|pra": {
-      "linea": 29.5,
-      "momio_over": -114,
-      "momio_under": -114,
+      "linea": 30.5,
+      "momio_over": 115,
+      "momio_under": -150,
       "casa": "DraftKings"
     },
     "donovan clingan|pra": {
-      "linea": 28.5,
-      "momio_over": 103,
-      "momio_under": -133,
+      "linea": 29.5,
+      "momio_over": 115,
+      "momio_under": -150,
       "casa": "DraftKings"
     },
     "toumani camara|pra": {
-      "linea": 20.5,
-      "momio_over": -109,
-      "momio_under": -119,
+      "linea": 22.5,
+      "momio_over": 125,
+      "momio_under": -165,
+      "casa": "DraftKings"
+    },
+    "scoot henderson|pra": {
+      "linea": 21.5,
+      "momio_over": 120,
+      "momio_under": -160,
       "casa": "DraftKings"
     },
     "christian braun|pra": {
-      "linea": 18.5,
-      "momio_over": -123,
-      "momio_under": -105,
+      "linea": 20.5,
+      "momio_over": 130,
+      "momio_under": -170,
       "casa": "DraftKings"
     },
     "cameron johnson|pra": {
-      "linea": 16.5,
-      "momio_over": -122,
-      "momio_under": -106,
+      "linea": 18.5,
+      "momio_over": 130,
+      "momio_under": -170,
       "casa": "DraftKings"
     },
     "aaron gordon|pra": {
-      "linea": 16.5,
-      "momio_over": -118,
-      "momio_under": -110,
+      "linea": 18.5,
+      "momio_over": 135,
+      "momio_under": -180,
       "casa": "DraftKings"
     },
     "donovan clingan|rebotes": {
-      "linea": 12.5,
-      "momio_over": 103,
-      "momio_under": -133,
+      "linea": 13.5,
+      "momio_over": 155,
+      "momio_under": -210,
       "casa": "DraftKings"
     },
     "nikola jokic|rebotes": {
-      "linea": 11.5,
-      "momio_over": -103,
-      "momio_under": -125,
+      "linea": 13.5,
+      "momio_over": 180,
+      "momio_under": -245,
       "casa": "DraftKings"
     },
     "deni avdija|rebotes": {
-      "linea": 7.5,
-      "momio_over": -101,
-      "momio_under": -128,
-      "casa": "DraftKings"
-    },
-    "christian braun|rebotes": {
-      "linea": 4.5,
-      "momio_over": -102,
-      "momio_under": -127,
+      "linea": 8.5,
+      "momio_over": 175,
+      "momio_under": -240,
       "casa": "DraftKings"
     },
     "aaron gordon|rebotes": {
-      "linea": 4.5,
-      "momio_over": -106,
-      "momio_under": -122,
+      "linea": 5.5,
+      "momio_over": 165,
+      "momio_under": -220,
+      "casa": "DraftKings"
+    },
+    "christian braun|rebotes": {
+      "linea": 5.5,
+      "momio_over": 180,
+      "momio_under": -245,
       "casa": "DraftKings"
     },
     "toumani camara|rebotes": {
-      "linea": 4.5,
-      "momio_over": -110,
-      "momio_under": -118,
+      "linea": 5.5,
+      "momio_over": 190,
+      "momio_under": -260,
       "casa": "DraftKings"
     },
     "jamal murray|rebotes": {
       "linea": 4.5,
-      "momio_over": 122,
-      "momio_under": -159,
+      "momio_over": 115,
+      "momio_under": -150,
+      "casa": "DraftKings"
+    },
+    "sidy cissoko|rebotes": {
+      "linea": 3.5,
+      "momio_over": 125,
+      "momio_under": -165,
+      "casa": "DraftKings"
+    },
+    "julian strawther|rebotes": {
+      "linea": 3.5,
+      "momio_over": 125,
+      "momio_under": -165,
       "casa": "DraftKings"
     },
     "cameron johnson|rebotes": {
       "linea": 3.5,
-      "momio_over": 130,
-      "momio_under": -169,
+      "momio_over": 135,
+      "momio_under": -180,
       "casa": "DraftKings"
     },
     "ja morant|rebotes": {
       "linea": 3.5,
       "momio_over": 130,
-      "momio_under": -169,
+      "momio_under": -170,
+      "casa": "DraftKings"
+    },
+    "scoot henderson|rebotes": {
+      "linea": 3.5,
+      "momio_over": 200,
+      "momio_under": -275,
       "casa": "DraftKings"
     },
     "toumani camara|triples": {
-      "linea": 2.5,
-      "momio_over": -133,
-      "momio_under": 103,
+      "linea": 3.5,
+      "momio_over": 160,
+      "momio_under": -215,
       "casa": "DraftKings"
     },
     "jamal murray|triples": {
-      "linea": 2.5,
-      "momio_over": -130,
-      "momio_under": 100,
+      "linea": 3.5,
+      "momio_over": 180,
+      "momio_under": -245,
       "casa": "DraftKings"
     },
     "deni avdija|triples": {
       "linea": 2.5,
-      "momio_over": 144,
-      "momio_under": -189,
+      "momio_over": 120,
+      "momio_under": -160,
+      "casa": "DraftKings"
+    },
+    "scoot henderson|triples": {
+      "linea": 2.5,
+      "momio_over": 145,
+      "momio_under": -190,
       "casa": "DraftKings"
     },
     "cameron johnson|triples": {
-      "linea": 1.5,
-      "momio_over": -182,
-      "momio_under": 139,
+      "linea": 2.5,
+      "momio_over": 170,
+      "momio_under": -230,
       "casa": "DraftKings"
     },
     "ja morant|triples": {
-      "linea": 1.5,
-      "momio_over": -156,
-      "momio_under": 120,
+      "linea": 2.5,
+      "momio_over": 185,
+      "momio_under": -250,
       "casa": "DraftKings"
     },
     "nikola jokic|triples": {
       "linea": 1.5,
       "momio_over": -110,
-      "momio_under": -118,
+      "momio_under": -120,
+      "casa": "DraftKings"
+    },
+    "julian strawther|triples": {
+      "linea": 1.5,
+      "momio_over": 105,
+      "momio_under": -135,
       "casa": "DraftKings"
     },
     "christian braun|triples": {
       "linea": 1.5,
-      "momio_over": 126,
-      "momio_under": -164,
+      "momio_over": 125,
+      "momio_under": -165,
+      "casa": "DraftKings"
+    },
+    "sidy cissoko|triples": {
+      "linea": 1.5,
+      "momio_over": 130,
+      "momio_under": -170,
       "casa": "DraftKings"
     },
     "aaron gordon|triples": {
       "linea": 0.5,
       "momio_over": -200,
-      "momio_under": 153,
+      "momio_under": 150,
       "casa": "DraftKings"
     },
     "donovan clingan|triples": {
       "linea": 0.5,
       "momio_over": -200,
-      "momio_under": 151,
+      "momio_under": 150,
       "casa": "DraftKings"
-    },
-    "scoot henderson|asistencias": {
-      "linea": 2.5,
-      "momio_over": -101,
-      "momio_under": -128,
-      "casa": "BetOnline.ag"
-    },
-    "scoot henderson|puntos": {
-      "linea": 14.5,
-      "momio_over": -106,
-      "momio_under": -122,
-      "casa": "BetOnline.ag"
-    },
-    "scoot henderson|pra": {
-      "linea": 19.5,
-      "momio_over": -115,
-      "momio_under": -112,
-      "casa": "BetOnline.ag"
-    },
-    "scoot henderson|rebotes": {
-      "linea": 2.5,
-      "momio_over": -116,
-      "momio_under": -111,
-      "casa": "BetOnline.ag"
-    },
-    "scoot henderson|triples": {
-      "linea": 2.5,
-      "momio_over": 164,
-      "momio_under": -217,
-      "casa": "BetOnline.ag"
     },
     "charlie mcavoy|asistencias": {
       "linea": 0.5,
@@ -667,16 +709,16 @@
       "momio_under": -150,
       "casa": "DraftKings"
     },
-    "morgan geekie|asistencias": {
-      "linea": 0.5,
-      "momio_over": 120,
-      "momio_under": -165,
-      "casa": "DraftKings"
-    },
     "seth jones|asistencias": {
       "linea": 0.5,
       "momio_over": 120,
       "momio_under": -160,
+      "casa": "DraftKings"
+    },
+    "morgan geekie|asistencias": {
+      "linea": 0.5,
+      "momio_over": 125,
+      "momio_under": -175,
       "casa": "DraftKings"
     },
     "pavel zacha|asistencias": {
@@ -688,7 +730,7 @@
     "brady tkachuk|asistencias": {
       "linea": 0.5,
       "momio_over": 135,
-      "momio_under": -185,
+      "momio_under": -180,
       "casa": "DraftKings"
     },
     "jj peterka|asistencias": {
@@ -723,7 +765,7 @@
     },
     "sam reinhart|puntos": {
       "linea": 0.5,
-      "momio_over": -180,
+      "momio_over": -185,
       "momio_under": 135,
       "casa": "DraftKings"
     },
@@ -745,16 +787,16 @@
       "momio_under": 120,
       "casa": "DraftKings"
     },
-    "jj peterka|puntos": {
-      "linea": 0.5,
-      "momio_over": -145,
-      "momio_under": 110,
-      "casa": "DraftKings"
-    },
     "carter verhaeghe|puntos": {
       "linea": 0.5,
       "momio_over": -140,
       "momio_under": 100,
+      "casa": "DraftKings"
+    },
+    "jj peterka|puntos": {
+      "linea": 0.5,
+      "momio_over": -140,
+      "momio_under": 105,
       "casa": "DraftKings"
     },
     "charlie mcavoy|puntos": {
@@ -765,8 +807,8 @@
     },
     "casey mittelstadt|puntos": {
       "linea": 0.5,
-      "momio_over": -115,
-      "momio_under": -115,
+      "momio_over": -110,
+      "momio_under": -120,
       "casa": "DraftKings"
     },
     "seth jones|puntos": {
@@ -777,8 +819,8 @@
     },
     "sam bennett|puntos": {
       "linea": 0.5,
-      "momio_over": 100,
-      "momio_under": -135,
+      "momio_over": -105,
+      "momio_under": -130,
       "casa": "DraftKings"
     },
     "brad marchand|puntos": {
@@ -807,14 +849,14 @@
     },
     "jj peterka|tiros": {
       "linea": 2.5,
-      "momio_over": 130,
-      "momio_under": -175,
+      "momio_over": 135,
+      "momio_under": -185,
       "casa": "DraftKings"
     },
     "morgan geekie|tiros": {
       "linea": 2.5,
-      "momio_over": 130,
-      "momio_under": -175,
+      "momio_over": 135,
+      "momio_under": -185,
       "casa": "DraftKings"
     },
     "sam bennett|tiros": {
@@ -831,14 +873,14 @@
     },
     "pavel zacha|tiros": {
       "linea": 1.5,
-      "momio_over": -185,
-      "momio_under": 135,
+      "momio_over": -170,
+      "momio_under": 125,
       "casa": "DraftKings"
     },
     "james hagens|tiros": {
       "linea": 1.5,
-      "momio_over": -160,
-      "momio_under": 120,
+      "momio_over": -150,
+      "momio_under": 110,
       "casa": "DraftKings"
     },
     "seth jones|tiros": {
@@ -855,231 +897,27 @@
     },
     "fraser minten|tiros": {
       "linea": 1.5,
-      "momio_over": -140,
-      "momio_under": 105,
+      "momio_over": -130,
+      "momio_under": -105,
       "casa": "DraftKings"
     },
     "charlie mcavoy|tiros": {
       "linea": 1.5,
-      "momio_over": -125,
-      "momio_under": -105,
+      "momio_over": -115,
+      "momio_under": -115,
       "casa": "DraftKings"
     },
     "casey mittelstadt|tiros": {
       "linea": 1.5,
-      "momio_over": 100,
-      "momio_under": -135,
+      "momio_over": 105,
+      "momio_under": -145,
       "casa": "DraftKings"
     },
     "matthew poitras|tiros": {
       "linea": 1.5,
-      "momio_over": 105,
-      "momio_under": -140,
+      "momio_over": 110,
+      "momio_under": -145,
       "casa": "DraftKings"
-    },
-    "mason lohrei|goles": {
-      "linea": 1.5,
-      "momio_over": 6000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "aaron ekblad|goles": {
-      "linea": 1.5,
-      "momio_over": 9000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "sam reinhart|goles": {
-      "linea": 2.5,
-      "momio_over": 5000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "jj peterka|goles": {
-      "linea": 1.5,
-      "momio_over": 1050,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "casey mittelstadt|goles": {
-      "linea": 2.5,
-      "momio_over": 9000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "frederic brunet|goles": {
-      "linea": 1.5,
-      "momio_over": 5500,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "aleksander barkov|goles": {
-      "linea": 2.5,
-      "momio_over": 9000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "morgan geekie|goles": {
-      "linea": 2.5,
-      "momio_over": 5500,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "seth jones|goles": {
-      "linea": 1.5,
-      "momio_over": 5000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "marat khusnutdinov|goles": {
-      "linea": 1.5,
-      "momio_over": 4000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "bokondji imama|goles": {
-      "linea": 1.5,
-      "momio_over": 8000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "carter verhaeghe|goles": {
-      "linea": 1.5,
-      "momio_over": 1050,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "will borgen|goles": {
-      "linea": 1.5,
-      "momio_over": 9000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "anton lundell|goles": {
-      "linea": 1.5,
-      "momio_over": 2400,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "brady tkachuk|goles": {
-      "linea": 2.5,
-      "momio_over": 4000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "fraser minten|goles": {
-      "linea": 1.5,
-      "momio_over": 1600,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "eetu luostarinen|goles": {
-      "linea": 1.5,
-      "momio_over": 5500,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "sam bennett|goles": {
-      "linea": 2.5,
-      "momio_over": 7500,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "lars eller|goles": {
-      "linea": 1.5,
-      "momio_over": 9000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "sandis vilmanis|goles": {
-      "linea": 1.5,
-      "momio_over": 4500,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "niko mikkola|goles": {
-      "linea": 1.5,
-      "momio_over": 9000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "ivan ivan|goles": {
-      "linea": 1.5,
-      "momio_over": 4500,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "james hagens|goles": {
-      "linea": 1.5,
-      "momio_over": 1800,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "gustav forsling|goles": {
-      "linea": 1.5,
-      "momio_over": 8000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "garnet hathaway|goles": {
-      "linea": 1.5,
-      "momio_over": 8000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "pavel zacha|goles": {
-      "linea": 1.5,
-      "momio_over": 1150,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "brad marchand|goles": {
-      "linea": 1.5,
-      "momio_over": 2200,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "charlie mcavoy|goles": {
-      "linea": 1.5,
-      "momio_over": 4500,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "connor clifton|goles": {
-      "linea": 1.5,
-      "momio_over": 8000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "matthew poitras|goles": {
-      "linea": 1.5,
-      "momio_over": 3300,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "mark kastelic|goles": {
-      "linea": 1.5,
-      "momio_over": 7000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "jonathan aspirot|goles": {
-      "linea": 1.5,
-      "momio_over": 5000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "tanner jeannot|goles": {
-      "linea": 1.5,
-      "momio_over": 5500,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "sean kuraly|goles": {
-      "linea": 1.5,
-      "momio_over": 5500,
-      "momio_under": -110,
-      "casa": "BetRivers"
     },
     "rasmus dahlin|asistencias": {
       "linea": 0.5,
@@ -1117,16 +955,16 @@
       "momio_under": -235,
       "casa": "DraftKings"
     },
-    "matt coronato|asistencias": {
-      "linea": 0.5,
-      "momio_over": 170,
-      "momio_under": -230,
-      "casa": "DraftKings"
-    },
     "morgan frost|asistencias": {
       "linea": 0.5,
       "momio_over": 170,
       "momio_under": -235,
+      "casa": "DraftKings"
+    },
+    "matt coronato|asistencias": {
+      "linea": 0.5,
+      "momio_over": 175,
+      "momio_under": -240,
       "casa": "DraftKings"
     },
     "josh doan|asistencias": {
@@ -1160,9 +998,9 @@
       "casa": "DraftKings"
     },
     "tage thompson|puntos": {
-      "linea": 0.5,
-      "momio_over": -245,
-      "momio_under": 180,
+      "linea": 1.5,
+      "momio_over": 180,
+      "momio_under": -245,
       "casa": "DraftKings"
     },
     "rasmus dahlin|puntos": {
@@ -1237,223 +1075,97 @@
       "momio_under": -205,
       "casa": "DraftKings"
     },
-    "jonathan castagna|goles": {
-      "linea": 1.5,
-      "momio_over": 6600,
-      "momio_under": -110,
-      "casa": "BetRivers"
+    "tage thompson|tiros": {
+      "linea": 3.5,
+      "momio_over": 115,
+      "momio_under": -155,
+      "casa": "DraftKings"
     },
-    "andreas englund|goles": {
-      "linea": 1.5,
-      "momio_over": 8000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "beck malenstyn|goles": {
-      "linea": 1.5,
-      "momio_over": 6600,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "olen zellweger|goles": {
-      "linea": 1.5,
-      "momio_over": 7500,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "conor timmins|goles": {
-      "linea": 1.5,
-      "momio_over": 9000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "peyton krebs|goles": {
-      "linea": 1.5,
-      "momio_over": 3500,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "joel farabee|goles": {
+    "jack quinn|tiros": {
       "linea": 2.5,
-      "momio_over": 5500,
-      "momio_under": -110,
-      "casa": "BetRivers"
+      "momio_over": -170,
+      "momio_under": 125,
+      "casa": "DraftKings"
     },
-    "zach benson|goles": {
+    "rasmus dahlin|tiros": {
       "linea": 2.5,
-      "momio_over": 6600,
-      "momio_under": -110,
-      "casa": "BetRivers"
+      "momio_over": -145,
+      "momio_under": 105,
+      "casa": "DraftKings"
     },
-    "matt coronato|goles": {
-      "linea": 1.5,
-      "momio_over": 1100,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "tage thompson|goles": {
+    "zach benson|tiros": {
       "linea": 2.5,
-      "momio_over": 2400,
-      "momio_under": -110,
-      "casa": "BetRivers"
+      "momio_over": 105,
+      "momio_under": -145,
+      "casa": "DraftKings"
     },
-    "owen power|goles": {
-      "linea": 1.5,
-      "momio_over": 6000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "mikael backlund|goles": {
-      "linea": 1.5,
-      "momio_over": 3400,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "matvei gridin|goles": {
-      "linea": 1.5,
-      "momio_over": 2000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "tyson kozak|goles": {
-      "linea": 1.5,
-      "momio_over": 5500,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "jiri kulich|goles": {
-      "linea": 1.5,
-      "momio_over": 1900,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "ryan strome|goles": {
-      "linea": 1.5,
-      "momio_over": 3500,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "jason zucker|goles": {
-      "linea": 1.5,
-      "momio_over": 2200,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "jack quinn|goles": {
+    "josh doan|tiros": {
       "linea": 2.5,
-      "momio_over": 5500,
-      "momio_under": -110,
-      "casa": "BetRivers"
+      "momio_over": 120,
+      "momio_under": -160,
+      "casa": "DraftKings"
     },
-    "adam klapka|goles": {
-      "linea": 1.5,
-      "momio_over": 4000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "martin pospisil|goles": {
-      "linea": 1.5,
-      "momio_over": 4500,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "louis crevier|goles": {
-      "linea": 1.5,
-      "momio_over": 10000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "josh doan|goles": {
+    "matt coronato|tiros": {
       "linea": 2.5,
-      "momio_over": 9000,
-      "momio_under": -110,
-      "casa": "BetRivers"
+      "momio_over": 125,
+      "momio_under": -170,
+      "casa": "DraftKings"
     },
-    "sam carrick|goles": {
+    "joel farabee|tiros": {
       "linea": 1.5,
-      "momio_over": 5500,
-      "momio_under": -110,
-      "casa": "BetRivers"
+      "momio_over": -190,
+      "momio_under": 140,
+      "casa": "DraftKings"
     },
-    "morgan frost|goles": {
-      "linea": 2.5,
-      "momio_over": 10000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "braden schneider|goles": {
+    "jiri kulich|tiros": {
       "linea": 1.5,
-      "momio_over": 6600,
-      "momio_under": -110,
-      "casa": "BetRivers"
+      "momio_over": -170,
+      "momio_under": 125,
+      "casa": "DraftKings"
     },
-    "jake middleton|goles": {
+    "matvei gridin|tiros": {
       "linea": 1.5,
-      "momio_over": 10000,
-      "momio_under": -110,
-      "casa": "BetRivers"
+      "momio_over": -165,
+      "momio_under": 120,
+      "casa": "DraftKings"
     },
-    "rory kerins|goles": {
+    "mikael backlund|tiros": {
       "linea": 1.5,
-      "momio_over": 4000,
-      "momio_under": -110,
-      "casa": "BetRivers"
+      "momio_over": -150,
+      "momio_under": 110,
+      "casa": "DraftKings"
     },
-    "rasmus dahlin|goles": {
+    "yegor sharangovich|tiros": {
       "linea": 1.5,
-      "momio_over": 2500,
-      "momio_under": -110,
-      "casa": "BetRivers"
+      "momio_over": -130,
+      "momio_under": -105,
+      "casa": "DraftKings"
     },
-    "zayne parekh|goles": {
+    "morgan frost|tiros": {
       "linea": 1.5,
-      "momio_over": 5000,
+      "momio_over": -120,
       "momio_under": -110,
-      "casa": "BetRivers"
+      "casa": "DraftKings"
     },
-    "yan kuznetsov|goles": {
+    "jason zucker|tiros": {
       "linea": 1.5,
-      "momio_over": 10000,
-      "momio_under": -110,
-      "casa": "BetRivers"
+      "momio_over": -105,
+      "momio_under": -130,
+      "casa": "DraftKings"
     },
-    "jonathan huberdeau|goles": {
+    "jonathan huberdeau|tiros": {
       "linea": 1.5,
-      "momio_over": 2400,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "simon nemec|goles": {
-      "linea": 1.5,
-      "momio_over": 6600,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "yegor sharangovich|goles": {
-      "linea": 1.5,
-      "momio_over": 2200,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "zach whitecloud|goles": {
-      "linea": 1.5,
-      "momio_over": 8000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "josh norris|goles": {
-      "linea": 1.5,
-      "momio_over": 2200,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "konsta helenius|goles": {
-      "linea": 1.5,
-      "momio_over": 3300,
-      "momio_under": -110,
-      "casa": "BetRivers"
+      "momio_over": 110,
+      "momio_under": -145,
+      "casa": "DraftKings"
     },
     "shayne gostisbehere|asistencias": {
+      "linea": 0.5,
+      "momio_over": -105,
+      "momio_under": -130,
+      "casa": "DraftKings"
+    },
+    "zach werenski|asistencias": {
       "linea": 0.5,
       "momio_over": -105,
       "momio_under": -130,
@@ -1497,8 +1209,8 @@
     },
     "matthew knies|asistencias": {
       "linea": 0.5,
-      "momio_over": 160,
-      "momio_under": -220,
+      "momio_over": 155,
+      "momio_under": -215,
       "casa": "DraftKings"
     },
     "taylor hall|asistencias": {
@@ -1509,8 +1221,8 @@
     },
     "charlie coyle|asistencias": {
       "linea": 0.5,
-      "momio_over": 180,
-      "momio_under": -250,
+      "momio_over": 175,
+      "momio_under": -240,
       "casa": "DraftKings"
     },
     "logan stankoven|asistencias": {
@@ -1527,14 +1239,14 @@
     },
     "sebastian aho|puntos": {
       "linea": 1.5,
-      "momio_over": 215,
-      "momio_under": -294,
+      "momio_over": 209,
+      "momio_under": -286,
       "casa": "DraftKings"
     },
     "jackson blake|puntos": {
       "linea": 0.5,
       "momio_over": -192,
-      "momio_under": 145,
+      "momio_under": 146,
       "casa": "DraftKings"
     },
     "andrei svechnikov|puntos": {
@@ -1547,6 +1259,12 @@
       "linea": 0.5,
       "momio_over": -155,
       "momio_under": 115,
+      "casa": "DraftKings"
+    },
+    "zach werenski|puntos": {
+      "linea": 0.5,
+      "momio_over": -175,
+      "momio_under": 135,
       "casa": "DraftKings"
     },
     "seth jarvis|puntos": {
@@ -1569,8 +1287,8 @@
     },
     "matthew knies|puntos": {
       "linea": 0.5,
-      "momio_over": -112,
-      "momio_under": -115,
+      "momio_over": -115,
+      "momio_under": -112,
       "casa": "DraftKings"
     },
     "logan stankoven|puntos": {
@@ -1603,10 +1321,52 @@
       "momio_under": 103,
       "casa": "DraftKings"
     },
+    "andrei svechnikov|tiros": {
+      "linea": 2.5,
+      "momio_over": -108,
+      "momio_under": -120,
+      "casa": "DraftKings"
+    },
+    "sebastian aho|tiros": {
+      "linea": 2.5,
+      "momio_over": 104,
+      "momio_under": -135,
+      "casa": "DraftKings"
+    },
+    "seth jarvis|tiros": {
+      "linea": 2.5,
+      "momio_over": -110,
+      "momio_under": -120,
+      "casa": "DraftKings"
+    },
+    "logan stankoven|tiros": {
+      "linea": 2.5,
+      "momio_over": 113,
+      "momio_under": -147,
+      "casa": "DraftKings"
+    },
+    "jackson blake|tiros": {
+      "linea": 2.5,
+      "momio_over": 128,
+      "momio_under": -167,
+      "casa": "DraftKings"
+    },
+    "nikolaj ehlers|tiros": {
+      "linea": 2.5,
+      "momio_over": 135,
+      "momio_under": -185,
+      "casa": "DraftKings"
+    },
     "adam fantilli|tiros": {
       "linea": 1.5,
-      "momio_over": -175,
-      "momio_under": 134,
+      "momio_over": -179,
+      "momio_under": 136,
+      "casa": "DraftKings"
+    },
+    "taylor hall|tiros": {
+      "linea": 1.5,
+      "momio_over": -170,
+      "momio_under": 125,
       "casa": "DraftKings"
     },
     "kent johnson|tiros": {
@@ -1615,10 +1375,22 @@
       "momio_under": 110,
       "casa": "DraftKings"
     },
+    "shayne gostisbehere|tiros": {
+      "linea": 1.5,
+      "momio_over": -135,
+      "momio_under": 104,
+      "casa": "DraftKings"
+    },
     "charlie coyle|tiros": {
       "linea": 1.5,
       "momio_over": -115,
       "momio_under": -112,
+      "casa": "DraftKings"
+    },
+    "sean walker|tiros": {
+      "linea": 1.5,
+      "momio_over": -130,
+      "momio_under": 100,
       "casa": "DraftKings"
     },
     "matthew knies|tiros": {
@@ -1629,51 +1401,27 @@
     },
     "valeri nichushkin|tiros": {
       "linea": 1.5,
-      "momio_over": -115,
-      "momio_under": -120,
+      "momio_over": -110,
+      "momio_under": -125,
+      "casa": "DraftKings"
+    },
+    "jaccob slavin|tiros": {
+      "linea": 1.5,
+      "momio_over": -105,
+      "momio_under": -130,
       "casa": "DraftKings"
     },
     "ivan provorov|tiros": {
       "linea": 1.5,
       "momio_over": 100,
-      "momio_under": -135,
+      "momio_under": -140,
       "casa": "DraftKings"
     },
-    "zach werenski|puntos": {
-      "linea": 0.5,
-      "momio_over": -185,
-      "momio_under": 141,
-      "casa": "BetOnline.ag"
-    },
-    "sebastian aho|tiros": {
-      "linea": 2.5,
-      "momio_over": 107,
-      "momio_under": -139,
-      "casa": "BetOnline.ag"
-    },
-    "andrei svechnikov|tiros": {
-      "linea": 2.5,
-      "momio_over": -111,
-      "momio_under": -116,
-      "casa": "BetOnline.ag"
-    },
-    "shayne gostisbehere|tiros": {
+    "jordan staal|tiros": {
       "linea": 1.5,
-      "momio_over": -135,
-      "momio_under": 104,
-      "casa": "BetOnline.ag"
-    },
-    "jackson blake|tiros": {
-      "linea": 2.5,
-      "momio_over": 128,
-      "momio_under": -167,
-      "casa": "BetOnline.ag"
-    },
-    "logan stankoven|tiros": {
-      "linea": 2.5,
-      "momio_over": 113,
-      "momio_under": -147,
-      "casa": "BetOnline.ag"
+      "momio_over": 115,
+      "momio_under": -150,
+      "casa": "DraftKings"
     },
     "jack hughes|asistencias": {
       "linea": 0.5,
@@ -1773,8 +1521,14 @@
     },
     "jack hughes|puntos": {
       "linea": 1.5,
-      "momio_over": 124,
-      "momio_under": -161,
+      "momio_over": 128,
+      "momio_under": -167,
+      "casa": "DraftKings"
+    },
+    "luke hughes|puntos": {
+      "linea": 0.5,
+      "momio_over": -170,
+      "momio_under": 125,
       "casa": "DraftKings"
     },
     "nico hischier|puntos": {
@@ -1789,16 +1543,10 @@
       "momio_under": 131,
       "casa": "DraftKings"
     },
-    "luke hughes|puntos": {
-      "linea": 0.5,
-      "momio_over": -160,
-      "momio_under": 120,
-      "casa": "DraftKings"
-    },
     "jt miller|puntos": {
       "linea": 0.5,
-      "momio_over": -154,
-      "momio_under": 118,
+      "momio_over": -149,
+      "momio_under": 115,
       "casa": "DraftKings"
     },
     "mika zibanejad|puntos": {
@@ -1827,8 +1575,8 @@
     },
     "connor brown|puntos": {
       "linea": 0.5,
-      "momio_over": -123,
-      "momio_under": -104,
+      "momio_over": -130,
+      "momio_under": 100,
       "casa": "DraftKings"
     },
     "luke evangelista|puntos": {
@@ -1845,8 +1593,8 @@
     },
     "vladimir tarasenko|puntos": {
       "linea": 0.5,
-      "momio_over": 112,
-      "momio_under": -145,
+      "momio_over": 115,
+      "momio_under": -149,
       "casa": "DraftKings"
     },
     "will cuylle|puntos": {
@@ -1869,8 +1617,8 @@
     },
     "jack hughes|tiros": {
       "linea": 3.5,
-      "momio_over": 103,
-      "momio_under": -133,
+      "momio_over": 104,
+      "momio_under": -135,
       "casa": "DraftKings"
     },
     "timo meier|tiros": {
@@ -1879,10 +1627,10 @@
       "momio_under": -156,
       "casa": "DraftKings"
     },
-    "nico hischier|tiros": {
+    "arseny gritsyuk|tiros": {
       "linea": 2.5,
-      "momio_over": 144,
-      "momio_under": -189,
+      "momio_over": 120,
+      "momio_under": -156,
       "casa": "DraftKings"
     },
     "dougie hamilton|tiros": {
@@ -1893,38 +1641,50 @@
     },
     "luke hughes|tiros": {
       "linea": 2.5,
-      "momio_over": 132,
-      "momio_under": -172,
+      "momio_over": 130,
+      "momio_under": -169,
       "casa": "DraftKings"
     },
-    "arseny gritsyuk|tiros": {
+    "nico hischier|tiros": {
       "linea": 2.5,
-      "momio_over": 124,
-      "momio_under": -161,
+      "momio_over": 146,
+      "momio_under": -192,
       "casa": "DraftKings"
     },
     "alexis lafreniere|tiros": {
-      "linea": 1.5,
-      "momio_over": -192,
-      "momio_under": 146,
+      "linea": 2.5,
+      "momio_over": 149,
+      "momio_under": -196,
       "casa": "DraftKings"
     },
     "mika zibanejad|tiros": {
       "linea": 1.5,
-      "momio_over": -189,
-      "momio_under": 143,
+      "momio_over": -196,
+      "momio_under": 148,
       "casa": "DraftKings"
     },
     "jt miller|tiros": {
       "linea": 1.5,
-      "momio_over": -189,
-      "momio_under": 143,
+      "momio_over": -182,
+      "momio_under": 139,
       "casa": "DraftKings"
     },
     "vladimir tarasenko|tiros": {
       "linea": 1.5,
       "momio_over": -175,
       "momio_under": 130,
+      "casa": "DraftKings"
+    },
+    "luke evangelista|tiros": {
+      "linea": 1.5,
+      "momio_over": -161,
+      "momio_under": 124,
+      "casa": "DraftKings"
+    },
+    "connor brown|tiros": {
+      "linea": 1.5,
+      "momio_over": -165,
+      "momio_under": 120,
       "casa": "DraftKings"
     },
     "evan rodrigues|tiros": {
@@ -1939,22 +1699,10 @@
       "momio_under": 126,
       "casa": "DraftKings"
     },
-    "connor brown|tiros": {
-      "linea": 1.5,
-      "momio_over": -160,
-      "momio_under": 120,
-      "casa": "DraftKings"
-    },
-    "luke evangelista|tiros": {
-      "linea": 1.5,
-      "momio_over": -161,
-      "momio_under": 124,
-      "casa": "DraftKings"
-    },
     "adam fox|tiros": {
       "linea": 1.5,
-      "momio_over": -119,
-      "momio_under": -109,
+      "momio_over": -114,
+      "momio_under": -114,
       "casa": "DraftKings"
     },
     "tye kartye|tiros": {
@@ -1981,6 +1729,12 @@
       "momio_under": -145,
       "casa": "DraftKings"
     },
+    "john carlson|asistencias": {
+      "linea": 0.5,
+      "momio_over": 115,
+      "momio_under": -160,
+      "casa": "DraftKings"
+    },
     "sidney crosby|asistencias": {
       "linea": 0.5,
       "momio_over": 115,
@@ -1988,12 +1742,6 @@
       "casa": "DraftKings"
     },
     "evgeni malkin|asistencias": {
-      "linea": 0.5,
-      "momio_over": 120,
-      "momio_under": -165,
-      "casa": "DraftKings"
-    },
-    "john carlson|asistencias": {
       "linea": 0.5,
       "momio_over": 125,
       "momio_under": -170,
@@ -2037,8 +1785,8 @@
     },
     "jake guentzel|puntos": {
       "linea": 1.5,
-      "momio_over": 167,
-      "momio_under": -222,
+      "momio_over": 171,
+      "momio_under": -227,
       "casa": "DraftKings"
     },
     "brayden point|puntos": {
@@ -2055,14 +1803,14 @@
     },
     "evgeni malkin|puntos": {
       "linea": 0.5,
-      "momio_over": -156,
-      "momio_under": 121,
+      "momio_over": -152,
+      "momio_under": 117,
       "casa": "DraftKings"
     },
     "erik karlsson|puntos": {
       "linea": 0.5,
-      "momio_over": -132,
-      "momio_under": 102,
+      "momio_over": -127,
+      "momio_under": -102,
       "casa": "DraftKings"
     },
     "rickard rakell|puntos": {
@@ -2107,64 +1855,82 @@
       "momio_under": -250,
       "casa": "DraftKings"
     },
-    "bryan rust|tiros": {
-      "linea": 1.5,
-      "momio_over": -189,
-      "momio_under": 143,
-      "casa": "BetOnline.ag"
-    },
-    "sidney crosby|tiros": {
-      "linea": 1.5,
+    "jake guentzel|tiros": {
+      "linea": 2.5,
       "momio_over": -152,
       "momio_under": 116,
-      "casa": "BetOnline.ag"
-    },
-    "evgeni malkin|tiros": {
-      "linea": 1.5,
-      "momio_over": -147,
-      "momio_under": 113,
-      "casa": "BetOnline.ag"
+      "casa": "DraftKings"
     },
     "brayden point|tiros": {
       "linea": 2.5,
       "momio_over": 109,
       "momio_under": -141,
-      "casa": "BetOnline.ag"
-    },
-    "erik karlsson|tiros": {
-      "linea": 1.5,
-      "momio_over": -189,
-      "momio_under": 143,
-      "casa": "BetOnline.ag"
+      "casa": "DraftKings"
     },
     "rickard rakell|tiros": {
       "linea": 2.5,
       "momio_over": 132,
       "momio_under": -172,
-      "casa": "BetOnline.ag"
+      "casa": "DraftKings"
     },
-    "jake guentzel|tiros": {
-      "linea": 2.5,
-      "momio_over": -167,
-      "momio_under": 127,
-      "casa": "BetOnline.ag"
+    "bryan rust|tiros": {
+      "linea": 1.5,
+      "momio_over": -189,
+      "momio_under": 144,
+      "casa": "DraftKings"
+    },
+    "erik karlsson|tiros": {
+      "linea": 1.5,
+      "momio_over": -182,
+      "momio_under": 138,
+      "casa": "DraftKings"
     },
     "ben kindel|tiros": {
       "linea": 2.5,
-      "momio_over": 146,
-      "momio_under": -192,
-      "casa": "BetOnline.ag"
+      "momio_over": 149,
+      "momio_under": -196,
+      "casa": "DraftKings"
     },
     "john carlson|tiros": {
       "linea": 1.5,
       "momio_over": -152,
       "momio_under": 116,
-      "casa": "BetOnline.ag"
+      "casa": "DraftKings"
+    },
+    "evgeni malkin|tiros": {
+      "linea": 1.5,
+      "momio_over": -147,
+      "momio_under": 113,
+      "casa": "DraftKings"
+    },
+    "sidney crosby|tiros": {
+      "linea": 1.5,
+      "momio_over": -154,
+      "momio_under": 118,
+      "casa": "DraftKings"
+    },
+    "charle edouard dastous|tiros": {
+      "linea": 1.5,
+      "momio_over": -135,
+      "momio_under": 100,
+      "casa": "DraftKings"
+    },
+    "tommy novak|tiros": {
+      "linea": 1.5,
+      "momio_over": -115,
+      "momio_under": -120,
+      "casa": "DraftKings"
+    },
+    "victor hedman|tiros": {
+      "linea": 1.5,
+      "momio_over": 120,
+      "momio_under": -160,
+      "casa": "DraftKings"
     },
     "artemi panarin|asistencias": {
       "linea": 0.5,
-      "momio_over": -105,
-      "momio_under": -130,
+      "momio_over": -110,
+      "momio_under": -125,
       "casa": "DraftKings"
     },
     "lucas raymond|asistencias": {
@@ -2185,22 +1951,28 @@
       "momio_under": -170,
       "casa": "DraftKings"
     },
+    "alex laferriere|asistencias": {
+      "linea": 0.5,
+      "momio_over": 130,
+      "momio_under": -180,
+      "casa": "DraftKings"
+    },
     "viktor arvidsson|asistencias": {
       "linea": 0.5,
       "momio_over": 130,
       "momio_under": -175,
       "casa": "DraftKings"
     },
-    "alex laferriere|asistencias": {
-      "linea": 0.5,
-      "momio_over": 135,
-      "momio_under": -185,
-      "casa": "DraftKings"
-    },
     "adrian kempe|asistencias": {
       "linea": 0.5,
-      "momio_over": 150,
-      "momio_under": -205,
+      "momio_over": 145,
+      "momio_under": -195,
+      "casa": "DraftKings"
+    },
+    "kevin fiala|asistencias": {
+      "linea": 0.5,
+      "momio_over": 165,
+      "momio_under": -230,
       "casa": "DraftKings"
     },
     "emmitt finnie|asistencias": {
@@ -2211,13 +1983,7 @@
     },
     "erik gustafsson|asistencias": {
       "linea": 0.5,
-      "momio_over": 175,
-      "momio_under": -245,
-      "casa": "DraftKings"
-    },
-    "kevin fiala|asistencias": {
-      "linea": 0.5,
-      "momio_over": 175,
+      "momio_over": 170,
       "momio_under": -235,
       "casa": "DraftKings"
     },
@@ -2253,8 +2019,8 @@
     },
     "lucas raymond|puntos": {
       "linea": 0.5,
-      "momio_over": -195,
-      "momio_under": 145,
+      "momio_over": -205,
+      "momio_under": 150,
       "casa": "DraftKings"
     },
     "alex debrincat|puntos": {
@@ -2265,19 +2031,19 @@
     },
     "viktor arvidsson|puntos": {
       "linea": 0.5,
-      "momio_over": -155,
-      "momio_under": 115,
+      "momio_over": -160,
+      "momio_under": 120,
+      "casa": "DraftKings"
+    },
+    "adrian kempe|puntos": {
+      "linea": 0.5,
+      "momio_over": -150,
+      "momio_under": 110,
       "casa": "DraftKings"
     },
     "alex laferriere|puntos": {
       "linea": 0.5,
       "momio_over": -145,
-      "momio_under": 105,
-      "casa": "DraftKings"
-    },
-    "adrian kempe|puntos": {
-      "linea": 0.5,
-      "momio_over": -140,
       "momio_under": 105,
       "casa": "DraftKings"
     },
@@ -2313,8 +2079,8 @@
     },
     "erik gustafsson|puntos": {
       "linea": 0.5,
-      "momio_over": 140,
-      "momio_under": -195,
+      "momio_over": 135,
+      "momio_under": -185,
       "casa": "DraftKings"
     },
     "justin faulk|puntos": {
@@ -2325,219 +2091,105 @@
     },
     "drew doughty|puntos": {
       "linea": 0.5,
-      "momio_over": 195,
-      "momio_under": -265,
+      "momio_over": 185,
+      "momio_under": -255,
       "casa": "DraftKings"
     },
-    "jt compher|goles": {
-      "linea": 1.5,
-      "momio_over": 4500,
-      "momio_under": -110,
-      "casa": "BetRivers"
+    "alex debrincat|tiros": {
+      "linea": 3.5,
+      "momio_over": 120,
+      "momio_under": -156,
+      "casa": "DraftKings"
     },
-    "alex laferriere|goles": {
-      "linea": 1.5,
-      "momio_over": 1200,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "trevor moore|goles": {
-      "linea": 1.5,
-      "momio_over": 4500,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "andre lee|goles": {
-      "linea": 1.5,
-      "momio_over": 9000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "adrian kempe|goles": {
-      "linea": 1.5,
-      "momio_over": 1050,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "albert johansson|goles": {
-      "linea": 1.5,
-      "momio_over": 9000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "lucas raymond|goles": {
-      "linea": 1.5,
-      "momio_over": 900,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "emmitt finnie|goles": {
+    "alex laferriere|tiros": {
       "linea": 2.5,
-      "momio_over": 7000,
-      "momio_under": -110,
-      "casa": "BetRivers"
+      "momio_over": -130,
+      "momio_under": -105,
+      "casa": "DraftKings"
     },
-    "keegan kolesar|goles": {
-      "linea": 1.5,
-      "momio_over": 8000,
-      "momio_under": -110,
-      "casa": "BetRivers"
+    "artemi panarin|tiros": {
+      "linea": 2.5,
+      "momio_over": -105,
+      "momio_under": -130,
+      "casa": "DraftKings"
     },
-    "marco kasper|goles": {
-      "linea": 1.5,
-      "momio_over": 4500,
-      "momio_under": -110,
-      "casa": "BetRivers"
+    "viktor arvidsson|tiros": {
+      "linea": 2.5,
+      "momio_over": 104,
+      "momio_under": -135,
+      "casa": "DraftKings"
     },
-    "alex debrincat|goles": {
-      "linea": 1.5,
-      "momio_over": 700,
-      "momio_under": -110,
-      "casa": "BetRivers"
+    "adrian kempe|tiros": {
+      "linea": 2.5,
+      "momio_over": 100,
+      "momio_under": -140,
+      "casa": "DraftKings"
     },
-    "moritz seider|goles": {
-      "linea": 1.5,
-      "momio_over": 5500,
-      "momio_under": -110,
-      "casa": "BetRivers"
+    "lucas raymond|tiros": {
+      "linea": 2.5,
+      "momio_over": 128,
+      "momio_under": -168,
+      "casa": "DraftKings"
     },
-    "mats zuccarello|goles": {
+    "moritz seider|tiros": {
       "linea": 1.5,
-      "momio_over": 4000,
-      "momio_under": -110,
-      "casa": "BetRivers"
+      "momio_over": -146,
+      "momio_under": 112,
+      "casa": "DraftKings"
+    },
+    "kevin fiala|tiros": {
+      "linea": 1.5,
+      "momio_over": -145,
+      "momio_under": 110,
+      "casa": "DraftKings"
+    },
+    "emmitt finnie|tiros": {
+      "linea": 1.5,
+      "momio_over": -130,
+      "momio_under": 100,
+      "casa": "DraftKings"
+    },
+    "andrew copp|tiros": {
+      "linea": 1.5,
+      "momio_over": -120,
+      "momio_under": -115,
+      "casa": "DraftKings"
+    },
+    "erik haula|tiros": {
+      "linea": 1.5,
+      "momio_over": 100,
+      "momio_under": -135,
+      "casa": "DraftKings"
+    },
+    "erik gustafsson|tiros": {
+      "linea": 1.5,
+      "momio_over": 110,
+      "momio_under": -150,
+      "casa": "DraftKings"
     },
     "viktor arvidsson|goles": {
-      "linea": 1.5,
-      "momio_over": 1150,
-      "momio_under": -110,
-      "casa": "BetRivers"
+      "linea": 0.5,
+      "momio_over": 210,
+      "momio_under": -290,
+      "casa": "FanDuel"
     },
-    "andrew copp|goles": {
-      "linea": 1.5,
-      "momio_over": 2800,
-      "momio_under": -110,
-      "casa": "BetRivers"
+    "emmitt finnie|goles": {
+      "linea": 0.5,
+      "momio_over": 240,
+      "momio_under": -350,
+      "casa": "FanDuel"
     },
-    "carter mazur|goles": {
-      "linea": 1.5,
-      "momio_over": 6600,
-      "momio_under": -110,
-      "casa": "BetRivers"
+    "lucas raymond|goles": {
+      "linea": 0.5,
+      "momio_over": 180,
+      "momio_under": -250,
+      "casa": "FanDuel"
     },
-    "brandt clarke|goles": {
-      "linea": 1.5,
-      "momio_over": 5500,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "joel edmundson|goles": {
-      "linea": 1.5,
-      "momio_over": 11000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "justin faulk|goles": {
-      "linea": 1.5,
-      "momio_over": 7000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "michael brandsegg nygard|goles": {
-      "linea": 1.5,
-      "momio_over": 3300,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "joel armia|goles": {
-      "linea": 1.5,
-      "momio_over": 4000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "quinton byfield|goles": {
-      "linea": 1.5,
-      "momio_over": 1400,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "erik haula|goles": {
-      "linea": 1.5,
-      "momio_over": 3500,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "erik gustafsson|goles": {
-      "linea": 1.5,
-      "momio_over": 5500,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "artemi panarin|goles": {
-      "linea": 2.5,
-      "momio_over": 5000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "drew doughty|goles": {
-      "linea": 1.5,
-      "momio_over": 9000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "anton johansson|goles": {
-      "linea": 1.5,
-      "momio_over": 9000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "william wallinder|goles": {
-      "linea": 1.5,
-      "momio_over": 7500,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "nate danielson|goles": {
-      "linea": 1.5,
-      "momio_over": 5500,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "brian dumoulin|goles": {
-      "linea": 1.5,
-      "momio_over": 9000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "corey perry|goles": {
-      "linea": 1.5,
-      "momio_over": 4000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "mikey anderson|goles": {
-      "linea": 1.5,
-      "momio_over": 9000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "kevin fiala|goles": {
-      "linea": 1.5,
-      "momio_over": 1900,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "kirby dach|goles": {
-      "linea": 1.5,
-      "momio_over": 4000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "scott laughton|goles": {
-      "linea": 1.5,
-      "momio_over": 5000,
-      "momio_under": -110,
-      "casa": "BetRivers"
+    "alex debrincat|goles": {
+      "linea": 0.5,
+      "momio_over": 155,
+      "momio_under": -210,
+      "casa": "FanDuel"
     },
     "quinn hughes|asistencias": {
       "linea": 0.5,
@@ -2547,17 +2199,17 @@
     },
     "matt boldy|asistencias": {
       "linea": 0.5,
-      "momio_over": -110,
-      "momio_under": -120,
-      "casa": "DraftKings"
-    },
-    "auston matthews|asistencias": {
-      "linea": 0.5,
-      "momio_over": 120,
-      "momio_under": -160,
+      "momio_over": -115,
+      "momio_under": -115,
       "casa": "DraftKings"
     },
     "joel eriksson ek|asistencias": {
+      "linea": 0.5,
+      "momio_over": 115,
+      "momio_under": -155,
+      "casa": "DraftKings"
+    },
+    "auston matthews|asistencias": {
       "linea": 0.5,
       "momio_over": 120,
       "momio_under": -160,
@@ -2581,16 +2233,16 @@
       "momio_under": -215,
       "casa": "DraftKings"
     },
-    "john tavares|asistencias": {
-      "linea": 0.5,
-      "momio_over": 170,
-      "momio_under": -230,
-      "casa": "DraftKings"
-    },
     "kirill marchenko|asistencias": {
       "linea": 0.5,
       "momio_over": 170,
       "momio_under": -235,
+      "casa": "DraftKings"
+    },
+    "john tavares|asistencias": {
+      "linea": 0.5,
+      "momio_over": 175,
+      "momio_under": -240,
       "casa": "DraftKings"
     },
     "bobby brink|asistencias": {
@@ -2709,8 +2361,8 @@
     },
     "jack roslovic|puntos": {
       "linea": 0.5,
-      "momio_over": 145,
-      "momio_under": -195,
+      "momio_over": 150,
+      "momio_under": -200,
       "casa": "DraftKings"
     },
     "morgan rielly|puntos": {
@@ -2719,197 +2371,113 @@
       "momio_under": -250,
       "casa": "DraftKings"
     },
-    "dylan gambrell|goles": {
-      "linea": 1.5,
-      "momio_over": 7000,
-      "momio_under": -110,
-      "casa": "BetRivers"
+    "matt boldy|tiros": {
+      "linea": 3.5,
+      "momio_over": 100,
+      "momio_under": -135,
+      "casa": "DraftKings"
     },
-    "kirill marchenko|goles": {
+    "joel eriksson ek|tiros": {
       "linea": 2.5,
-      "momio_over": 9000,
-      "momio_under": -110,
-      "casa": "BetRivers"
+      "momio_over": -160,
+      "momio_under": 120,
+      "casa": "DraftKings"
     },
-    "william nylander|goles": {
+    "auston matthews|tiros": {
       "linea": 2.5,
-      "momio_over": 8000,
-      "momio_under": -110,
-      "casa": "BetRivers"
+      "momio_over": -155,
+      "momio_under": 115,
+      "casa": "DraftKings"
     },
-    "john tavares|goles": {
+    "quinn hughes|tiros": {
       "linea": 2.5,
-      "momio_over": 9000,
-      "momio_under": -110,
-      "casa": "BetRivers"
+      "momio_over": -115,
+      "momio_under": -120,
+      "casa": "DraftKings"
     },
-    "jared spurgeon|goles": {
-      "linea": 1.5,
-      "momio_over": 7500,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "blake coleman|goles": {
-      "linea": 1.5,
-      "momio_over": 1200,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "easton cowan|goles": {
-      "linea": 1.5,
-      "momio_over": 4000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "auston matthews|goles": {
+    "brock faber|tiros": {
       "linea": 2.5,
-      "momio_over": 3500,
-      "momio_under": -110,
-      "casa": "BetRivers"
+      "momio_over": 110,
+      "momio_under": -145,
+      "casa": "DraftKings"
     },
-    "brock faber|goles": {
-      "linea": 1.5,
-      "momio_over": 3500,
-      "momio_under": -110,
-      "casa": "BetRivers"
+    "darren raddysh|tiros": {
+      "linea": 2.5,
+      "momio_over": 130,
+      "momio_under": -175,
+      "casa": "DraftKings"
     },
-    "teddy blueger|goles": {
+    "blake coleman|tiros": {
+      "linea": 2.5,
+      "momio_over": 140,
+      "momio_under": -190,
+      "casa": "DraftKings"
+    },
+    "william nylander|tiros": {
       "linea": 1.5,
-      "momio_over": 8000,
-      "momio_under": -110,
-      "casa": "BetRivers"
+      "momio_over": -180,
+      "momio_under": 135,
+      "casa": "DraftKings"
+    },
+    "kirill marchenko|tiros": {
+      "linea": 1.5,
+      "momio_over": -175,
+      "momio_under": 130,
+      "casa": "DraftKings"
+    },
+    "john tavares|tiros": {
+      "linea": 1.5,
+      "momio_over": -140,
+      "momio_under": 105,
+      "casa": "DraftKings"
+    },
+    "bobby brink|tiros": {
+      "linea": 1.5,
+      "momio_over": -135,
+      "momio_under": 100,
+      "casa": "DraftKings"
+    },
+    "maxim shabanov|tiros": {
+      "linea": 1.5,
+      "momio_over": -135,
+      "momio_under": 100,
+      "casa": "DraftKings"
+    },
+    "jack roslovic|tiros": {
+      "linea": 1.5,
+      "momio_over": 100,
+      "momio_under": -140,
+      "casa": "DraftKings"
     },
     "joel eriksson ek|goles": {
-      "linea": 1.5,
-      "momio_over": 700,
-      "momio_under": -110,
-      "casa": "BetRivers"
+      "linea": 0.5,
+      "momio_over": 150,
+      "momio_under": -200,
+      "casa": "FanDuel"
+    },
+    "william nylander|goles": {
+      "linea": 0.5,
+      "momio_over": 250,
+      "momio_under": -360,
+      "casa": "FanDuel"
+    },
+    "auston matthews|goles": {
+      "linea": 0.5,
+      "momio_over": 160,
+      "momio_under": -220,
+      "casa": "FanDuel"
+    },
+    "kirill marchenko|goles": {
+      "linea": 0.5,
+      "momio_over": 270,
+      "momio_under": -400,
+      "casa": "FanDuel"
     },
     "matt boldy|goles": {
-      "linea": 1.5,
-      "momio_over": 550,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "marcus foligno|goles": {
-      "linea": 1.5,
-      "momio_over": 6600,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "danila yurov|goles": {
-      "linea": 1.5,
-      "momio_over": 2400,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "darren raddysh|goles": {
-      "linea": 1.5,
-      "momio_over": 5000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "gavin mckenna|goles": {
-      "linea": 1.5,
-      "momio_over": 3000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "nick paul|goles": {
-      "linea": 1.5,
-      "momio_over": 4000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "nico sturm|goles": {
-      "linea": 1.5,
-      "momio_over": 6000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "olli maatta|goles": {
-      "linea": 1.5,
-      "momio_over": 8000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "bobby brink|goles": {
-      "linea": 1.5,
-      "momio_over": 2200,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "brandon duhaime|goles": {
-      "linea": 1.5,
-      "momio_over": 9000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "maxim shabanov|goles": {
-      "linea": 2.5,
-      "momio_over": 7500,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "nick foligno|goles": {
-      "linea": 1.5,
-      "momio_over": 4000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "ryan hartman|goles": {
-      "linea": 1.5,
-      "momio_over": 2400,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "zach bogosian|goles": {
-      "linea": 1.5,
-      "momio_over": 8000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "dakota joshua|goles": {
-      "linea": 1.5,
-      "momio_over": 9000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "colton sissons|goles": {
-      "linea": 1.5,
-      "momio_over": 6000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "quinn hughes|goles": {
-      "linea": 1.5,
-      "momio_over": 2000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "morgan rielly|goles": {
-      "linea": 1.5,
-      "momio_over": 7500,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "michael mccarron|goles": {
-      "linea": 1.5,
-      "momio_over": 3300,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "jonas brodin|goles": {
-      "linea": 1.5,
-      "momio_over": 7500,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "jack roslovic|goles": {
-      "linea": 1.5,
-      "momio_over": 2400,
-      "momio_under": -110,
-      "casa": "BetRivers"
+      "linea": 0.5,
+      "momio_over": 120,
+      "momio_under": -160,
+      "casa": "FanDuel"
     },
     "roman josi|asistencias": {
       "linea": 0.5,
@@ -2937,8 +2505,8 @@
     },
     "brandon montour|asistencias": {
       "linea": 0.5,
-      "momio_over": 150,
-      "momio_under": -205,
+      "momio_over": 145,
+      "momio_under": -195,
       "casa": "DraftKings"
     },
     "kaapo kakko|asistencias": {
@@ -2961,8 +2529,8 @@
     },
     "mavrik bourque|asistencias": {
       "linea": 0.5,
-      "momio_over": 175,
-      "momio_under": -240,
+      "momio_over": 170,
+      "momio_under": -230,
       "casa": "DraftKings"
     },
     "vince dunn|asistencias": {
@@ -2985,8 +2553,8 @@
     },
     "shane wright|asistencias": {
       "linea": 0.5,
-      "momio_over": 225,
-      "momio_under": -310,
+      "momio_over": 215,
+      "momio_under": -300,
       "casa": "DraftKings"
     },
     "bobby mcmann|asistencias": {
@@ -3007,16 +2575,16 @@
       "momio_under": -250,
       "casa": "DraftKings"
     },
+    "filip forsberg|puntos": {
+      "linea": 1.5,
+      "momio_over": 204,
+      "momio_under": -278,
+      "casa": "DraftKings"
+    },
     "roman josi|puntos": {
       "linea": 0.5,
       "momio_over": -213,
       "momio_under": 160,
-      "casa": "DraftKings"
-    },
-    "filip forsberg|puntos": {
-      "linea": 1.5,
-      "momio_over": 209,
-      "momio_under": -286,
       "casa": "DraftKings"
     },
     "ryan oreilly|puntos": {
@@ -3033,8 +2601,8 @@
     },
     "mavrik bourque|puntos": {
       "linea": 0.5,
-      "momio_over": -135,
-      "momio_under": 104,
+      "momio_over": -137,
+      "momio_under": 106,
       "casa": "DraftKings"
     },
     "brandon montour|puntos": {
@@ -3051,8 +2619,8 @@
     },
     "jordan eberle|puntos": {
       "linea": 0.5,
-      "momio_over": -101,
-      "momio_under": -128,
+      "momio_over": -103,
+      "momio_under": -125,
       "casa": "DraftKings"
     },
     "kaapo kakko|puntos": {
@@ -3067,6 +2635,12 @@
       "momio_under": -155,
       "casa": "DraftKings"
     },
+    "shane wright|puntos": {
+      "linea": 0.5,
+      "momio_over": 120,
+      "momio_under": -165,
+      "casa": "DraftKings"
+    },
     "vince dunn|puntos": {
       "linea": 0.5,
       "momio_over": 120,
@@ -3079,409 +2653,385 @@
       "momio_under": -167,
       "casa": "DraftKings"
     },
-    "shane wright|puntos": {
-      "linea": 0.5,
-      "momio_over": 125,
-      "momio_under": -170,
-      "casa": "DraftKings"
-    },
     "matthew wood|puntos": {
       "linea": 0.5,
       "momio_over": 140,
       "momio_under": -195,
       "casa": "DraftKings"
     },
-    "roman josi|tiros": {
-      "linea": 2.5,
-      "momio_over": -123,
-      "momio_under": -104,
-      "casa": "BetOnline.ag"
-    },
     "filip forsberg|tiros": {
       "linea": 3.5,
       "momio_over": 120,
       "momio_under": -156,
-      "casa": "BetOnline.ag"
+      "casa": "DraftKings"
     },
-    "jordan eberle|tiros": {
-      "linea": 1.5,
-      "momio_over": -135,
-      "momio_under": 104,
-      "casa": "BetOnline.ag"
-    },
-    "ryan oreilly|tiros": {
-      "linea": 1.5,
-      "momio_over": -147,
-      "momio_under": 113,
-      "casa": "BetOnline.ag"
-    },
-    "matty beniers|tiros": {
-      "linea": 1.5,
-      "momio_over": -182,
-      "momio_under": 139,
-      "casa": "BetOnline.ag"
-    },
-    "brandon montour|tiros": {
+    "roman josi|tiros": {
       "linea": 2.5,
-      "momio_over": 117,
-      "momio_under": -152,
-      "casa": "BetOnline.ag"
+      "momio_over": -127,
+      "momio_under": -102,
+      "casa": "DraftKings"
+    },
+    "jonathan marchessault|tiros": {
+      "linea": 2.5,
+      "momio_over": 110,
+      "momio_under": -145,
+      "casa": "DraftKings"
     },
     "steven stamkos|tiros": {
       "linea": 2.5,
       "momio_over": 113,
       "momio_under": -147,
-      "casa": "BetOnline.ag"
+      "casa": "DraftKings"
     },
     "bobby mcmann|tiros": {
       "linea": 2.5,
-      "momio_over": 124,
-      "momio_under": -161,
-      "casa": "BetOnline.ag"
+      "momio_over": 126,
+      "momio_under": -164,
+      "casa": "DraftKings"
     },
-    "kaapo kakko|tiros": {
-      "linea": 1.5,
-      "momio_over": 100,
-      "momio_under": -130,
-      "casa": "BetOnline.ag"
+    "brandon montour|tiros": {
+      "linea": 2.5,
+      "momio_over": 120,
+      "momio_under": -156,
+      "casa": "DraftKings"
     },
     "mavrik bourque|tiros": {
       "linea": 2.5,
-      "momio_over": 144,
-      "momio_under": -189,
-      "casa": "BetOnline.ag"
+      "momio_over": 141,
+      "momio_under": -185,
+      "casa": "DraftKings"
     },
-    "mark scheifele|puntos": {
+    "matty beniers|tiros": {
       "linea": 1.5,
-      "momio_over": 186,
-      "momio_under": -250,
-      "casa": "BetOnline.ag"
+      "momio_over": -182,
+      "momio_under": 139,
+      "casa": "DraftKings"
     },
-    "cole perfetti|puntos": {
-      "linea": 0.5,
-      "momio_over": -152,
-      "momio_under": 117,
-      "casa": "BetOnline.ag"
-    },
-    "kyle connor|puntos": {
+    "vince dunn|tiros": {
       "linea": 1.5,
-      "momio_over": 158,
-      "momio_under": -208,
-      "casa": "BetOnline.ag"
+      "momio_over": -155,
+      "momio_under": 115,
+      "casa": "DraftKings"
     },
-    "josh morrissey|puntos": {
-      "linea": 0.5,
-      "momio_over": -141,
-      "momio_under": 109,
-      "casa": "BetOnline.ag"
-    },
-    "robert thomas|puntos": {
-      "linea": 0.5,
-      "momio_over": -213,
-      "momio_under": 160,
-      "casa": "BetOnline.ag"
-    },
-    "philip broberg|puntos": {
-      "linea": 0.5,
-      "momio_over": -120,
-      "momio_under": -108,
-      "casa": "BetOnline.ag"
-    },
-    "dylan holloway|puntos": {
-      "linea": 0.5,
-      "momio_over": -132,
-      "momio_under": 102,
-      "casa": "BetOnline.ag"
-    },
-    "gabriel vilardi|puntos": {
-      "linea": 0.5,
-      "momio_over": -119,
-      "momio_under": -109,
-      "casa": "BetOnline.ag"
-    },
-    "mason mctavish|puntos": {
-      "linea": 0.5,
+    "ryan oreilly|tiros": {
+      "linea": 1.5,
       "momio_over": -147,
       "momio_under": 114,
-      "casa": "BetOnline.ag"
+      "casa": "DraftKings"
     },
-    "jimmy snuggerud|puntos": {
+    "jordan eberle|tiros": {
       "linea": 1.5,
-      "momio_over": 220,
-      "momio_under": -303,
-      "casa": "BetOnline.ag"
+      "momio_over": -137,
+      "momio_under": 106,
+      "casa": "DraftKings"
     },
-    "robert thomas|tiros": {
+    "shane wright|tiros": {
       "linea": 1.5,
-      "momio_over": -110,
-      "momio_under": -118,
-      "casa": "BetOnline.ag"
+      "momio_over": -115,
+      "momio_under": -115,
+      "casa": "DraftKings"
     },
-    "josh morrissey|tiros": {
+    "matthew wood|tiros": {
       "linea": 1.5,
-      "momio_over": -159,
-      "momio_under": 122,
-      "casa": "BetOnline.ag"
+      "momio_over": 110,
+      "momio_under": -150,
+      "casa": "DraftKings"
     },
-    "jimmy snuggerud|tiros": {
-      "linea": 2.5,
-      "momio_over": 113,
-      "momio_under": -147,
-      "casa": "BetOnline.ag"
-    },
-    "cole perfetti|tiros": {
-      "linea": 2.5,
-      "momio_over": 149,
-      "momio_under": -196,
-      "casa": "BetOnline.ag"
-    },
-    "kyle connor|tiros": {
-      "linea": 3.5,
-      "momio_over": -119,
-      "momio_under": -109,
-      "casa": "BetOnline.ag"
-    },
-    "philip broberg|tiros": {
+    "kaapo kakko|tiros": {
       "linea": 1.5,
-      "momio_over": -122,
-      "momio_under": -106,
-      "casa": "BetOnline.ag"
+      "momio_over": 107,
+      "momio_under": -139,
+      "casa": "DraftKings"
     },
-    "dylan holloway|tiros": {
-      "linea": 1.5,
-      "momio_over": -185,
-      "momio_under": 141,
-      "casa": "BetOnline.ag"
+    "robert thomas|asistencias": {
+      "linea": 0.5,
+      "momio_over": -145,
+      "momio_under": 105,
+      "casa": "DraftKings"
     },
-    "gabriel vilardi|tiros": {
-      "linea": 1.5,
+    "mark scheifele|asistencias": {
+      "linea": 0.5,
       "momio_over": -130,
-      "momio_under": 101,
-      "casa": "BetOnline.ag"
+      "momio_under": -105,
+      "casa": "DraftKings"
     },
-    "mason mctavish|tiros": {
-      "linea": 1.5,
-      "momio_over": -169,
-      "momio_under": 130,
-      "casa": "BetOnline.ag"
-    },
-    "viggo bjorck|tiros": {
-      "linea": 1.5,
-      "momio_over": -103,
-      "momio_under": -125,
-      "casa": "BetOnline.ag"
-    },
-    "vladislav namestnikov|goles": {
-      "linea": 1.5,
-      "momio_over": 5000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "brandon carlo|goles": {
-      "linea": 1.5,
-      "momio_over": 10000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "cole perfetti|goles": {
-      "linea": 2.5,
-      "momio_over": 7500,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "adam lowry|goles": {
-      "linea": 1.5,
-      "momio_over": 5000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "mason mctavish|goles": {
-      "linea": 1.5,
-      "momio_over": 1200,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "neal pionk|goles": {
-      "linea": 1.5,
-      "momio_over": 6600,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "kyle connor|goles": {
-      "linea": 1.5,
-      "momio_over": 510,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "jonatan berggren|goles": {
-      "linea": 1.5,
-      "momio_over": 4000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "dawson mercer|goles": {
-      "linea": 1.5,
-      "momio_over": 3000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "jimmy snuggerud|goles": {
-      "linea": 1.5,
-      "momio_over": 700,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "mario ferraro|goles": {
-      "linea": 1.5,
-      "momio_over": 9000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "viggo bjorck|goles": {
-      "linea": 1.5,
-      "momio_over": 4000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "dylan samberg|goles": {
-      "linea": 1.5,
-      "momio_over": 8000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "cole koepke|goles": {
-      "linea": 1.5,
-      "momio_over": 6000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "morgan barron|goles": {
-      "linea": 1.5,
-      "momio_over": 5500,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "logan mailloux|goles": {
-      "linea": 1.5,
-      "momio_over": 6000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "jake neighbours|goles": {
-      "linea": 1.5,
-      "momio_over": 1200,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "mark scheifele|goles": {
-      "linea": 2.5,
-      "momio_over": 5000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "dylan holloway|goles": {
-      "linea": 2.5,
-      "momio_over": 7500,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "gabriel vilardi|goles": {
-      "linea": 1.5,
-      "momio_over": 1400,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "pavel buchnevich|goles": {
-      "linea": 1.5,
-      "momio_over": 2000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "robert thomas|goles": {
-      "linea": 2.5,
-      "momio_over": 7000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "aleksanteri kaskimaki|goles": {
-      "linea": 1.5,
-      "momio_over": 5000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "alexey toropchenko|goles": {
-      "linea": 1.5,
-      "momio_over": 6000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "josh morrissey|goles": {
-      "linea": 1.5,
-      "momio_over": 4000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "henry thrun|goles": {
-      "linea": 1.5,
-      "momio_over": 8000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "colton parayko|goles": {
-      "linea": 1.5,
-      "momio_over": 10000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "justin barron|goles": {
-      "linea": 1.5,
-      "momio_over": 5500,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "pius suter|goles": {
-      "linea": 1.5,
-      "momio_over": 5000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "cam fowler|goles": {
-      "linea": 1.5,
-      "momio_over": 7500,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "connor mcmichael|goles": {
-      "linea": 1.5,
-      "momio_over": 2400,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "alex iafallo|goles": {
-      "linea": 1.5,
-      "momio_over": 5000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "philip broberg|goles": {
-      "linea": 1.5,
-      "momio_over": 5000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "ross johnston|goles": {
-      "linea": 1.5,
-      "momio_over": 6000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "clayton keller|asistencias": {
+    "josh morrissey|asistencias": {
       "linea": 0.5,
       "momio_over": -110,
       "momio_under": -125,
       "casa": "DraftKings"
     },
+    "kyle connor|asistencias": {
+      "linea": 0.5,
+      "momio_over": 100,
+      "momio_under": -140,
+      "casa": "DraftKings"
+    },
+    "jimmy snuggerud|asistencias": {
+      "linea": 0.5,
+      "momio_over": 125,
+      "momio_under": -170,
+      "casa": "DraftKings"
+    },
+    "philip broberg|asistencias": {
+      "linea": 0.5,
+      "momio_over": 125,
+      "momio_under": -165,
+      "casa": "DraftKings"
+    },
+    "jake neighbours|asistencias": {
+      "linea": 0.5,
+      "momio_over": 130,
+      "momio_under": -175,
+      "casa": "DraftKings"
+    },
+    "cole perfetti|asistencias": {
+      "linea": 0.5,
+      "momio_over": 145,
+      "momio_under": -195,
+      "casa": "DraftKings"
+    },
+    "mason mctavish|asistencias": {
+      "linea": 0.5,
+      "momio_over": 150,
+      "momio_under": -200,
+      "casa": "DraftKings"
+    },
+    "gabriel vilardi|asistencias": {
+      "linea": 0.5,
+      "momio_over": 155,
+      "momio_under": -215,
+      "casa": "DraftKings"
+    },
+    "dylan holloway|asistencias": {
+      "linea": 0.5,
+      "momio_over": 180,
+      "momio_under": -250,
+      "casa": "DraftKings"
+    },
+    "pavel buchnevich|asistencias": {
+      "linea": 0.5,
+      "momio_over": 220,
+      "momio_under": -310,
+      "casa": "DraftKings"
+    },
+    "neal pionk|asistencias": {
+      "linea": 0.5,
+      "momio_over": 230,
+      "momio_under": -320,
+      "casa": "DraftKings"
+    },
+    "connor mcmichael|asistencias": {
+      "linea": 0.5,
+      "momio_over": 245,
+      "momio_under": -350,
+      "casa": "DraftKings"
+    },
+    "viggo bjorck|asistencias": {
+      "linea": 0.5,
+      "momio_over": 265,
+      "momio_under": -370,
+      "casa": "DraftKings"
+    },
+    "justin barron|asistencias": {
+      "linea": 0.5,
+      "momio_over": 330,
+      "momio_under": -475,
+      "casa": "DraftKings"
+    },
+    "colton parayko|asistencias": {
+      "linea": 0.5,
+      "momio_over": 350,
+      "momio_under": -500,
+      "casa": "DraftKings"
+    },
+    "kyle connor|puntos": {
+      "linea": 1.5,
+      "momio_over": 164,
+      "momio_under": -217,
+      "casa": "DraftKings"
+    },
+    "mark scheifele|puntos": {
+      "linea": 1.5,
+      "momio_over": 186,
+      "momio_under": -250,
+      "casa": "DraftKings"
+    },
+    "robert thomas|puntos": {
+      "linea": 0.5,
+      "momio_over": -213,
+      "momio_under": 160,
+      "casa": "DraftKings"
+    },
+    "jimmy snuggerud|puntos": {
+      "linea": 0.5,
+      "momio_over": -204,
+      "momio_under": 154,
+      "casa": "DraftKings"
+    },
+    "jake neighbours|puntos": {
+      "linea": 0.5,
+      "momio_over": -145,
+      "momio_under": 110,
+      "casa": "DraftKings"
+    },
+    "cole perfetti|puntos": {
+      "linea": 0.5,
+      "momio_over": -149,
+      "momio_under": 115,
+      "casa": "DraftKings"
+    },
+    "josh morrissey|puntos": {
+      "linea": 0.5,
+      "momio_over": -141,
+      "momio_under": 109,
+      "casa": "DraftKings"
+    },
+    "mason mctavish|puntos": {
+      "linea": 0.5,
+      "momio_over": -152,
+      "momio_under": 116,
+      "casa": "DraftKings"
+    },
+    "gabriel vilardi|puntos": {
+      "linea": 0.5,
+      "momio_over": -122,
+      "momio_under": -106,
+      "casa": "DraftKings"
+    },
+    "dylan holloway|puntos": {
+      "linea": 0.5,
+      "momio_over": -127,
+      "momio_under": -102,
+      "casa": "DraftKings"
+    },
+    "philip broberg|puntos": {
+      "linea": 0.5,
+      "momio_over": -118,
+      "momio_under": -110,
+      "casa": "DraftKings"
+    },
+    "pavel buchnevich|puntos": {
+      "linea": 0.5,
+      "momio_over": 115,
+      "momio_under": -160,
+      "casa": "DraftKings"
+    },
+    "connor mcmichael|puntos": {
+      "linea": 0.5,
+      "momio_over": 135,
+      "momio_under": -180,
+      "casa": "DraftKings"
+    },
+    "viggo bjorck|puntos": {
+      "linea": 0.5,
+      "momio_over": 160,
+      "momio_under": -215,
+      "casa": "DraftKings"
+    },
+    "neal pionk|puntos": {
+      "linea": 0.5,
+      "momio_over": 175,
+      "momio_under": -240,
+      "casa": "DraftKings"
+    },
+    "justin barron|puntos": {
+      "linea": 0.5,
+      "momio_over": 235,
+      "momio_under": -330,
+      "casa": "DraftKings"
+    },
+    "colton parayko|puntos": {
+      "linea": 0.5,
+      "momio_over": 260,
+      "momio_under": -370,
+      "casa": "DraftKings"
+    },
+    "kyle connor|tiros": {
+      "linea": 3.5,
+      "momio_over": -120,
+      "momio_under": -108,
+      "casa": "DraftKings"
+    },
+    "jimmy snuggerud|tiros": {
+      "linea": 2.5,
+      "momio_over": 113,
+      "momio_under": -147,
+      "casa": "DraftKings"
+    },
+    "cole perfetti|tiros": {
+      "linea": 2.5,
+      "momio_over": 149,
+      "momio_under": -196,
+      "casa": "DraftKings"
+    },
+    "dylan holloway|tiros": {
+      "linea": 1.5,
+      "momio_over": -185,
+      "momio_under": 141,
+      "casa": "DraftKings"
+    },
+    "mark scheifele|tiros": {
+      "linea": 1.5,
+      "momio_over": -190,
+      "momio_under": 140,
+      "casa": "DraftKings"
+    },
+    "mason mctavish|tiros": {
+      "linea": 1.5,
+      "momio_over": -172,
+      "momio_under": 133,
+      "casa": "DraftKings"
+    },
+    "josh morrissey|tiros": {
+      "linea": 1.5,
+      "momio_over": -159,
+      "momio_under": 122,
+      "casa": "DraftKings"
+    },
+    "jake neighbours|tiros": {
+      "linea": 1.5,
+      "momio_over": -135,
+      "momio_under": 100,
+      "casa": "DraftKings"
+    },
+    "morgan barron|tiros": {
+      "linea": 1.5,
+      "momio_over": -130,
+      "momio_under": 100,
+      "casa": "DraftKings"
+    },
+    "gabriel vilardi|tiros": {
+      "linea": 1.5,
+      "momio_over": -123,
+      "momio_under": -104,
+      "casa": "DraftKings"
+    },
+    "philip broberg|tiros": {
+      "linea": 1.5,
+      "momio_over": -122,
+      "momio_under": -106,
+      "casa": "DraftKings"
+    },
+    "robert thomas|tiros": {
+      "linea": 1.5,
+      "momio_over": -109,
+      "momio_under": -119,
+      "casa": "DraftKings"
+    },
+    "viggo bjorck|tiros": {
+      "linea": 1.5,
+      "momio_over": -103,
+      "momio_under": -125,
+      "casa": "DraftKings"
+    },
     "mathew barzal|asistencias": {
+      "linea": 0.5,
+      "momio_over": -115,
+      "momio_under": -120,
+      "casa": "DraftKings"
+    },
+    "clayton keller|asistencias": {
       "linea": 0.5,
       "momio_over": -110,
       "momio_under": -125,
@@ -3531,14 +3081,14 @@
     },
     "tony deangelo|asistencias": {
       "linea": 0.5,
-      "momio_over": 200,
-      "momio_under": -275,
+      "momio_over": 190,
+      "momio_under": -265,
       "casa": "DraftKings"
     },
     "simon holmstrom|asistencias": {
       "linea": 0.5,
-      "momio_over": 205,
-      "momio_under": -280,
+      "momio_over": 195,
+      "momio_under": -270,
       "casa": "DraftKings"
     },
     "matias maccelli|asistencias": {
@@ -3572,15 +3122,15 @@
       "casa": "DraftKings"
     },
     "clayton keller|puntos": {
-      "linea": 1.5,
-      "momio_over": 195,
-      "momio_under": -263,
+      "linea": 0.5,
+      "momio_over": -204,
+      "momio_under": 154,
       "casa": "DraftKings"
     },
     "mathew barzal|puntos": {
       "linea": 0.5,
-      "momio_over": -192,
-      "momio_under": 146,
+      "momio_over": -175,
+      "momio_under": 135,
       "casa": "DraftKings"
     },
     "matthew schaefer|puntos": {
@@ -3597,8 +3147,8 @@
     },
     "nick schmaltz|puntos": {
       "linea": 0.5,
-      "momio_over": -169,
-      "momio_under": 129,
+      "momio_over": -164,
+      "momio_under": 125,
       "casa": "DraftKings"
     },
     "dylan guenther|puntos": {
@@ -3609,14 +3159,14 @@
     },
     "vincent trocheck|puntos": {
       "linea": 0.5,
-      "momio_over": -130,
-      "momio_under": 100,
+      "momio_over": -127,
+      "momio_under": -102,
       "casa": "DraftKings"
     },
     "simon holmstrom|puntos": {
       "linea": 0.5,
-      "momio_over": -109,
-      "momio_under": -119,
+      "momio_over": -111,
+      "momio_under": -116,
       "casa": "DraftKings"
     },
     "dmitry simashev|puntos": {
@@ -3639,8 +3189,8 @@
     },
     "victor eklund|puntos": {
       "linea": 0.5,
-      "momio_over": 122,
-      "momio_under": -159,
+      "momio_over": 120,
+      "momio_under": -156,
       "casa": "DraftKings"
     },
     "anders lee|puntos": {
@@ -3657,14 +3207,20 @@
     },
     "matthew schaefer|tiros": {
       "linea": 2.5,
-      "momio_over": -152,
-      "momio_under": 117,
+      "momio_over": -149,
+      "momio_under": 115,
       "casa": "DraftKings"
     },
     "bo horvat|tiros": {
       "linea": 2.5,
       "momio_over": -130,
       "momio_under": 100,
+      "casa": "DraftKings"
+    },
+    "dylan guenther|tiros": {
+      "linea": 2.5,
+      "momio_over": -118,
+      "momio_under": -110,
       "casa": "DraftKings"
     },
     "clayton keller|tiros": {
@@ -3675,20 +3231,38 @@
     },
     "nick schmaltz|tiros": {
       "linea": 1.5,
-      "momio_over": -192,
-      "momio_under": 146,
+      "momio_over": -196,
+      "momio_under": 148,
+      "casa": "DraftKings"
+    },
+    "anders lee|tiros": {
+      "linea": 2.5,
+      "momio_over": 140,
+      "momio_under": -190,
+      "casa": "DraftKings"
+    },
+    "dmitry simashev|tiros": {
+      "linea": 2.5,
+      "momio_over": 140,
+      "momio_under": -190,
       "casa": "DraftKings"
     },
     "mathew barzal|tiros": {
-      "linea": 2.5,
-      "momio_over": 146,
-      "momio_under": -192,
+      "linea": 1.5,
+      "momio_over": -192,
+      "momio_under": 145,
+      "casa": "DraftKings"
+    },
+    "logan cooley|tiros": {
+      "linea": 1.5,
+      "momio_over": -164,
+      "momio_under": 125,
       "casa": "DraftKings"
     },
     "vincent trocheck|tiros": {
       "linea": 1.5,
-      "momio_over": -118,
-      "momio_under": -110,
+      "momio_over": -122,
+      "momio_under": -106,
       "casa": "DraftKings"
     },
     "simon holmstrom|tiros": {
@@ -3699,147 +3273,315 @@
     },
     "victor eklund|tiros": {
       "linea": 1.5,
+      "momio_over": 104,
+      "momio_under": -135,
+      "casa": "DraftKings"
+    },
+    "mikko rantanen|asistencias": {
+      "linea": 0.5,
+      "momio_over": -115,
+      "momio_under": -115,
+      "casa": "DraftKings"
+    },
+    "miro heiskanen|asistencias": {
+      "linea": 0.5,
+      "momio_over": -105,
+      "momio_under": -130,
+      "casa": "DraftKings"
+    },
+    "jason robertson|asistencias": {
+      "linea": 0.5,
+      "momio_over": 105,
+      "momio_under": -145,
+      "casa": "DraftKings"
+    },
+    "wyatt johnston|asistencias": {
+      "linea": 0.5,
+      "momio_over": 125,
+      "momio_under": -170,
+      "casa": "DraftKings"
+    },
+    "roope hintz|asistencias": {
+      "linea": 0.5,
+      "momio_over": 145,
+      "momio_under": -200,
+      "casa": "DraftKings"
+    },
+    "pierre luc dubois|asistencias": {
+      "linea": 0.5,
+      "momio_over": 150,
+      "momio_under": -205,
+      "casa": "DraftKings"
+    },
+    "cole hutson|asistencias": {
+      "linea": 0.5,
+      "momio_over": 165,
+      "momio_under": -225,
+      "casa": "DraftKings"
+    },
+    "ryan leonard|asistencias": {
+      "linea": 0.5,
+      "momio_over": 170,
+      "momio_under": -235,
+      "casa": "DraftKings"
+    },
+    "dylan strome|asistencias": {
+      "linea": 0.5,
+      "momio_over": 180,
+      "momio_under": -250,
+      "casa": "DraftKings"
+    },
+    "thomas harley|asistencias": {
+      "linea": 0.5,
+      "momio_over": 180,
+      "momio_under": -245,
+      "casa": "DraftKings"
+    },
+    "alex tuch|asistencias": {
+      "linea": 0.5,
+      "momio_over": 190,
+      "momio_under": -260,
+      "casa": "DraftKings"
+    },
+    "ilya protas|asistencias": {
+      "linea": 0.5,
+      "momio_over": 205,
+      "momio_under": -280,
+      "casa": "DraftKings"
+    },
+    "aliaksei protas|asistencias": {
+      "linea": 0.5,
+      "momio_over": 215,
+      "momio_under": -300,
+      "casa": "DraftKings"
+    },
+    "rasmus sandin|asistencias": {
+      "linea": 0.5,
+      "momio_over": 225,
+      "momio_under": -310,
+      "casa": "DraftKings"
+    },
+    "tom wilson|asistencias": {
+      "linea": 0.5,
+      "momio_over": 240,
+      "momio_under": -340,
+      "casa": "DraftKings"
+    },
+    "justin hryckowian|asistencias": {
+      "linea": 0.5,
+      "momio_over": 250,
+      "momio_under": -350,
+      "casa": "DraftKings"
+    },
+    "jamie benn|asistencias": {
+      "linea": 0.5,
+      "momio_over": 290,
+      "momio_under": -425,
+      "casa": "DraftKings"
+    },
+    "alex ovechkin|asistencias": {
+      "linea": 0.5,
+      "momio_over": 295,
+      "momio_under": -425,
+      "casa": "DraftKings"
+    },
+    "tyler seguin|asistencias": {
+      "linea": 0.5,
+      "momio_over": 310,
+      "momio_under": -450,
+      "casa": "DraftKings"
+    },
+    "mikko rantanen|puntos": {
+      "linea": 1.5,
+      "momio_over": 174,
+      "momio_under": -233,
+      "casa": "DraftKings"
+    },
+    "jason robertson|puntos": {
+      "linea": 1.5,
+      "momio_over": 186,
+      "momio_under": -250,
+      "casa": "DraftKings"
+    },
+    "wyatt johnston|puntos": {
+      "linea": 0.5,
+      "momio_over": -189,
+      "momio_under": 143,
+      "casa": "DraftKings"
+    },
+    "miro heiskanen|puntos": {
+      "linea": 0.5,
+      "momio_over": -143,
+      "momio_under": 110,
+      "casa": "DraftKings"
+    },
+    "roope hintz|puntos": {
+      "linea": 0.5,
+      "momio_over": -154,
+      "momio_under": 119,
+      "casa": "DraftKings"
+    },
+    "alex tuch|puntos": {
+      "linea": 0.5,
+      "momio_over": -135,
+      "momio_under": 104,
+      "casa": "DraftKings"
+    },
+    "cole hutson|puntos": {
+      "linea": 0.5,
+      "momio_over": -130,
+      "momio_under": 100,
+      "casa": "DraftKings"
+    },
+    "pierre luc dubois|puntos": {
+      "linea": 0.5,
+      "momio_over": -119,
+      "momio_under": -109,
+      "casa": "DraftKings"
+    },
+    "ryan leonard|puntos": {
+      "linea": 0.5,
       "momio_over": -108,
       "momio_under": -120,
       "casa": "DraftKings"
     },
-    "logan cooley|tiros": {
-      "linea": 1.5,
-      "momio_over": -169,
-      "momio_under": 130,
-      "casa": "BetOnline.ag"
-    },
-    "dylan guenther|tiros": {
-      "linea": 2.5,
-      "momio_over": -120,
-      "momio_under": -108,
-      "casa": "BetOnline.ag"
-    },
-    "miro heiskanen|puntos": {
+    "dylan strome|puntos": {
       "linea": 0.5,
-      "momio_over": -135,
-      "momio_under": 104,
-      "casa": "BetOnline.ag"
-    },
-    "jason robertson|puntos": {
-      "linea": 1.5,
-      "momio_over": 195,
-      "momio_under": -263,
-      "casa": "BetOnline.ag"
+      "momio_over": 106,
+      "momio_under": -137,
+      "casa": "DraftKings"
     },
     "tom wilson|puntos": {
       "linea": 0.5,
-      "momio_over": 126,
-      "momio_under": -164,
-      "casa": "BetOnline.ag"
+      "momio_over": 122,
+      "momio_under": -159,
+      "casa": "DraftKings"
     },
-    "jamie benn|puntos": {
+    "ilya protas|puntos": {
       "linea": 0.5,
-      "momio_over": 171,
-      "momio_under": -227,
-      "casa": "BetOnline.ag"
-    },
-    "alex ovechkin|puntos": {
-      "linea": 0.5,
-      "momio_over": 164,
-      "momio_under": -217,
-      "casa": "BetOnline.ag"
-    },
-    "roope hintz|puntos": {
-      "linea": 0.5,
-      "momio_over": -147,
-      "momio_under": 114,
-      "casa": "BetOnline.ag"
+      "momio_over": 117,
+      "momio_under": -152,
+      "casa": "DraftKings"
     },
     "thomas harley|puntos": {
       "linea": 0.5,
-      "momio_over": 134,
-      "momio_under": -175,
-      "casa": "BetOnline.ag"
+      "momio_over": 132,
+      "momio_under": -172,
+      "casa": "DraftKings"
     },
     "aliaksei protas|puntos": {
       "linea": 0.5,
       "momio_over": 146,
       "momio_under": -192,
-      "casa": "BetOnline.ag"
+      "casa": "DraftKings"
     },
     "tyler seguin|puntos": {
       "linea": 0.5,
       "momio_over": 141,
       "momio_under": -185,
-      "casa": "BetOnline.ag"
+      "casa": "DraftKings"
     },
-    "wyatt johnston|puntos": {
+    "justin hryckowian|puntos": {
       "linea": 0.5,
-      "momio_over": -213,
-      "momio_under": 162,
-      "casa": "BetOnline.ag"
+      "momio_over": 160,
+      "momio_under": -220,
+      "casa": "DraftKings"
     },
-    "dylan strome|puntos": {
+    "alex ovechkin|puntos": {
       "linea": 0.5,
-      "momio_over": 104,
-      "momio_under": -135,
-      "casa": "BetOnline.ag"
+      "momio_over": 174,
+      "momio_under": -233,
+      "casa": "DraftKings"
     },
-    "pierre luc dubois|puntos": {
+    "jamie benn|puntos": {
       "linea": 0.5,
-      "momio_over": -116,
-      "momio_under": -111,
-      "casa": "BetOnline.ag"
+      "momio_over": 167,
+      "momio_under": -222,
+      "casa": "DraftKings"
     },
-    "ryan leonard|puntos": {
+    "rasmus sandin|puntos": {
       "linea": 0.5,
-      "momio_over": -105,
-      "momio_under": -123,
-      "casa": "BetOnline.ag"
+      "momio_over": 180,
+      "momio_under": -245,
+      "casa": "DraftKings"
     },
-    "mikko rantanen|puntos": {
-      "linea": 1.5,
-      "momio_over": 171,
-      "momio_under": -227,
-      "casa": "BetOnline.ag"
+    "jason robertson|tiros": {
+      "linea": 2.5,
+      "momio_over": -179,
+      "momio_under": 136,
+      "casa": "DraftKings"
     },
-    "ilya protas|puntos": {
-      "linea": 0.5,
-      "momio_over": 118,
-      "momio_under": -154,
-      "casa": "BetOnline.ag"
+    "alex tuch|tiros": {
+      "linea": 2.5,
+      "momio_over": 126,
+      "momio_under": -164,
+      "casa": "DraftKings"
     },
-    "alex tuch|puntos": {
-      "linea": 0.5,
-      "momio_over": -127,
-      "momio_under": -102,
-      "casa": "BetOnline.ag"
+    "mikko rantanen|tiros": {
+      "linea": 2.5,
+      "momio_over": 132,
+      "momio_under": -172,
+      "casa": "DraftKings"
     },
-    "cole hutson|puntos": {
-      "linea": 0.5,
-      "momio_over": -127,
-      "momio_under": -102,
-      "casa": "BetOnline.ag"
+    "ryan leonard|tiros": {
+      "linea": 2.5,
+      "momio_over": 130,
+      "momio_under": -169,
+      "casa": "DraftKings"
     },
-    "tyler seguin|tiros": {
-      "linea": 1.5,
-      "momio_over": -110,
-      "momio_under": -118,
-      "casa": "BetOnline.ag"
-    },
-    "alex ovechkin|tiros": {
-      "linea": 1.5,
-      "momio_over": -130,
-      "momio_under": 100,
-      "casa": "BetOnline.ag"
+    "cole hutson|tiros": {
+      "linea": 2.5,
+      "momio_over": 146,
+      "momio_under": -192,
+      "casa": "DraftKings"
     },
     "roope hintz|tiros": {
       "linea": 1.5,
       "momio_over": -152,
       "momio_under": 116,
-      "casa": "BetOnline.ag"
+      "casa": "DraftKings"
+    },
+    "alex ovechkin|tiros": {
+      "linea": 1.5,
+      "momio_over": -130,
+      "momio_under": 100,
+      "casa": "DraftKings"
+    },
+    "boone jenner|tiros": {
+      "linea": 1.5,
+      "momio_over": -119,
+      "momio_under": -109,
+      "casa": "DraftKings"
     },
     "tom wilson|tiros": {
       "linea": 1.5,
-      "momio_over": -123,
-      "momio_under": -104,
-      "casa": "BetOnline.ag"
+      "momio_over": -122,
+      "momio_under": -106,
+      "casa": "DraftKings"
+    },
+    "pierre luc dubois|tiros": {
+      "linea": 1.5,
+      "momio_over": 100,
+      "momio_under": -130,
+      "casa": "DraftKings"
+    },
+    "dylan strome|tiros": {
+      "linea": 1.5,
+      "momio_over": 112,
+      "momio_under": -145,
+      "casa": "DraftKings"
+    },
+    "aliaksei protas|tiros": {
+      "linea": 1.5,
+      "momio_over": 122,
+      "momio_under": -159,
+      "casa": "DraftKings"
+    },
+    "arttu hyry|tiros": {
+      "linea": 1.5,
+      "momio_over": 122,
+      "momio_under": -159,
+      "casa": "DraftKings"
     },
     "miro heiskanen|tiros": {
       "linea": 1.5,
@@ -3849,285 +3591,21 @@
     },
     "wyatt johnston|tiros": {
       "linea": 2.5,
-      "momio_over": -118,
-      "momio_under": -110,
-      "casa": "BetOnline.ag"
-    },
-    "aliaksei protas|tiros": {
-      "linea": 1.5,
-      "momio_over": 120,
-      "momio_under": -156,
+      "momio_over": -114,
+      "momio_under": -114,
       "casa": "BetOnline.ag"
     },
     "thomas harley|tiros": {
       "linea": 1.5,
-      "momio_over": -115,
-      "momio_under": -112,
+      "momio_over": -114,
+      "momio_under": -114,
       "casa": "BetOnline.ag"
     },
-    "jason robertson|tiros": {
-      "linea": 2.5,
-      "momio_over": -179,
-      "momio_under": 136,
+    "tyler seguin|tiros": {
+      "linea": 1.5,
+      "momio_over": -112,
+      "momio_under": -115,
       "casa": "BetOnline.ag"
-    },
-    "ryan leonard|tiros": {
-      "linea": 2.5,
-      "momio_over": 132,
-      "momio_under": -172,
-      "casa": "BetOnline.ag"
-    },
-    "dylan strome|tiros": {
-      "linea": 1.5,
-      "momio_over": 109,
-      "momio_under": -141,
-      "casa": "BetOnline.ag"
-    },
-    "arttu hyry|tiros": {
-      "linea": 1.5,
-      "momio_over": 122,
-      "momio_under": -159,
-      "casa": "BetOnline.ag"
-    },
-    "mikko rantanen|tiros": {
-      "linea": 2.5,
-      "momio_over": 132,
-      "momio_under": -172,
-      "casa": "BetOnline.ag"
-    },
-    "pierre luc dubois|tiros": {
-      "linea": 1.5,
-      "momio_over": 100,
-      "momio_under": -130,
-      "casa": "BetOnline.ag"
-    },
-    "cole hutson|tiros": {
-      "linea": 2.5,
-      "momio_over": 144,
-      "momio_under": -189,
-      "casa": "BetOnline.ag"
-    },
-    "alex tuch|tiros": {
-      "linea": 2.5,
-      "momio_over": 126,
-      "momio_under": -164,
-      "casa": "BetOnline.ag"
-    },
-    "boone jenner|tiros": {
-      "linea": 1.5,
-      "momio_over": -123,
-      "momio_under": -104,
-      "casa": "BetOnline.ag"
-    },
-    "cole hutson|goles": {
-      "linea": 1.5,
-      "momio_over": 1600,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "mikko rantanen|goles": {
-      "linea": 2.5,
-      "momio_over": 3500,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "timothy liljegren|goles": {
-      "linea": 1.5,
-      "momio_over": 8000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "nils lundkvist|goles": {
-      "linea": 1.5,
-      "momio_over": 8000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "esa lindell|goles": {
-      "linea": 1.5,
-      "momio_over": 6600,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "ilya protas|goles": {
-      "linea": 1.5,
-      "momio_over": 2800,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "jason robertson|goles": {
-      "linea": 2.5,
-      "momio_over": 3300,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "wyatt johnston|goles": {
-      "linea": 1.5,
-      "momio_over": 700,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "kyle burroughs|goles": {
-      "linea": 1.5,
-      "momio_over": 9000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "thomas harley|goles": {
-      "linea": 1.5,
-      "momio_over": 6000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "oskar back|goles": {
-      "linea": 1.5,
-      "momio_over": 6600,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "sam steel|goles": {
-      "linea": 1.5,
-      "momio_over": 7000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "tom wilson|goles": {
-      "linea": 1.5,
-      "momio_over": 2200,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "pierre luc dubois|goles": {
-      "linea": 1.5,
-      "momio_over": 1800,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "jamie benn|goles": {
-      "linea": 1.5,
-      "momio_over": 4000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "rasmus sandin|goles": {
-      "linea": 1.5,
-      "momio_over": 10000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "matt roy|goles": {
-      "linea": 1.5,
-      "momio_over": 6600,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "vincent desharnais|goles": {
-      "linea": 1.5,
-      "momio_over": 10000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "david perron|goles": {
-      "linea": 1.5,
-      "momio_over": 5000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "roope hintz|goles": {
-      "linea": 2.5,
-      "momio_over": 5500,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "anthony beauvillier|goles": {
-      "linea": 1.5,
-      "momio_over": 6000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "tyler seguin|goles": {
-      "linea": 1.5,
-      "momio_over": 2400,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "boone jenner|goles": {
-      "linea": 1.5,
-      "momio_over": 2500,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "alex tuch|goles": {
-      "linea": 1.5,
-      "momio_over": 1000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "miro heiskanen|goles": {
-      "linea": 1.5,
-      "momio_over": 3300,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "justin sourdif|goles": {
-      "linea": 1.5,
-      "momio_over": 4500,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "aliaksei protas|goles": {
-      "linea": 1.5,
-      "momio_over": 3400,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "alex ovechkin|goles": {
-      "linea": 1.5,
-      "momio_over": 3000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "ethen frank|goles": {
-      "linea": 1.5,
-      "momio_over": 4500,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "joel kiviranta|goles": {
-      "linea": 1.5,
-      "momio_over": 6000,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "kyle capobianco|goles": {
-      "linea": 1.5,
-      "momio_over": 7500,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "justin hryckowian|goles": {
-      "linea": 1.5,
-      "momio_over": 3400,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "arttu hyry|goles": {
-      "linea": 1.5,
-      "momio_over": 3500,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "ryan leonard|goles": {
-      "linea": 1.5,
-      "momio_over": 1300,
-      "momio_under": -110,
-      "casa": "BetRivers"
-    },
-    "dylan strome|goles": {
-      "linea": 1.5,
-      "momio_over": 2200,
-      "momio_under": -110,
-      "casa": "BetRivers"
     },
     "brock purdy|yardas_pase": {
       "linea": 258.5,
@@ -4148,7 +3626,7 @@
       "casa": "DraftKings"
     },
     "mike evans|yardas_rec": {
-      "linea": 55.5,
+      "linea": 57.5,
       "momio_over": -114,
       "momio_under": -114,
       "casa": "DraftKings"
@@ -4250,7 +3728,7 @@
       "casa": "DraftKings"
     },
     "kaelon black|yardas_tierra": {
-      "linea": 31.5,
+      "linea": 32.5,
       "momio_over": -114,
       "momio_under": -114,
       "casa": "DraftKings"
@@ -4268,7 +3746,7 @@
       "casa": "DraftKings"
     },
     "deebo samuel|yardas_tierra": {
-      "linea": 6.5,
+      "linea": 7.5,
       "momio_over": -114,
       "momio_under": -114,
       "casa": "DraftKings"
@@ -4513,16 +3991,16 @@
       "momio_under": 146,
       "casa": "DraftKings"
     },
-    "keon coleman|recepciones": {
-      "linea": 1.5,
-      "momio_over": -110,
-      "momio_under": -120,
-      "casa": "DraftKings"
-    },
     "dawson knox|recepciones": {
       "linea": 1.5,
       "momio_over": 102,
       "momio_under": -136,
+      "casa": "DraftKings"
+    },
+    "keon coleman|recepciones": {
+      "linea": 1.5,
+      "momio_over": -110,
+      "momio_under": -120,
       "casa": "DraftKings"
     },
     "james cook|recepciones": {
@@ -4587,9 +4065,9 @@
       "ml_loc": "+102",
       "ml_vis": "-121",
       "spread_loc_num": 1.5,
-      "linea_total": 231.5,
-      "over_odds": "-115",
-      "under_odds": "-105"
+      "linea_total": 232.5,
+      "over_odds": "-105",
+      "under_odds": "-115"
     },
     "florida panthers|boston bruins": {
       "ml_loc": "-115",
@@ -4608,8 +4086,8 @@
       "under_odds": "-122"
     },
     "carolina hurricanes|columbus blue jackets": {
-      "ml_loc": "+205",
-      "ml_vis": "-250",
+      "ml_loc": "+215",
+      "ml_vis": "-265",
       "spread_loc_num": 1.5,
       "linea_total": 6.5,
       "over_odds": "+110",
@@ -4680,24 +4158,24 @@
       "under_odds": "-125"
     },
     "san francisco 49ers|los angeles chargers": {
-      "ml_loc": "+494",
-      "ml_vis": "-680",
+      "ml_loc": "+502",
+      "ml_vis": "-700",
       "spread_loc_num": 11.5,
       "linea_total": 49.5,
       "over_odds": "-116",
       "under_odds": "-104"
     },
     "seattle seahawks|philadelphia eagles": {
-      "ml_loc": "+460",
-      "ml_vis": "-620",
+      "ml_loc": "+499",
+      "ml_vis": "-690",
       "spread_loc_num": 11.5,
       "linea_total": 39.5,
       "over_odds": "-106",
       "under_odds": "-113"
     },
     "chicago bears|buffalo bills": {
-      "ml_loc": "-147",
-      "ml_vis": "+124",
+      "ml_loc": "-148",
+      "ml_vis": "+125",
       "spread_loc_num": -2.5,
       "linea_total": 56.5,
       "over_odds": "-112",
@@ -4716,12 +4194,12 @@
       "ml_vis": "+121",
       "spread_loc_num": -2.5,
       "linea_total": 38.5,
-      "over_odds": "-110",
-      "under_odds": "-110"
+      "over_odds": "-116",
+      "under_odds": "-103"
     },
     "cincinnati bengals|carolina panthers": {
       "ml_loc": "+170",
-      "ml_vis": "-204",
+      "ml_vis": "-203",
       "spread_loc_num": 3.5,
       "linea_total": 55.5,
       "over_odds": "-112",
@@ -4752,8 +4230,8 @@
       "under_odds": "-106"
     },
     "indianapolis colts|tennessee titans": {
-      "ml_loc": "-111",
-      "ml_vis": "-107",
+      "ml_loc": "-116",
+      "ml_vis": "-102",
       "spread_loc_num": -1.5,
       "linea_total": 47.5,
       "over_odds": "-115",
