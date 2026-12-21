@@ -402,14 +402,22 @@ function renderizarClasificacion() {
     (x) => UI_STATE.sport === "ALL" || x.deporte.toUpperCase() === UI_STATE.sport
   );
 
+  const horas = (Date.now() / 1000 - (APP_DATA.momios_ts || 0)) / 3600;
+  const viejas = !(horas < 3);
+  const aviso = viejas
+    ? `<div class="aviso">⚠️ <strong>No apuestes con estas cuotas:</strong> ${APP_DATA.momios_ts ? "tienen más de 3 horas" : "no se puede comprobar de cuándo son"}. Confírmalas en tu casa de apuestas.</div>`
+    : "";
+  const resto = UI_STATE.clasifCat === "descartadas" ? "" : tendenciasSinCuota(lista);
+
   if (!lista.length) {
-    cont.innerHTML = `<div class="empty-box">No hay registros en esta categoría para el filtro actual (se requieren cuotas verificadas y EV positivo para clasificar como apuesta activa).</div>`;
+    cont.innerHTML = aviso + resto || `<div class="empty-box">No hay registros en esta categoría para el filtro actual (se requieren cuotas verificadas y EV positivo para clasificar como apuesta activa).</div>`;
     return;
   }
 
   const esDescarte = UI_STATE.clasifCat === "descartadas";
 
-  cont.innerHTML = lista
+  cont.innerHTML = aviso + [...lista]
+    .sort((a, b) => [a.equipo, a.rival].sort().join().localeCompare([b.equipo, b.rival].sort().join()))
     .map((pk) => `
     <article class="pick-card ${esDescarte ? "trap-card" : ""}">
       <div class="pick-header">
@@ -425,12 +433,12 @@ function renderizarClasificacion() {
         <div><span>Prob. Est.</span><strong>${pk.prob_estimada}%</strong></div>
         <div><span>Cuota Dec.</span><strong>${pk.cuota_decimal ? pk.cuota_decimal.toFixed(2) : "No verif."}</strong></div>
         <div><span>EV %</span><strong>${pk.ev !== null ? `${pk.ev >= 0 ? "+" : ""}${pk.ev}%` : "N/D"}</strong></div>
-        <div><span>Stake 100u</span><strong>${pk.kelly_u}u</strong></div>
+        <div><span>Stake 100u</span><strong>${viejas ? "—" : pk.kelly_u + "u"}</strong></div>
       </div>
 
-      <p class="pick-reason">${esc(pk.conclusion)}</p>
+      <p class="pick-reason">${viejas ? "Cuota sin vigencia comprobada: no usar para apostar." : esc(pk.conclusion)}</p>
     </article>`)
-    .join("");
+    .join("") + resto;
 }
 
 function filtrarJugadoresPorPartido(eq1, eq2) {
@@ -658,3 +666,26 @@ function renderizarModalJugador() {
     </div>
   `;
 }
+
+// Partidos sin cuota: muestra rendimiento reciente para que no desaparezcan
+function tendenciasSinCuota(conCuota) {
+  const clave = (d, a, b) => `${d.toUpperCase()} · ${[a, b].sort().join(" vs ")}`;
+  const listos = new Set(conCuota.map((p) => clave(p.deporte, p.equipo, p.rival)));
+  const juegos = {};
+  (APP_DATA.jugadores_fichas || []).forEach((j) => {
+    const k = clave(j.deporte, j.equipo, j.rival);
+    if (listos.has(k) || (UI_STATE.sport !== "ALL" && j.deporte.toUpperCase() !== UI_STATE.sport)) return;
+    // solo el mercado principal de los jugadores con más minutos
+    const m = Object.values(j.mercados || {})[0];
+    if (m) (juegos[k] = juegos[k] || []).push({ j, m });
+  });
+  return Object.entries(juegos).map(([k, filas]) => `
+    <article class="pick-card">
+      <div class="pick-header"><strong>${esc(k)}</strong><span class="pick-badge">Sin cuota</span></div>
+      <table class="tend"><tr><th>Jugador</th><th>Mercado</th><th>Prom. L5</th><th>Prom. L10</th></tr>
+      ${filas.sort((a, b) => b.j.min_l10 - a.j.min_l10).slice(0, 6).map(({ j, m }) =>
+        `<tr><td>${esc(j.nombre)} (${esc(j.equipo)})</td><td>${esc(m.etiqueta)}</td><td>${m.prom_l5}</td><td>${m.prom_l10}</td></tr>`).join("")}
+      </table>
+    </article>`).join("");
+}
+
