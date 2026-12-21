@@ -12,8 +12,8 @@
     "momio": -110,
     "edge": -0.38,
     "probabilidad": 52.0,
-    "resultado_real": 0.0,
-    "estado": "PERDIDO"
+    "resultado_real": null,
+    "estado": "PENDIENTE"
   },
   {
     "id": "11/12/2026_De'Aaron Fox_Rebotes_OVER",
@@ -28,8 +28,8 @@
     "momio": -110,
     "edge": -0.38,
     "probabilidad": 52.0,
-    "resultado_real": 1.0,
-    "estado": "PERDIDO"
+    "resultado_real": null,
+    "estado": "PENDIENTE"
   },
   {
     "id": "11/12/2026_Bo Horvat_Tiros a Portería_OVER",
