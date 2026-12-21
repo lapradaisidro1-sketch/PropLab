@@ -25,10 +25,10 @@ def _norm_name(s: str) -> str:
     return txt.lower().replace(".", "").replace("'", "").replace("-", " ").strip()
 
 
-def _get_json(url: str, timeout: int = 12) -> dict | list:
+def _get_json(url: str, timeout: int = 12, headers: dict | None = None) -> dict | list:
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": "Mozilla/5.0 (PropLab Quantitative Engine; +https://github.com)"},
+        headers={"User-Agent": "Mozilla/5.0 (PropLab Quantitative Engine; +https://github.com)", **(headers or {})},
     )
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -257,11 +257,17 @@ def _obtener_momios_reales() -> tuple[dict, dict]:
     Lee PROPLINE_API_KEY (o ODDS_API_KEY) desde GitHub Secrets para descargar
     momios reales de partidos (h2h, spreads, totals) y de player props.
     """
-    api_key = (
-        os.environ.get("PROPLINE_API_KEY", "").strip()
-        or os.environ.get("ODDS_API_KEY", "").strip()
-    )
+    pl_key = os.environ.get("PROPLINE_API_KEY", "").strip()
+    oa_key = (os.environ.get("THE_ODDS_API_KEY", "") or os.environ.get("ODDS_API_KEY", "")).strip()
+    proveedores = []
+    if oa_key:
+        proveedores.append(("https://api.the-odds-api.com/v4/sports", f"apiKey={oa_key}&", {}))
+    if pl_key:
+        proveedores.append(("https://api.prop-line.com/v1/sports", "", {"X-API-Key": pl_key}))
+    api_key = oa_key or pl_key
     cache = _cargar_json(CACHE_PROPS_PATH, {})
+    if time.time() - cache.get("_ts", 0) > 3 * 3600:
+        cache = {}
     if not api_key:
         return (
             cache.get("props", {}) if isinstance(cache, dict) else {},
@@ -295,10 +301,13 @@ def _obtener_momios_reales() -> tuple[dict, dict]:
 
     for _, (skey, markets_str) in sport_keys.items():
         # 1. Momios principales de cada partido (Moneyline, Spread, Total)
-        odds_juegos = _get_json(
-            f"https://api.the-odds-api.com/v4/sports/{skey}/odds"
-            f"?apiKey={api_key}&regions=us&markets=h2h,spreads,totals&oddsFormat=american"
-        )
+        for base, q, hdr in proveedores:
+            odds_juegos = _get_json(f"{base}/{skey}/odds?{q}regions=us&markets=h2h,spreads,totals&oddsFormat=american", headers=hdr)
+            if isinstance(odds_juegos, list) and odds_juegos:
+                break
+        else:
+            print(f"AVISO: sin momios para {skey} (revisa clave o cuota de la API)")
+            continue
         if not isinstance(odds_juegos, list):
             continue
 
@@ -341,10 +350,7 @@ def _obtener_momios_reales() -> tuple[dict, dict]:
             juegos_map[f"{away_n}|{home_n}"] = j_entry
 
             # 2. Momios de Player Props del partido
-            pdata = _get_json(
-                f"https://api.the-odds-api.com/v4/sports/{skey}/events/{eid}/odds"
-                f"?apiKey={api_key}&regions=us&markets={markets_str}&oddsFormat=american"
-            )
+            pdata = _get_json(f"{base}/{skey}/events/{eid}/odds?{q}regions=us&markets={markets_str}&oddsFormat=american", headers=hdr)
             time.sleep(0.2)
             if not isinstance(pdata, dict):
                 continue
@@ -602,6 +608,7 @@ def ejecutar_actualizacion() -> None:
     salida_final = {
         "actualizado_mst": actualizado_mst,
         "fuentes": "ESPN Official API + PROPLINE_API_KEY (Cuotas y Player Props en vivo)",
+        "momios_ts": _cargar_json(CACHE_PROPS_PATH, {}).get("_ts", 0) if lineas_props else 0,
         "banca_referencia": {
             "unidades_totales": 100,
             "metodo_staking": "Kelly Fraccionado (1/4 Kelly, tope 2.5u-3.0u por jugada)",
