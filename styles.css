@@ -264,3 +264,7 @@ body {
 }
 .pl-hit { color: #34d399; }
 .pl-miss { color: #f87171; }
+
+.aviso{grid-column:1/-1;padding:12px 14px;border:1px solid #f59e0b;border-radius:10px;background:rgba(245,158,11,.12)}
+.tend{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.tend th,.tend td{text-align:left;padding:6px 4px;border-bottom:1px solid rgba(128,128,128,.2)}
