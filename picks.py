@@ -463,7 +463,7 @@ def procesar_jugadores_y_picks(
                         f"que lo deje en el extremo bajo de su rango ({p10 if lado_elegido == 'Over' else p90})."
                     ),
                     "conclusion": (
-                        f"VALOR POSITIVO DEMOSTRADO ({ev_pct:+.2f}% EV): Considerar {lado_elegido} {linea} {etiqueta} "
+                        f"Valor estimado por el modelo ({ev_pct:+.2f}% EV): Considerar {lado_elegido} {linea} {etiqueta} "
                         f"solo a cuota decimal ≥ {cuota_min_dec:.2f}. Exposición sugerida: {kelly_u}u sobre banca de 100u."
                         if not razon_descarte and ev_pct is not None
                         else f"NO RECOMENDADA / DESCARTADA: {razon_descarte}"
@@ -520,12 +520,24 @@ def procesar_jugadores_y_picks(
         )
         tablas_props[dep] = tablas_props[dep][:20]
 
-    mayor_prob = sorted(todos_candidatos, key=lambda x: x["prob_estimada"], reverse=True)[:10]
-    mayor_ev = sorted(todos_candidatos, key=lambda x: x["ev"] or -99, reverse=True)[:10]
-    menor_vol = sorted(
+    def repartir(lista):
+        # máx. 2 por jugador y 6 por partido, para que entren todos los partidos
+        jugadores, juegos, salida = {}, {}, []
+        for c in lista:
+            juego = (c["deporte"], frozenset((c["equipo"], c["rival"])))
+            quien = (c["jugador"], c["equipo"])
+            if jugadores.get(quien, 0) < 2 and juegos.get(juego, 0) < 6:
+                jugadores[quien] = jugadores.get(quien, 0) + 1
+                juegos[juego] = juegos.get(juego, 0) + 1
+                salida.append(c)
+        return salida
+
+    mayor_prob = repartir(sorted(todos_candidatos, key=lambda x: x["prob_estimada"], reverse=True))
+    mayor_ev = repartir(sorted(todos_candidatos, key=lambda x: x["ev"] or -99, reverse=True))
+    menor_vol = repartir(sorted(
         [c for c in todos_candidatos if c["incertidumbre"] in ("Baja", "Media")],
         key=lambda x: (x["cv_volatilidad"], -x["prob_estimada"]),
-    )[:10]
+    ))
 
     descartadas.sort(key=lambda x: (x["ev"] if x["ev"] is not None else -50))
 
@@ -540,7 +552,7 @@ def procesar_jugadores_y_picks(
         "mayor_probabilidad": mayor_prob,
         "mayor_ev": mayor_ev,
         "menor_volatilidad": menor_vol,
-        "descartadas": descartadas[:10],
+        "descartadas": descartadas[:60],
     }
 
     return fichas_jugadores, tablas_props, todos_candidatos[:15], clasificacion_final
