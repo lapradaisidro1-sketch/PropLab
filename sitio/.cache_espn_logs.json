@@ -253558,6 +253558,20 @@
     "updated_date": "2026-12-14",
     "logs": [
       {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "HOU",
+        "local": false,
+        "stats": {
+          "REC": 0.0,
+          "REC_YDS": 0.0,
+          "AVG": 0.0,
+          "TD": 0.0,
+          "LONG": 0.0,
+          "TGTS": 1.0
+        }
+      },
+      {
         "event_id": "401873123",
         "fecha": "2026-12-15",
         "rival": "PIT",
@@ -253880,6 +253894,23 @@
     "deporte": "nfl",
     "updated_date": "2026-12-14",
     "logs": [
+      {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "HOU",
+        "local": false,
+        "stats": {
+          "REC": 0.0,
+          "REC_YDS": 25.0,
+          "AVG": 10.7,
+          "TD": 0.0,
+          "LONG": 14.0,
+          "TGTS": 2.0,
+          "FUM": 1.0,
+          "LOST": 0.0,
+          "NO": 3.0
+        }
+      },
       {
         "event_id": "401873123",
         "fecha": "2026-12-15",
@@ -254230,10 +254261,32 @@
   "4241985": {
     "nombre": "J.K. Dobbins",
     "posicion": "RB",
-    "equipo": "DEN",
+    "equipo": "JAX",
     "deporte": "nfl",
     "updated_date": "2026-12-14",
     "logs": [
+      {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "HOU",
+        "local": false,
+        "stats": {
+          "CAR": 14.0,
+          "RUSH_YDS": 53.0,
+          "AVG": 3.0,
+          "TD": 0.0,
+          "LONG": 3.0,
+          "REC": 1.0,
+          "REC_YDS": 3.0,
+          "TGTS": 1.0,
+          "TOT": 1.0,
+          "SOLO": 1.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0
+        }
+      },
       {
         "event_id": "401873123",
         "fecha": "2026-12-15",
@@ -254500,6 +254553,28 @@
     "updated_date": "2026-12-14",
     "logs": [
       {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "HOU",
+        "local": false,
+        "stats": {
+          "C/ATT": 0.0,
+          "PASS_YDS": 80.0,
+          "AVG": 1.8,
+          "TD": 0.0,
+          "INT": 1.0,
+          "SACKS": 1.0,
+          "QBR": 12.7,
+          "RTG": 38.3,
+          "CAR": 4.0,
+          "RUSH_YDS": 7.0,
+          "LONG": 8.0,
+          "FUM": 2.0,
+          "LOST": 0.0,
+          "REC": 1.0
+        }
+      },
+      {
         "event_id": "401873028",
         "fecha": "2026-11-01",
         "rival": "IND",
@@ -254580,6 +254655,29 @@
     "deporte": "nfl",
     "updated_date": "2026-12-14",
     "logs": [
+      {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "HOU",
+        "local": false,
+        "stats": {
+          "CAR": 1.0,
+          "RUSH_YDS": 16.0,
+          "AVG": 16.0,
+          "TD": 0.0,
+          "LONG": 16.0,
+          "FUM": 0.0,
+          "LOST": 0.0,
+          "REC": 1.0,
+          "TOT": 7.0,
+          "SOLO": 5.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 2.0,
+          "QB HTS": 0.0,
+          "INT": 1.0
+        }
+      },
       {
         "event_id": "401873123",
         "fecha": "2026-12-15",
@@ -397942,6 +398040,22 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "HOU",
+        "local": false,
+        "stats": {
+          "CAR": 21.0,
+          "RUSH_YDS": 70.0,
+          "AVG": -1.0,
+          "TD": 0.0,
+          "LONG": -1.0,
+          "REC": 1.0,
+          "REC_YDS": -1.0,
+          "TGTS": 2.0
+        }
+      },
+      {
         "event_id": "401873123",
         "fecha": "2026-12-15",
         "rival": "PIT",
@@ -398010,6 +398124,19 @@
     "equipo": "JAX",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "HOU",
+        "local": false,
+        "stats": {
+          "CAR": 4.0,
+          "RUSH_YDS": 15.0,
+          "AVG": 3.8,
+          "TD": 0.0,
+          "LONG": 5.0
+        }
+      },
       {
         "event_id": "401873100",
         "fecha": "2026-12-06",
@@ -398095,6 +398222,20 @@
     "equipo": "JAX",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "HOU",
+        "local": false,
+        "stats": {
+          "REC": 0.0,
+          "REC_YDS": 0.0,
+          "AVG": 0.0,
+          "TD": 0.0,
+          "LONG": 0.0,
+          "TGTS": 5.0
+        }
+      },
       {
         "event_id": "401873123",
         "fecha": "2026-12-15",
@@ -398196,6 +398337,20 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "HOU",
+        "local": false,
+        "stats": {
+          "REC": 5.0,
+          "REC_YDS": 33.0,
+          "AVG": 6.6,
+          "TD": 0.0,
+          "LONG": 16.0,
+          "TGTS": 8.0
+        }
+      },
+      {
         "event_id": "401873069",
         "fecha": "2026-11-22",
         "rival": "NYG",
@@ -398247,6 +398402,20 @@
     "equipo": "JAX",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "HOU",
+        "local": false,
+        "stats": {
+          "REC": 2.0,
+          "REC_YDS": 20.0,
+          "AVG": 10.0,
+          "TD": 0.0,
+          "LONG": 10.0,
+          "TGTS": 2.0
+        }
+      },
       {
         "event_id": "401873123",
         "fecha": "2026-12-15",
@@ -398388,6 +398557,21 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "HOU",
+        "local": false,
+        "stats": {
+          "TOT": 7.0,
+          "SOLO": 3.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
+      {
         "event_id": "401873123",
         "fecha": "2026-12-15",
         "rival": "PIT",
@@ -398485,6 +398669,21 @@
     "equipo": "JAX",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "HOU",
+        "local": false,
+        "stats": {
+          "TOT": 9.0,
+          "SOLO": 6.0,
+          "SACKS": 0.0,
+          "TFL": 2.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
       {
         "event_id": "401873123",
         "fecha": "2026-12-15",
@@ -398584,6 +398783,21 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "HOU",
+        "local": false,
+        "stats": {
+          "TOT": 4.0,
+          "SOLO": 0.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
+      {
         "event_id": "401873123",
         "fecha": "2026-12-15",
         "rival": "PIT",
@@ -398651,6 +398865,21 @@
     "equipo": "JAX",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "HOU",
+        "local": false,
+        "stats": {
+          "TOT": 3.0,
+          "SOLO": 2.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 1.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
       {
         "event_id": "401873123",
         "fecha": "2026-12-15",
@@ -398753,6 +398982,21 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "HOU",
+        "local": false,
+        "stats": {
+          "TOT": 1.0,
+          "SOLO": 0.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
+      {
         "event_id": "401873123",
         "fecha": "2026-12-15",
         "rival": "PIT",
@@ -398838,6 +399082,22 @@
     "equipo": "JAX",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "HOU",
+        "local": false,
+        "stats": {
+          "TOT": 4.0,
+          "SOLO": 4.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 1.0,
+          "QB HTS": 0.0,
+          "TD": 0.0,
+          "INT": 1.0
+        }
+      },
       {
         "event_id": "401873123",
         "fecha": "2026-12-15",
@@ -398990,6 +399250,21 @@
     "equipo": "JAX",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "HOU",
+        "local": false,
+        "stats": {
+          "TOT": 1.0,
+          "SOLO": 1.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 2.0,
+          "TD": 0.0
+        }
+      },
       {
         "event_id": "401873123",
         "fecha": "2026-12-15",
@@ -399218,6 +399493,21 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "HOU",
+        "local": false,
+        "stats": {
+          "TOT": 2.0,
+          "SOLO": 2.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
+      {
         "event_id": "401873123",
         "fecha": "2026-12-15",
         "rival": "PIT",
@@ -399285,6 +399575,24 @@
     "equipo": "JAX",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "HOU",
+        "local": false,
+        "stats": {
+          "FUM": 0.0,
+          "LOST": 0.0,
+          "REC": 1.0,
+          "TOT": 5.0,
+          "SOLO": 4.0,
+          "SACKS": 1.0,
+          "TFL": 2.0,
+          "PD": 0.0,
+          "QB HTS": 2.0,
+          "TD": 0.0
+        }
+      },
       {
         "event_id": "401873123",
         "fecha": "2026-12-15",
@@ -399384,6 +399692,21 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "HOU",
+        "local": false,
+        "stats": {
+          "TOT": 1.0,
+          "SOLO": 0.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 1.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
+      {
         "event_id": "401873123",
         "fecha": "2026-12-15",
         "rival": "PIT",
@@ -399451,6 +399774,21 @@
     "equipo": "JAX",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "HOU",
+        "local": false,
+        "stats": {
+          "TOT": 4.0,
+          "SOLO": 1.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
       {
         "event_id": "401873123",
         "fecha": "2026-12-15",
@@ -399588,6 +399926,21 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "HOU",
+        "local": false,
+        "stats": {
+          "TOT": 3.0,
+          "SOLO": 2.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
+      {
         "event_id": "401873123",
         "fecha": "2026-12-15",
         "rival": "PIT",
@@ -399686,6 +400039,21 @@
     "equipo": "JAX",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "HOU",
+        "local": false,
+        "stats": {
+          "TOT": 2.0,
+          "SOLO": 0.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
       {
         "event_id": "401873090",
         "fecha": "2026-11-29",
@@ -399831,6 +400199,19 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "HOU",
+        "local": false,
+        "stats": {
+          "FG": 0.0,
+          "PCT": 100.0,
+          "LONG": 47.0,
+          "XP": 0.0,
+          "PTS": 10.0
+        }
+      },
+      {
         "event_id": "401873123",
         "fecha": "2026-12-15",
         "rival": "PIT",
@@ -399916,6 +400297,19 @@
     "equipo": "JAX",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "HOU",
+        "local": false,
+        "stats": {
+          "NO": 7.0,
+          "AVG": 46.7,
+          "TB": 1.0,
+          "IN 20": 4.0,
+          "LONG": 57.0
+        }
+      },
       {
         "event_id": "401873123",
         "fecha": "2026-12-15",
@@ -402286,6 +402680,20 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "HOU",
+        "local": false,
+        "stats": {
+          "REC": 0.0,
+          "REC_YDS": 0.0,
+          "AVG": 0.0,
+          "TD": 0.0,
+          "LONG": 0.0,
+          "TGTS": 2.0
+        }
+      },
+      {
         "event_id": "401873123",
         "fecha": "2026-12-15",
         "rival": "PIT",
@@ -402364,6 +402772,21 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "HOU",
+        "local": false,
+        "stats": {
+          "TOT": 1.0,
+          "SOLO": 0.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 1.0,
+          "TD": 0.0
+        }
+      },
+      {
         "event_id": "401873123",
         "fecha": "2026-12-15",
         "rival": "PIT",
@@ -402431,6 +402854,21 @@
     "equipo": "JAX",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "HOU",
+        "local": false,
+        "stats": {
+          "TOT": 1.0,
+          "SOLO": 0.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
       {
         "event_id": "401873123",
         "fecha": "2026-12-15",
@@ -404712,6 +405150,21 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "HOU",
+        "local": false,
+        "stats": {
+          "TOT": 3.0,
+          "SOLO": 2.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
+      {
         "event_id": "401873123",
         "fecha": "2026-12-15",
         "rival": "PIT",
@@ -404794,6 +405247,21 @@
     "equipo": "JAX",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "HOU",
+        "local": false,
+        "stats": {
+          "TOT": 2.0,
+          "SOLO": 1.0,
+          "SACKS": 1.0,
+          "TFL": 1.0,
+          "PD": 0.0,
+          "QB HTS": 1.0,
+          "TD": 0.0
+        }
+      },
       {
         "event_id": "401873123",
         "fecha": "2026-12-15",
@@ -408144,6 +408612,21 @@
     "equipo": "JAX",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "HOU",
+        "local": false,
+        "stats": {
+          "TOT": 2.0,
+          "SOLO": 0.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 1.0,
+          "QB HTS": 1.0,
+          "TD": 0.0
+        }
+      },
       {
         "event_id": "401873123",
         "fecha": "2026-12-15",
@@ -413309,7 +413792,7 @@
           "TD": 0.0,
           "INT": 0.0,
           "SACKS": 5.0,
-          "QBR": 36.6,
+          "QBR": 36.4,
           "RTG": 88.0,
           "CAR": 5.0,
           "RUSH_YDS": 29.0,
@@ -415657,7 +416140,7 @@
           "TD": 0.0,
           "INT": 1.0,
           "SACKS": 0.0,
-          "QBR": 77.8,
+          "QBR": 79.2,
           "RTG": 97.8,
           "CAR": 5.0,
           "RUSH_YDS": 2.0,
@@ -419002,6 +419485,25 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "SEA",
+        "local": true,
+        "stats": {
+          "C/ATT": 0.0,
+          "PASS_YDS": 235.0,
+          "AVG": 11.3,
+          "TD": 1.0,
+          "INT": 0.0,
+          "SACKS": 4.0,
+          "QBR": 90.2,
+          "RTG": 112.3,
+          "CAR": 3.0,
+          "RUSH_YDS": 34.0,
+          "LONG": 18.0
+        }
+      },
+      {
         "event_id": "401873114",
         "fecha": "2026-12-13",
         "rival": "IND",
@@ -419032,7 +419534,7 @@
           "TD": 0.0,
           "INT": 2.0,
           "SACKS": 1.0,
-          "QBR": 24.0,
+          "QBR": 24.4,
           "RTG": 63.8,
           "CAR": 5.0,
           "RUSH_YDS": -4.0,
@@ -419051,7 +419553,7 @@
           "TD": 1.0,
           "INT": 1.0,
           "SACKS": 5.0,
-          "QBR": 78.9,
+          "QBR": 78.0,
           "RTG": 121.8,
           "CAR": 3.0,
           "RUSH_YDS": 15.0,
@@ -419070,7 +419572,7 @@
           "TD": 0.0,
           "INT": 0.0,
           "SACKS": 3.0,
-          "QBR": 39.1,
+          "QBR": 42.3,
           "RTG": 73.7,
           "CAR": 5.0,
           "RUSH_YDS": 7.0,
@@ -419110,6 +419612,22 @@
     "equipo": "PHI",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "SEA",
+        "local": true,
+        "stats": {
+          "CAR": 11.0,
+          "RUSH_YDS": 37.0,
+          "AVG": 9.5,
+          "TD": 0.0,
+          "LONG": 19.0,
+          "REC": 2.0,
+          "REC_YDS": 19.0,
+          "TGTS": 2.0
+        }
+      },
       {
         "event_id": "401873114",
         "fecha": "2026-12-13",
@@ -419192,6 +419710,23 @@
     "equipo": "PHI",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "SEA",
+        "local": true,
+        "stats": {
+          "CAR": 5.0,
+          "RUSH_YDS": 17.0,
+          "AVG": 25.5,
+          "TD": 0.0,
+          "LONG": 28.0,
+          "REC": 0.0,
+          "REC_YDS": 0.0,
+          "TGTS": 2.0,
+          "NO": 4.0
+        }
+      },
       {
         "event_id": "401873114",
         "fecha": "2026-12-13",
@@ -419368,6 +419903,20 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "SEA",
+        "local": true,
+        "stats": {
+          "REC": 4.0,
+          "REC_YDS": 99.0,
+          "AVG": 24.8,
+          "TD": 1.0,
+          "LONG": 73.0,
+          "TGTS": 7.0
+        }
+      },
+      {
         "event_id": "401873114",
         "fecha": "2026-12-13",
         "rival": "IND",
@@ -419487,6 +420036,26 @@
     "equipo": "PHI",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "SEA",
+        "local": true,
+        "stats": {
+          "REC": 4.0,
+          "REC_YDS": 64.0,
+          "AVG": 16.0,
+          "TD": 0.0,
+          "LONG": 29.0,
+          "TGTS": 5.0,
+          "TOT": 1.0,
+          "SOLO": 1.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0
+        }
+      },
       {
         "event_id": "401873114",
         "fecha": "2026-12-13",
@@ -419628,6 +420197,21 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "SEA",
+        "local": true,
+        "stats": {
+          "TOT": 16.0,
+          "SOLO": 10.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
+      {
         "event_id": "401873104",
         "fecha": "2026-12-06",
         "rival": "ARI",
@@ -419764,6 +420348,21 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "SEA",
+        "local": true,
+        "stats": {
+          "TOT": 9.0,
+          "SOLO": 4.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
+      {
         "event_id": "401873114",
         "fecha": "2026-12-13",
         "rival": "IND",
@@ -419831,6 +420430,21 @@
     "equipo": "PHI",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "SEA",
+        "local": true,
+        "stats": {
+          "TOT": 1.0,
+          "SOLO": 0.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
       {
         "event_id": "401873114",
         "fecha": "2026-12-13",
@@ -419918,6 +420532,21 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "SEA",
+        "local": true,
+        "stats": {
+          "TOT": 3.0,
+          "SOLO": 1.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 1.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
+      {
         "event_id": "401873076",
         "fecha": "2026-11-22",
         "rival": "PIT",
@@ -419994,6 +420623,21 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "SEA",
+        "local": true,
+        "stats": {
+          "TOT": 1.0,
+          "SOLO": 1.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
+      {
         "event_id": "401873114",
         "fecha": "2026-12-13",
         "rival": "IND",
@@ -420061,6 +420705,21 @@
     "equipo": "PHI",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "SEA",
+        "local": true,
+        "stats": {
+          "TOT": 4.0,
+          "SOLO": 3.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
       {
         "event_id": "401873114",
         "fecha": "2026-12-13",
@@ -420145,6 +420804,21 @@
     "equipo": "PHI",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "SEA",
+        "local": true,
+        "stats": {
+          "TOT": 5.0,
+          "SOLO": 2.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 1.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
       {
         "event_id": "401873114",
         "fecha": "2026-12-13",
@@ -420436,6 +421110,21 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "SEA",
+        "local": true,
+        "stats": {
+          "TOT": 4.0,
+          "SOLO": 1.0,
+          "SACKS": 1.0,
+          "TFL": 1.0,
+          "PD": 0.0,
+          "QB HTS": 3.0,
+          "TD": 0.0
+        }
+      },
+      {
         "event_id": "401873114",
         "fecha": "2026-12-13",
         "rival": "IND",
@@ -420518,6 +421207,21 @@
     "equipo": "PHI",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "SEA",
+        "local": true,
+        "stats": {
+          "TOT": 3.0,
+          "SOLO": 2.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
       {
         "event_id": "401873114",
         "fecha": "2026-12-13",
@@ -420671,6 +421375,21 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "SEA",
+        "local": true,
+        "stats": {
+          "TOT": 1.0,
+          "SOLO": 1.0,
+          "SACKS": 1.0,
+          "TFL": 1.0,
+          "PD": 0.0,
+          "QB HTS": 1.0,
+          "TD": 0.0
+        }
+      },
+      {
         "event_id": "401873114",
         "fecha": "2026-12-13",
         "rival": "IND",
@@ -420708,6 +421427,21 @@
     "equipo": "PHI",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "SEA",
+        "local": true,
+        "stats": {
+          "TOT": 1.0,
+          "SOLO": 0.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
       {
         "event_id": "401873104",
         "fecha": "2026-12-06",
@@ -420830,6 +421564,21 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "SEA",
+        "local": true,
+        "stats": {
+          "TOT": 9.0,
+          "SOLO": 6.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 1.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
+      {
         "event_id": "401873114",
         "fecha": "2026-12-13",
         "rival": "IND",
@@ -420939,6 +421688,20 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "SEA",
+        "local": true,
+        "stats": {
+          "CAR": 1.0,
+          "RUSH_YDS": 11.0,
+          "AVG": 24.0,
+          "TD": 0.0,
+          "LONG": 24.0,
+          "NO": 1.0
+        }
+      },
+      {
         "event_id": "401873114",
         "fecha": "2026-12-13",
         "rival": "IND",
@@ -421001,6 +421764,19 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "SEA",
+        "local": true,
+        "stats": {
+          "FG": 0.0,
+          "PCT": 100.0,
+          "LONG": 29.0,
+          "XP": 0.0,
+          "PTS": 5.0
+        }
+      },
+      {
         "event_id": "401873104",
         "fecha": "2026-12-06",
         "rival": "ARI",
@@ -421060,6 +421836,19 @@
     "equipo": "PHI",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "SEA",
+        "local": true,
+        "stats": {
+          "NO": 1.0,
+          "AVG": 29.0,
+          "TB": 0.0,
+          "IN 20": 0.0,
+          "LONG": 29.0
+        }
+      },
       {
         "event_id": "401873114",
         "fecha": "2026-12-13",
@@ -423983,6 +424772,28 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "JAX",
+        "local": true,
+        "stats": {
+          "C/ATT": 0.0,
+          "PASS_YDS": 235.0,
+          "AVG": 5.0,
+          "TD": 0.0,
+          "INT": 2.0,
+          "SACKS": 2.0,
+          "QBR": 50.0,
+          "RTG": 62.7,
+          "CAR": 3.0,
+          "RUSH_YDS": 15.0,
+          "LONG": 10.0,
+          "FUM": 1.0,
+          "LOST": 1.0,
+          "REC": 0.0
+        }
+      },
+      {
         "event_id": "401873113",
         "fecha": "2026-12-13",
         "rival": "WSH",
@@ -423994,7 +424805,7 @@
           "TD": 0.0,
           "INT": 1.0,
           "SACKS": 0.0,
-          "QBR": 70.1,
+          "QBR": 70.7,
           "RTG": 74.9,
           "CAR": 2.0,
           "RUSH_YDS": 11.0,
@@ -424018,7 +424829,7 @@
           "TD": 0.0,
           "INT": 1.0,
           "SACKS": 0.0,
-          "QBR": 62.7,
+          "QBR": 65.7,
           "RTG": 78.8,
           "CAR": 2.0,
           "RUSH_YDS": 3.0,
@@ -424042,7 +424853,7 @@
           "TD": 0.0,
           "INT": 0.0,
           "SACKS": 8.0,
-          "QBR": 33.3,
+          "QBR": 34.2,
           "RTG": 103.9,
           "CAR": 5.0,
           "RUSH_YDS": 27.0,
@@ -424098,6 +424909,28 @@
     "equipo": "HOU",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "JAX",
+        "local": true,
+        "stats": {
+          "CAR": 4.0,
+          "RUSH_YDS": 7.0,
+          "AVG": 3.0,
+          "TD": 0.0,
+          "LONG": 9.0,
+          "REC": 3.0,
+          "REC_YDS": 9.0,
+          "TGTS": 5.0,
+          "TOT": 2.0,
+          "SOLO": 2.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0
+        }
+      },
       {
         "event_id": "401873113",
         "fecha": "2026-12-13",
@@ -424227,6 +425060,21 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "JAX",
+        "local": true,
+        "stats": {
+          "REC": 4.0,
+          "REC_YDS": 24.0,
+          "AVG": 26.0,
+          "TD": 0.0,
+          "LONG": 26.0,
+          "TGTS": 6.0,
+          "NO": 1.0
+        }
+      },
+      {
         "event_id": "401873113",
         "fecha": "2026-12-13",
         "rival": "WSH",
@@ -424305,6 +425153,20 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "JAX",
+        "local": true,
+        "stats": {
+          "REC": 4.0,
+          "REC_YDS": 58.0,
+          "AVG": 14.5,
+          "TD": 1.0,
+          "LONG": 27.0,
+          "TGTS": 5.0
+        }
+      },
+      {
         "event_id": "401873113",
         "fecha": "2026-12-13",
         "rival": "WSH",
@@ -424354,6 +425216,20 @@
     "equipo": "HOU",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "JAX",
+        "local": true,
+        "stats": {
+          "REC": 5.0,
+          "REC_YDS": 68.0,
+          "AVG": 13.6,
+          "TD": 0.0,
+          "LONG": 24.0,
+          "TGTS": 7.0
+        }
+      },
       {
         "event_id": "401873113",
         "fecha": "2026-12-13",
@@ -424442,6 +425318,20 @@
     "equipo": "HOU",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "JAX",
+        "local": true,
+        "stats": {
+          "REC": 5.0,
+          "REC_YDS": 37.0,
+          "AVG": 7.4,
+          "TD": 0.0,
+          "LONG": 14.0,
+          "TGTS": 7.0
+        }
+      },
       {
         "event_id": "401873113",
         "fecha": "2026-12-13",
@@ -424607,6 +425497,20 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "JAX",
+        "local": true,
+        "stats": {
+          "REC": 5.0,
+          "REC_YDS": 36.0,
+          "AVG": 7.2,
+          "TD": 0.0,
+          "LONG": 11.0,
+          "TGTS": 8.0
+        }
+      },
+      {
         "event_id": "401873113",
         "fecha": "2026-12-13",
         "rival": "WSH",
@@ -424691,6 +425595,21 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "JAX",
+        "local": true,
+        "stats": {
+          "TOT": 2.0,
+          "SOLO": 1.0,
+          "SACKS": 0.0,
+          "TFL": 1.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
+      {
         "event_id": "401873113",
         "fecha": "2026-12-13",
         "rival": "WSH",
@@ -424774,6 +425693,21 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "JAX",
+        "local": true,
+        "stats": {
+          "TOT": 7.0,
+          "SOLO": 4.0,
+          "SACKS": 1.0,
+          "TFL": 1.0,
+          "PD": 0.0,
+          "QB HTS": 1.0,
+          "TD": 0.0
+        }
+      },
+      {
         "event_id": "401873113",
         "fecha": "2026-12-13",
         "rival": "WSH",
@@ -424856,6 +425790,21 @@
     "equipo": "HOU",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "JAX",
+        "local": true,
+        "stats": {
+          "TOT": 5.0,
+          "SOLO": 4.0,
+          "SACKS": 0.0,
+          "TFL": 2.0,
+          "PD": 1.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
       {
         "event_id": "401873113",
         "fecha": "2026-12-13",
@@ -424942,6 +425891,22 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "JAX",
+        "local": true,
+        "stats": {
+          "TOT": 8.0,
+          "SOLO": 4.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 1.0,
+          "QB HTS": 0.0,
+          "TD": 0.0,
+          "INT": 1.0
+        }
+      },
+      {
         "event_id": "401873113",
         "fecha": "2026-12-13",
         "rival": "WSH",
@@ -425026,6 +425991,21 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "JAX",
+        "local": true,
+        "stats": {
+          "TOT": 4.0,
+          "SOLO": 2.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 2.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
+      {
         "event_id": "401873113",
         "fecha": "2026-12-13",
         "rival": "WSH",
@@ -425108,6 +426088,21 @@
     "equipo": "HOU",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "JAX",
+        "local": true,
+        "stats": {
+          "TOT": 7.0,
+          "SOLO": 4.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 1.0,
+          "TD": 0.0
+        }
+      },
       {
         "event_id": "401873113",
         "fecha": "2026-12-13",
@@ -425215,6 +426210,21 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "JAX",
+        "local": true,
+        "stats": {
+          "TOT": 1.0,
+          "SOLO": 1.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
+      {
         "event_id": "401873107",
         "fecha": "2026-12-07",
         "rival": "PIT",
@@ -425282,6 +426292,21 @@
     "equipo": "HOU",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "JAX",
+        "local": true,
+        "stats": {
+          "TOT": 6.0,
+          "SOLO": 4.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 1.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
       {
         "event_id": "401873113",
         "fecha": "2026-12-13",
@@ -425365,6 +426390,21 @@
     "equipo": "HOU",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "JAX",
+        "local": true,
+        "stats": {
+          "TOT": 4.0,
+          "SOLO": 1.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
       {
         "event_id": "401873107",
         "fecha": "2026-12-07",
@@ -425457,6 +426497,21 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "JAX",
+        "local": true,
+        "stats": {
+          "TOT": 1.0,
+          "SOLO": 0.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
+      {
         "event_id": "401873113",
         "fecha": "2026-12-13",
         "rival": "WSH",
@@ -425524,6 +426579,21 @@
     "equipo": "HOU",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "JAX",
+        "local": true,
+        "stats": {
+          "TOT": 2.0,
+          "SOLO": 1.0,
+          "SACKS": 0.0,
+          "TFL": 1.0,
+          "PD": 0.0,
+          "QB HTS": 1.0,
+          "TD": 0.0
+        }
+      },
       {
         "event_id": "401873113",
         "fecha": "2026-12-13",
@@ -425593,6 +426663,21 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "JAX",
+        "local": true,
+        "stats": {
+          "TOT": 2.0,
+          "SOLO": 1.0,
+          "SACKS": 0.0,
+          "TFL": 1.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
+      {
         "event_id": "401873113",
         "fecha": "2026-12-13",
         "rival": "WSH",
@@ -425660,6 +426745,21 @@
     "equipo": "HOU",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "JAX",
+        "local": true,
+        "stats": {
+          "TOT": 7.0,
+          "SOLO": 1.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
       {
         "event_id": "401873113",
         "fecha": "2026-12-13",
@@ -425744,6 +426844,19 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "JAX",
+        "local": true,
+        "stats": {
+          "FG": 0.0,
+          "PCT": 100.0,
+          "LONG": 59.0,
+          "XP": 0.0,
+          "PTS": 4.0
+        }
+      },
+      {
         "event_id": "401873113",
         "fecha": "2026-12-13",
         "rival": "WSH",
@@ -425816,6 +426929,19 @@
     "equipo": "HOU",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "JAX",
+        "local": true,
+        "stats": {
+          "NO": 6.0,
+          "AVG": 51.2,
+          "TB": 0.0,
+          "IN 20": 1.0,
+          "LONG": 61.0
+        }
+      },
       {
         "event_id": "401873113",
         "fecha": "2026-12-13",
@@ -450112,7 +451238,7 @@
           "TD": 0.0,
           "INT": 0.0,
           "SACKS": 0.0,
-          "QBR": 38.0,
+          "QBR": 39.8,
           "RTG": 93.3,
           "CAR": 4.0,
           "RUSH_YDS": 4.0,
@@ -463369,7 +464495,7 @@
           "TD": 1.0,
           "INT": 1.0,
           "SACKS": 3.0,
-          "QBR": 86.4,
+          "QBR": 86.3,
           "RTG": 110.9,
           "CAR": 2.0,
           "RUSH_YDS": 19.0,
@@ -468352,6 +469478,25 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "PHI",
+        "local": false,
+        "stats": {
+          "C/ATT": 0.0,
+          "PASS_YDS": 221.0,
+          "AVG": -1.0,
+          "TD": 0.0,
+          "INT": 0.0,
+          "SACKS": 2.0,
+          "QBR": 75.8,
+          "RTG": 121.3,
+          "CAR": 1.0,
+          "RUSH_YDS": -1.0,
+          "LONG": -1.0
+        }
+      },
+      {
         "event_id": "401873121",
         "fecha": "2026-12-13",
         "rival": "NYG",
@@ -468418,6 +469563,20 @@
     "equipo": "SEA",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "PHI",
+        "local": false,
+        "stats": {
+          "REC": 5.0,
+          "REC_YDS": 65.0,
+          "AVG": 13.0,
+          "TD": 1.0,
+          "LONG": 15.0,
+          "TGTS": 8.0
+        }
+      },
       {
         "event_id": "401873121",
         "fecha": "2026-12-13",
@@ -468502,6 +469661,22 @@
     "equipo": "SEA",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "PHI",
+        "local": false,
+        "stats": {
+          "CAR": 15.0,
+          "RUSH_YDS": 60.0,
+          "AVG": 7.0,
+          "TD": 0.0,
+          "LONG": 7.0,
+          "REC": 1.0,
+          "REC_YDS": 7.0,
+          "TGTS": 2.0
+        }
+      },
       {
         "event_id": "401873121",
         "fecha": "2026-12-13",
@@ -468648,6 +469823,20 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "PHI",
+        "local": false,
+        "stats": {
+          "REC": 6.0,
+          "REC_YDS": 46.0,
+          "AVG": 7.7,
+          "TD": 1.0,
+          "LONG": 14.0,
+          "TGTS": 7.0
+        }
+      },
+      {
         "event_id": "401873121",
         "fecha": "2026-12-13",
         "rival": "NYG",
@@ -468725,6 +469914,22 @@
     "equipo": "SEA",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "PHI",
+        "local": false,
+        "stats": {
+          "CAR": 1.0,
+          "RUSH_YDS": 2.0,
+          "AVG": 16.0,
+          "TD": 0.0,
+          "LONG": 28.0,
+          "REC": 3.0,
+          "REC_YDS": 48.0,
+          "TGTS": 3.0
+        }
+      },
       {
         "event_id": "401873121",
         "fecha": "2026-12-13",
@@ -468808,6 +470013,20 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "PHI",
+        "local": false,
+        "stats": {
+          "CAR": 1.0,
+          "RUSH_YDS": 18.0,
+          "AVG": 26.5,
+          "TD": 0.0,
+          "LONG": 30.0,
+          "NO": 2.0
+        }
+      },
+      {
         "event_id": "401873121",
         "fecha": "2026-12-13",
         "rival": "NYG",
@@ -468877,6 +470096,21 @@
     "equipo": "SEA",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "PHI",
+        "local": false,
+        "stats": {
+          "TOT": 6.0,
+          "SOLO": 3.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
       {
         "event_id": "401873121",
         "fecha": "2026-12-13",
@@ -468962,6 +470196,21 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "PHI",
+        "local": false,
+        "stats": {
+          "TOT": 6.0,
+          "SOLO": 2.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
+      {
         "event_id": "401873121",
         "fecha": "2026-12-13",
         "rival": "NYG",
@@ -469044,6 +470293,21 @@
     "equipo": "SEA",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "PHI",
+        "local": false,
+        "stats": {
+          "TOT": 7.0,
+          "SOLO": 3.0,
+          "SACKS": 2.0,
+          "TFL": 2.0,
+          "PD": 0.0,
+          "QB HTS": 2.0,
+          "TD": 0.0
+        }
+      },
       {
         "event_id": "401873121",
         "fecha": "2026-12-13",
@@ -469131,6 +470395,21 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "PHI",
+        "local": false,
+        "stats": {
+          "TOT": 1.0,
+          "SOLO": 1.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
+      {
         "event_id": "401873121",
         "fecha": "2026-12-13",
         "rival": "NYG",
@@ -469214,6 +470493,21 @@
     "equipo": "SEA",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "PHI",
+        "local": false,
+        "stats": {
+          "TOT": 1.0,
+          "SOLO": 1.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
       {
         "event_id": "401873121",
         "fecha": "2026-12-13",
@@ -469366,6 +470660,21 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "PHI",
+        "local": false,
+        "stats": {
+          "TOT": 9.0,
+          "SOLO": 3.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
+      {
         "event_id": "401873121",
         "fecha": "2026-12-13",
         "rival": "NYG",
@@ -469448,6 +470757,21 @@
     "equipo": "SEA",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "PHI",
+        "local": false,
+        "stats": {
+          "TOT": 5.0,
+          "SOLO": 4.0,
+          "SACKS": 1.0,
+          "TFL": 0.0,
+          "PD": 1.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
       {
         "event_id": "401873121",
         "fecha": "2026-12-13",
@@ -469532,6 +470856,22 @@
     "equipo": "SEA",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "PHI",
+        "local": false,
+        "stats": {
+          "TOT": 5.0,
+          "SOLO": 2.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 1.0,
+          "QB HTS": 0.0,
+          "TD": 0.0,
+          "INT": 1.0
+        }
+      },
       {
         "event_id": "401873121",
         "fecha": "2026-12-13",
@@ -469752,6 +471092,21 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "PHI",
+        "local": false,
+        "stats": {
+          "TOT": 4.0,
+          "SOLO": 2.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 1.0,
+          "TD": 0.0
+        }
+      },
+      {
         "event_id": "401873121",
         "fecha": "2026-12-13",
         "rival": "NYG",
@@ -469804,6 +471159,21 @@
     "equipo": "SEA",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "PHI",
+        "local": false,
+        "stats": {
+          "TOT": 1.0,
+          "SOLO": 1.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 1.0,
+          "TD": 0.0
+        }
+      },
       {
         "event_id": "401873121",
         "fecha": "2026-12-13",
@@ -469888,6 +471258,21 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "PHI",
+        "local": false,
+        "stats": {
+          "TOT": 4.0,
+          "SOLO": 4.0,
+          "SACKS": 1.0,
+          "TFL": 2.0,
+          "PD": 0.0,
+          "QB HTS": 2.0,
+          "TD": 0.0
+        }
+      },
+      {
         "event_id": "401873121",
         "fecha": "2026-12-13",
         "rival": "NYG",
@@ -469956,6 +471341,21 @@
     "equipo": "SEA",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "PHI",
+        "local": false,
+        "stats": {
+          "TOT": 2.0,
+          "SOLO": 1.0,
+          "SACKS": 0.0,
+          "TFL": 1.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
       {
         "event_id": "401873121",
         "fecha": "2026-12-13",
@@ -470040,6 +471440,21 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "PHI",
+        "local": false,
+        "stats": {
+          "TOT": 1.0,
+          "SOLO": 1.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
+      {
         "event_id": "401873121",
         "fecha": "2026-12-13",
         "rival": "NYG",
@@ -470123,6 +471538,19 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "PHI",
+        "local": false,
+        "stats": {
+          "FG": 0.0,
+          "PCT": 100.0,
+          "LONG": 45.0,
+          "XP": 0.0,
+          "PTS": 13.0
+        }
+      },
+      {
         "event_id": "401873121",
         "fecha": "2026-12-13",
         "rival": "NYG",
@@ -470195,6 +471623,19 @@
     "equipo": "SEA",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "PHI",
+        "local": false,
+        "stats": {
+          "NO": 1.0,
+          "AVG": 47.0,
+          "TB": 0.0,
+          "IN 20": 0.0,
+          "LONG": 47.0
+        }
+      },
       {
         "event_id": "401873121",
         "fecha": "2026-12-13",
@@ -474373,6 +475814,20 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "SEA",
+        "local": true,
+        "stats": {
+          "REC": 4.0,
+          "REC_YDS": 38.0,
+          "AVG": 9.5,
+          "TD": 0.0,
+          "LONG": 16.0,
+          "TGTS": 5.0
+        }
+      },
+      {
         "event_id": "401873114",
         "fecha": "2026-12-13",
         "rival": "IND",
@@ -474428,6 +475883,20 @@
     "equipo": "PHI",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "SEA",
+        "local": true,
+        "stats": {
+          "REC": 2.0,
+          "REC_YDS": 22.0,
+          "AVG": 11.0,
+          "TD": 0.0,
+          "LONG": 16.0,
+          "TGTS": 2.0
+        }
+      },
       {
         "event_id": "401873114",
         "fecha": "2026-12-13",
@@ -474654,6 +476123,21 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "SEA",
+        "local": true,
+        "stats": {
+          "TOT": 1.0,
+          "SOLO": 0.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
+      {
         "event_id": "401873114",
         "fecha": "2026-12-13",
         "rival": "IND",
@@ -474706,6 +476190,21 @@
     "equipo": "PHI",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "SEA",
+        "local": true,
+        "stats": {
+          "TOT": 4.0,
+          "SOLO": 1.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
       {
         "event_id": "401873114",
         "fecha": "2026-12-13",
@@ -475262,7 +476761,7 @@
           "TD": 0.0,
           "INT": 1.0,
           "SACKS": 4.0,
-          "QBR": 36.8,
+          "QBR": 36.7,
           "RTG": 137.2,
           "CAR": 3.0,
           "RUSH_YDS": 10.0,
@@ -477305,7 +478804,7 @@
           "TD": 0.0,
           "INT": 0.0,
           "SACKS": 2.0,
-          "QBR": 92.2,
+          "QBR": 92.1,
           "RTG": 113.6,
           "CAR": 9.0,
           "RUSH_YDS": 61.0,
@@ -477351,7 +478850,7 @@
           "TD": 0.0,
           "INT": 0.0,
           "SACKS": 0.0,
-          "QBR": 4.2,
+          "QBR": 4.5,
           "RTG": 39.6,
           "CAR": 1.0,
           "RUSH_YDS": 2.0,
@@ -479576,6 +481075,28 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "SEA",
+        "local": true,
+        "stats": {
+          "C/ATT": 0.0,
+          "PASS_YDS": 19.0,
+          "AVG": 10.0,
+          "TD": 0.0,
+          "INT": 1.0,
+          "SACKS": 0.0,
+          "QBR": 85.9,
+          "RTG": 3.5,
+          "CAR": 2.0,
+          "RUSH_YDS": 20.0,
+          "LONG": 20.0,
+          "FUM": 1.0,
+          "LOST": 0.0,
+          "REC": 1.0
+        }
+      },
+      {
         "event_id": "401873114",
         "fecha": "2026-12-13",
         "rival": "IND",
@@ -479600,6 +481121,23 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "SEA",
+        "local": true,
+        "stats": {
+          "CAR": 4.0,
+          "RUSH_YDS": 13.0,
+          "AVG": 18.5,
+          "TD": 0.0,
+          "LONG": 19.0,
+          "REC": 0.0,
+          "REC_YDS": 0.0,
+          "TGTS": 1.0,
+          "NO": 2.0
+        }
+      },
+      {
         "event_id": "401873114",
         "fecha": "2026-12-13",
         "rival": "IND",
@@ -479620,6 +481158,20 @@
     "equipo": "PHI",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "SEA",
+        "local": true,
+        "stats": {
+          "REC": 2.0,
+          "REC_YDS": 12.0,
+          "AVG": 6.0,
+          "TD": 0.0,
+          "LONG": 7.0,
+          "TGTS": 2.0
+        }
+      },
       {
         "event_id": "401873114",
         "fecha": "2026-12-13",
@@ -480333,6 +481885,20 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "PHI",
+        "local": false,
+        "stats": {
+          "REC": 1.0,
+          "REC_YDS": 9.0,
+          "AVG": 9.0,
+          "TD": 0.0,
+          "LONG": 9.0,
+          "TGTS": 1.0
+        }
+      },
+      {
         "event_id": "401873121",
         "fecha": "2026-12-13",
         "rival": "NYG",
@@ -480367,6 +481933,26 @@
     "equipo": "SEA",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "PHI",
+        "local": false,
+        "stats": {
+          "REC": 1.0,
+          "REC_YDS": 2.0,
+          "AVG": 2.0,
+          "TD": 0.0,
+          "LONG": 2.0,
+          "TGTS": 2.0,
+          "TOT": 2.0,
+          "SOLO": 2.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0
+        }
+      },
       {
         "event_id": "401873121",
         "fecha": "2026-12-13",
@@ -480531,6 +482117,21 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "PHI",
+        "local": false,
+        "stats": {
+          "TOT": 1.0,
+          "SOLO": 0.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
+      {
         "event_id": "401873062",
         "fecha": "2026-11-15",
         "rival": "LV",
@@ -480682,6 +482283,21 @@
     "equipo": "SEA",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "PHI",
+        "local": false,
+        "stats": {
+          "TOT": 1.0,
+          "SOLO": 1.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
       {
         "event_id": "401873062",
         "fecha": "2026-11-15",
@@ -481126,6 +482742,24 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "PHI",
+        "local": false,
+        "stats": {
+          "CAR": 9.0,
+          "RUSH_YDS": 49.0,
+          "AVG": 12.3,
+          "TD": 0.0,
+          "LONG": 16.0,
+          "REC": 0.0,
+          "REC_YDS": 37.0,
+          "TGTS": 4.0,
+          "FUM": 1.0,
+          "LOST": 0.0
+        }
+      },
+      {
         "event_id": "401873121",
         "fecha": "2026-12-13",
         "rival": "NYG",
@@ -481165,6 +482799,18 @@
     "equipo": "SEA",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "PHI",
+        "local": false,
+        "stats": {
+          "NO": 1.0,
+          "AVG": 24.0,
+          "LONG": 24.0,
+          "TD": 0.0
+        }
+      },
       {
         "event_id": "401873121",
         "fecha": "2026-12-13",
@@ -481208,6 +482854,20 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "PHI",
+        "local": false,
+        "stats": {
+          "REC": 1.0,
+          "REC_YDS": 7.0,
+          "AVG": 7.0,
+          "TD": 0.0,
+          "LONG": 7.0,
+          "TGTS": 1.0
+        }
+      },
+      {
         "event_id": "401873121",
         "fecha": "2026-12-13",
         "rival": "NYG",
@@ -481240,6 +482900,21 @@
     "equipo": "SEA",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "PHI",
+        "local": false,
+        "stats": {
+          "TOT": 1.0,
+          "SOLO": 1.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
       {
         "event_id": "401873121",
         "fecha": "2026-12-13",
@@ -481278,6 +482953,21 @@
     "equipo": "SEA",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "PHI",
+        "local": false,
+        "stats": {
+          "TOT": 1.0,
+          "SOLO": 1.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
       {
         "event_id": "401873121",
         "fecha": "2026-12-13",
@@ -481473,6 +483163,21 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "PHI",
+        "local": false,
+        "stats": {
+          "TOT": 4.0,
+          "SOLO": 3.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
+      {
         "event_id": "401873121",
         "fecha": "2026-12-13",
         "rival": "NYG",
@@ -481496,6 +483201,21 @@
     "equipo": "SEA",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "PHI",
+        "local": false,
+        "stats": {
+          "TOT": 2.0,
+          "SOLO": 1.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
       {
         "event_id": "401873121",
         "fecha": "2026-12-13",
@@ -501704,7 +503424,7 @@
           "TD": 0.0,
           "INT": 1.0,
           "SACKS": 2.0,
-          "QBR": 13.7,
+          "QBR": 14.6,
           "RTG": 45.9,
           "CAR": 1.0,
           "RUSH_YDS": 3.0,
@@ -502567,7 +504287,7 @@
           "TD": 0.0,
           "INT": 0.0,
           "SACKS": 3.0,
-          "QBR": 75.8,
+          "QBR": 77.2,
           "RTG": 99.9,
           "CAR": 9.0,
           "RUSH_YDS": 75.0,
@@ -506017,6 +507737,21 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "JAX",
+        "local": true,
+        "stats": {
+          "TOT": 1.0,
+          "SOLO": 0.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
+      {
         "event_id": "401873113",
         "fecha": "2026-12-13",
         "rival": "WSH",
@@ -506069,6 +507804,21 @@
     "equipo": "HOU",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "JAX",
+        "local": true,
+        "stats": {
+          "TOT": 9.0,
+          "SOLO": 1.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 1.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
       {
         "event_id": "401873113",
         "fecha": "2026-12-13",
@@ -506282,6 +508032,21 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "JAX",
+        "local": true,
+        "stats": {
+          "TOT": 1.0,
+          "SOLO": 0.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
+      {
         "event_id": "401873113",
         "fecha": "2026-12-13",
         "rival": "WSH",
@@ -506343,9 +508108,21 @@
   "4372716": {
     "nombre": "Nikko Remigio",
     "posicion": "",
-    "equipo": "KC",
+    "equipo": "HOU",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "JAX",
+        "local": true,
+        "stats": {
+          "NO": 3.0,
+          "AVG": 8.7,
+          "LONG": 21.0,
+          "TD": 0.0
+        }
+      },
       {
         "event_id": "401873113",
         "fecha": "2026-12-13",
@@ -507097,6 +508874,21 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "JAX",
+        "local": true,
+        "stats": {
+          "TOT": 1.0,
+          "SOLO": 1.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
+      {
         "event_id": "401873085",
         "fecha": "2026-11-29",
         "rival": "BAL",
@@ -507173,6 +508965,21 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "JAX",
+        "local": true,
+        "stats": {
+          "TOT": 1.0,
+          "SOLO": 1.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
+      {
         "event_id": "401873056",
         "fecha": "2026-11-15",
         "rival": "CLE",
@@ -507195,6 +509002,21 @@
     "equipo": "HOU",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "JAX",
+        "local": true,
+        "stats": {
+          "TOT": 1.0,
+          "SOLO": 0.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
       {
         "event_id": "401873113",
         "fecha": "2026-12-13",
@@ -514471,6 +516293,22 @@
     "deporte": "nfl",
     "logs": [
       {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "JAX",
+        "local": true,
+        "stats": {
+          "CAR": 5.0,
+          "RUSH_YDS": 7.0,
+          "AVG": 3.0,
+          "TD": 0.0,
+          "LONG": 3.0,
+          "REC": 1.0,
+          "REC_YDS": 3.0,
+          "TGTS": 1.0
+        }
+      },
+      {
         "event_id": "401873113",
         "fecha": "2026-12-13",
         "rival": "WSH",
@@ -514494,6 +516332,21 @@
     "equipo": "HOU",
     "deporte": "nfl",
     "logs": [
+      {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "JAX",
+        "local": true,
+        "stats": {
+          "TOT": 7.0,
+          "SOLO": 4.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      },
       {
         "event_id": "401873113",
         "fecha": "2026-12-13",
@@ -517176,6 +519029,145 @@
           "DREB": 0.0,
           "PF": 0.0,
           "+/-": -1.0
+        }
+      }
+    ]
+  },
+  "4693346": {
+    "nombre": "Grey Zabel",
+    "posicion": "",
+    "equipo": "SEA",
+    "deporte": "nfl",
+    "logs": [
+      {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "PHI",
+        "local": false,
+        "stats": {
+          "FUM": 0.0,
+          "LOST": 0.0,
+          "REC": 1.0
+        }
+      }
+    ]
+  },
+  "2094390": {
+    "nombre": "Michael Dansby",
+    "posicion": "",
+    "equipo": "SEA",
+    "deporte": "nfl",
+    "logs": [
+      {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "PHI",
+        "local": false,
+        "stats": {
+          "TOT": 1.0,
+          "SOLO": 1.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 1.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      }
+    ]
+  },
+  "4431145": {
+    "nombre": "Maxen Hook",
+    "posicion": "",
+    "equipo": "SEA",
+    "deporte": "nfl",
+    "logs": [
+      {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "PHI",
+        "local": false,
+        "stats": {
+          "TOT": 1.0,
+          "SOLO": 0.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      }
+    ]
+  },
+  "4240585": {
+    "nombre": "A.J. Epenesa",
+    "posicion": "",
+    "equipo": "PHI",
+    "deporte": "nfl",
+    "logs": [
+      {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "SEA",
+        "local": true,
+        "stats": {
+          "TOT": 1.0,
+          "SOLO": 1.0,
+          "SACKS": 0.0,
+          "TFL": 1.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      }
+    ]
+  },
+  "5165139": {
+    "nombre": "Keyshawn James-Newby",
+    "posicion": "",
+    "equipo": "PHI",
+    "deporte": "nfl",
+    "logs": [
+      {
+        "event_id": "401873125",
+        "fecha": "2026-12-19",
+        "rival": "SEA",
+        "local": true,
+        "stats": {
+          "TOT": 1.0,
+          "SOLO": 1.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0,
+          "TD": 0.0
+        }
+      }
+    ]
+  },
+  "4362504": {
+    "nombre": "Brevin Jordan",
+    "posicion": "",
+    "equipo": "HOU",
+    "deporte": "nfl",
+    "logs": [
+      {
+        "event_id": "401873132",
+        "fecha": "2026-12-20",
+        "rival": "JAX",
+        "local": true,
+        "stats": {
+          "REC": 0.0,
+          "REC_YDS": 0.0,
+          "AVG": 0.0,
+          "TD": 0.0,
+          "LONG": 0.0,
+          "TGTS": 1.0,
+          "TOT": 2.0,
+          "SOLO": 1.0,
+          "SACKS": 0.0,
+          "TFL": 0.0,
+          "PD": 0.0,
+          "QB HTS": 0.0
         }
       }
     ]
