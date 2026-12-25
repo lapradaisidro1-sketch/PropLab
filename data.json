@@ -1,5 +1,5 @@
 {
-  "actualizado_mst": "2026-12-24 18:54 MST",
+  "actualizado_mst": "2026-12-24 19:44 MST",
   "fuentes": "ESPN Official API + PROPLINE_API_KEY (Cuotas y Player Props en vivo)",
   "momios_ts": 0,
   "banca_referencia": {
@@ -9,7 +9,7 @@
   },
   "resumen": {
     "total_partidos": 1,
-    "total_jugadores": 15,
+    "total_jugadores": 16,
     "nba": 0,
     "nhl": 0,
     "nfl": 1
@@ -19,9 +19,9 @@
       "id": "401873140",
       "deporte": "nfl",
       "hora_mst": "06:15 PM MST",
-      "hora_consulta_mst": "2026-12-24 18:54 MST",
+      "hora_consulta_mst": "2026-12-24 19:44 MST",
       "sede": "Lincoln Financial Field, Philadelphia",
-      "estado": "12:56 - 2nd",
+      "estado": "Halftime",
       "spread_mercado": "HOU -6.5",
       "spread_local_num": 6.5,
       "linea_total": 35.5,
@@ -29,8 +29,8 @@
       "under_odds": "-105",
       "bpi_prob_local": null,
       "titulares_espn": [
-        "Week 16 NFL highlights: Best plays, moments, touchdowns, more",
-        "Cold weather, bold fashion: Will Anderson Jr. leads NFL Week 16 arrivals"
+        "Eagles LB Jeremiah Trotter Jr. carted off with knee injury, ruled out vs. Texans",
+        "NFL Week 16 uniforms: Bears debut Rivalries, Vikings rock 'Winter Warrior' look"
       ],
       "h2h_resumen": "",
       "notas_lesiones": [
@@ -39,7 +39,7 @@
         "Will Shipley (PHI - OUT): Oblique",
         "Grant Calcaterra (PHI - OUT): Coach's Decision"
       ],
-      "clima": "(61°F)",
+      "clima": "(60°F)",
       "local": {
         "id": "21",
         "abbr": "PHI",
@@ -60,10 +60,11 @@
           "Jonathan Jones",
           "Riq Woolen",
           "Will Shipley",
-          "Grant Calcaterra",
-          "Darius Cooper"
+          "Grant Calcaterra"
         ],
-        "lesionados_gtd": []
+        "lesionados_gtd": [
+          "Jeremiah Trotter Jr."
+        ]
       },
       "visita": {
         "id": "34",
@@ -119,20 +120,20 @@
           "kelly_u": 3.0
         },
         "secciones_analisis": {
-          "general": "Encuentro programado a las 06:15 PM MST en Lincoln Financial Field, Philadelphia. Houston Texans (5-9, visita: 3-4, racha L5: N/D, descanso: 2 día(s)) enfrenta a Philadelphia Eagles (4-10, local: 2-6, racha L5: N/D, descanso: 2 día(s)). Serie particular: . Fuente verificada: ESPN Official API (2026-12-24 18:54 MST). Reporte previo destacado: «Week 16 NFL highlights: Best plays, moments, touchdowns, more».",
-          "estadisticas": "Métricas de eficiencia NFL: HOU promedia 22.0 pts anotados y 22.0 permitidos (ATS: ), ante PHI con 22.0 pts a favor y 22.0 en contra (ATS: ). Condiciones externas: (61°F). Intervalo esperado del total: 16.8 a 49.1 puntos.",
-          "lesiones_fatiga": "Reporte oficial de bajas: HOU descarta a Tank Dell, Wyatt Teller, Jaden Crumedy, Ed Ingram, Tommy Togiai; PHI descarta a Jonathan Jones, Riq Woolen, Will Shipley, Grant Calcaterra, Darius Cooper; Detalle médico: Jonathan Jones (PHI - OUT): Ankle | Riq Woolen (PHI - OUT): Quadriceps. Ambos conjuntos compiten sin desventaja de Back-to-Back."
+          "general": "Encuentro programado a las 06:15 PM MST en Lincoln Financial Field, Philadelphia. Houston Texans (5-9, visita: 3-4, racha L5: N/D, descanso: 2 día(s)) enfrenta a Philadelphia Eagles (4-10, local: 2-6, racha L5: N/D, descanso: 2 día(s)). Serie particular: . Fuente verificada: ESPN Official API (2026-12-24 19:44 MST). Reporte previo destacado: «Eagles LB Jeremiah Trotter Jr. carted off with knee injury, ruled out vs. Texans».",
+          "estadisticas": "Métricas de eficiencia NFL: HOU promedia 22.0 pts anotados y 22.0 permitidos (ATS: ), ante PHI con 22.0 pts a favor y 22.0 en contra (ATS: ). Condiciones externas: (60°F). Intervalo esperado del total: 16.8 a 49.1 puntos.",
+          "lesiones_fatiga": "Reporte oficial de bajas: HOU descarta a Tank Dell, Wyatt Teller, Jaden Crumedy, Ed Ingram, Tommy Togiai; PHI descarta a Jonathan Jones, Riq Woolen, Will Shipley, Grant Calcaterra; PHI mantiene cuestionables (GTD) a Jeremiah Trotter Jr.; Detalle médico: Jonathan Jones (PHI - OUT): Ankle | Riq Woolen (PHI - OUT): Quadriceps. Ambos conjuntos compiten sin desventaja de Back-to-Back."
         },
         "argumentos_5": [
           "1. Diferencial anotador ajustado: PHI proyecta 17 vs 16 en 10,000 simulaciones Monte Carlo (55.0% de probabilidad de victoria).",
           "2. Forma reciente (L5): HOU llega con marca N/D (22.0 GF / 22.0 GA) frente a N/D (22.0 GF / 22.0 GA) de PHI.",
           "3. Factor localía y descanso: PHI juega en Lincoln Financial Field, Philadelphia con 2 día(s) de descanso frente a 2 día(s) de HOU.",
-          "4. Impacto de disponibilidad: 5 baja(s) confirmada(s) en HOU y 5 en PHI ya descontadas en la proyección de volumen.",
+          "4. Impacto de disponibilidad: 5 baja(s) confirmada(s) en HOU y 4 en PHI ya descontadas en la proyección de volumen.",
           "5. Comparativa contra cuota de mercado: cuota decimal 3.44 implica 29.07% vs 55.0% estimado (EV: +89.20%)."
         ],
         "riesgos_3": [
           "1. Varianza e intervalo de margen: el 80% de las simulaciones cae entre -14.2 y +17.9 puntos/goles para PHI, reflejando margen de incertidumbre real.",
-          "2. Cambios de última hora en alineación inicial o portero titular antes del cierre de líneas.",
+          "2. Jugadores cuestionables (GTD): Jeremiah Trotter Jr. pueden cambiar el reparto de minutos/líneas minutos antes del inicio.",
           "3. Entregas de balón en zona roja o ráfagas de viento que distorsionen la eficiencia ofensiva esperada."
         ],
         "veredicto_sincero": "✅ VALOR IDENTIFICADO (Moneyline PHI @ 3.44): Prob. estimada 55.0% vs implícita 29.07% (EV +89.20% · Cuota mínima aceptable: 1.82 · Sugerencia Kelly 1/4: 3.0u de 100u)."
@@ -184,7 +185,7 @@
           "2. Riesgo de faltas tempranas o reducción de minutos en cierre desnivelado.",
           "3. Ajustes tácticos o dobles marcas del rival que reduzcan la eficiencia esperada."
         ],
-        "estadisticas_respaldo": "Muestra de 6 juegos oficiales (2026-11-08 al 2026-12-19, fuente: ESPN Boxscores · consulta 2026-12-24 18:54 MST): Temporada 21.3, L20 21.3, L10 21.3, L5 12.8; Minutos L10: 0.0.",
+        "estadisticas_respaldo": "Muestra de 6 juegos oficiales (2026-11-08 al 2026-12-19, fuente: ESPN Boxscores · consulta 2026-12-24 19:44 MST): Temporada 21.3, L20 21.3, L10 21.3, L5 12.8; Minutos L10: 0.0.",
         "escenario_favorable": "Partido competitivo hasta los últimos 4 minutos, Joe Milton III sostiene 0.0+ min y mantiene su volumen habitual de oportunidades (Under 21.5).",
         "escenario_desfavorable": "Problemas de faltas en la primera mitad, rotación recortada o baja efectividad inusual que lo deje en el extremo bajo de su rango (51.4).",
         "conclusion": "NO RECOMENDADA / DESCARTADA: Cuota de mercado no verificada para este prop."
@@ -230,7 +231,7 @@
           "2. Riesgo de faltas tempranas o reducción de minutos en cierre desnivelado.",
           "3. Ajustes tácticos o dobles marcas del rival que reduzcan la eficiencia esperada."
         ],
-        "estadisticas_respaldo": "Muestra de 6 juegos oficiales (2026-11-08 al 2026-12-19, fuente: ESPN Boxscores · consulta 2026-12-24 18:54 MST): Temporada 41.2, L20 41.2, L10 41.2, L5 37.2; Minutos L10: 0.0.",
+        "estadisticas_respaldo": "Muestra de 6 juegos oficiales (2026-11-08 al 2026-12-19, fuente: ESPN Boxscores · consulta 2026-12-24 19:44 MST): Temporada 41.2, L20 41.2, L10 41.2, L5 37.2; Minutos L10: 0.0.",
         "escenario_favorable": "Partido competitivo hasta los últimos 4 minutos, Makai Lemon sostiene 0.0+ min y mantiene su volumen habitual de oportunidades (Under 41.5).",
         "escenario_desfavorable": "Problemas de faltas en la primera mitad, rotación recortada o baja efectividad inusual que lo deje en el extremo bajo de su rango (72.2).",
         "conclusion": "NO RECOMENDADA / DESCARTADA: Cuota de mercado no verificada para este prop."
@@ -276,7 +277,7 @@
           "2. Riesgo de faltas tempranas o reducción de minutos en cierre desnivelado.",
           "3. Ajustes tácticos o dobles marcas del rival que reduzcan la eficiencia esperada."
         ],
-        "estadisticas_respaldo": "Muestra de 6 juegos oficiales (2026-11-15 al 2026-12-20, fuente: ESPN Boxscores · consulta 2026-12-24 18:54 MST): Temporada 246.3, L20 246.3, L10 246.3, L5 253.4; Minutos L10: 0.0.",
+        "estadisticas_respaldo": "Muestra de 6 juegos oficiales (2026-11-15 al 2026-12-20, fuente: ESPN Boxscores · consulta 2026-12-24 19:44 MST): Temporada 246.3, L20 246.3, L10 246.3, L5 253.4; Minutos L10: 0.0.",
         "escenario_favorable": "Partido competitivo hasta los últimos 4 minutos, C.J. Stroud sostiene 0.0+ min y mantiene su volumen habitual de oportunidades (Over 246.5).",
         "escenario_desfavorable": "Problemas de faltas en la primera mitad, rotación recortada o baja efectividad inusual que lo deje en el extremo bajo de su rango (161.3).",
         "conclusion": "NO RECOMENDADA / DESCARTADA: Cuota de mercado no verificada para este prop."
@@ -331,7 +332,7 @@
           "2. Riesgo de faltas tempranas o reducción de minutos en cierre desnivelado.",
           "3. Ajustes tácticos o dobles marcas del rival que reduzcan la eficiencia esperada."
         ],
-        "estadisticas_respaldo": "Muestra de 5 juegos oficiales (2026-11-15 al 2026-12-20, fuente: ESPN Boxscores · consulta 2026-12-24 18:54 MST): Temporada 17.6, L20 17.6, L10 17.6, L5 17.6; Minutos L10: 0.0.",
+        "estadisticas_respaldo": "Muestra de 5 juegos oficiales (2026-11-15 al 2026-12-20, fuente: ESPN Boxscores · consulta 2026-12-24 19:44 MST): Temporada 17.6, L20 17.6, L10 17.6, L5 17.6; Minutos L10: 0.0.",
         "escenario_favorable": "Partido competitivo hasta los últimos 4 minutos, Woody Marks sostiene 0.0+ min y mantiene su volumen habitual de oportunidades (Over 17.5).",
         "escenario_desfavorable": "Problemas de faltas en la primera mitad, rotación recortada o baja efectividad inusual que lo deje en el extremo bajo de su rango (4.5).",
         "conclusion": "NO RECOMENDADA / DESCARTADA: Cuota de mercado no verificada para este prop."
@@ -377,7 +378,7 @@
           "2. Riesgo de faltas tempranas o reducción de minutos en cierre desnivelado.",
           "3. Ajustes tácticos o dobles marcas del rival que reduzcan la eficiencia esperada."
         ],
-        "estadisticas_respaldo": "Muestra de 3 juegos oficiales (2026-11-20 al 2026-12-07, fuente: ESPN Boxscores · consulta 2026-12-24 18:54 MST): Temporada 50.7, L20 50.7, L10 50.7, L5 50.7; Minutos L10: 0.0.",
+        "estadisticas_respaldo": "Muestra de 3 juegos oficiales (2026-11-20 al 2026-12-07, fuente: ESPN Boxscores · consulta 2026-12-24 19:44 MST): Temporada 50.7, L20 50.7, L10 50.7, L5 50.7; Minutos L10: 0.0.",
         "escenario_favorable": "Partido competitivo hasta los últimos 4 minutos, David Montgomery sostiene 0.0+ min y mantiene su volumen habitual de oportunidades (Under 50.5).",
         "escenario_desfavorable": "Problemas de faltas en la primera mitad, rotación recortada o baja efectividad inusual que lo deje en el extremo bajo de su rango (115.4).",
         "conclusion": "NO RECOMENDADA / DESCARTADA: Cuota de mercado no verificada para este prop."
@@ -400,8 +401,7 @@
         "jonathan jones",
         "riq woolen",
         "will shipley",
-        "grant calcaterra",
-        "darius cooper"
+        "grant calcaterra"
       ],
       "mercados": {
         "yardas_pase": {
@@ -436,6 +436,19 @@
               ]
             },
             {
+              "companero_id": "4715355",
+              "companero_nombre": "Darius Cooper",
+              "out_hoy": false,
+              "juegos_sin": 1,
+              "promedio_sin": 235.0,
+              "diferencial": 51.7,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 100,
+              "event_ids_sin": [
+                "401873125"
+              ]
+            },
+            {
               "companero_id": "3121023",
               "companero_nombre": "Dallas Goedert",
               "out_hoy": false,
@@ -445,8 +458,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 33,
               "event_ids_sin": [
-                "401873104",
                 "401873125",
+                "401873104",
                 "401873114"
               ]
             },
@@ -460,8 +473,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 33,
               "event_ids_sin": [
-                "401873104",
                 "401873125",
+                "401873104",
                 "401873114"
               ]
             },
@@ -514,10 +527,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873104",
                 "401873125",
-                "401873080",
-                "401873114"
+                "401873104",
+                "401873114",
+                "401873080"
               ]
             },
             {
@@ -530,8 +543,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873104",
-                "401873125"
+                "401873125",
+                "401873104"
               ]
             },
             {
@@ -611,6 +624,19 @@
               ]
             },
             {
+              "companero_id": "4715355",
+              "companero_nombre": "Darius Cooper",
+              "out_hoy": false,
+              "juegos_sin": 1,
+              "promedio_sin": 34.0,
+              "diferencial": 12.7,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 100,
+              "event_ids_sin": [
+                "401873125"
+              ]
+            },
+            {
               "companero_id": "4432777",
               "companero_nombre": "Jeremiah Trotter Jr.",
               "out_hoy": false,
@@ -633,8 +659,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 33,
               "event_ids_sin": [
-                "401873104",
                 "401873125",
+                "401873104",
                 "401873114"
               ]
             },
@@ -648,8 +674,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 33,
               "event_ids_sin": [
-                "401873104",
                 "401873125",
+                "401873104",
                 "401873114"
               ]
             },
@@ -663,10 +689,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 25,
               "event_ids_sin": [
-                "401873104",
                 "401873125",
-                "401873080",
-                "401873114"
+                "401873104",
+                "401873114",
+                "401873080"
               ]
             },
             {
@@ -679,8 +705,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873104",
-                "401873125"
+                "401873125",
+                "401873104"
               ]
             },
             {
@@ -787,8 +813,7 @@
         "jonathan jones",
         "riq woolen",
         "will shipley",
-        "grant calcaterra",
-        "darius cooper"
+        "grant calcaterra"
       ],
       "mercados": {
         "yardas_tierra": {
@@ -858,8 +883,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873104",
-                "401873125"
+                "401873125",
+                "401873104"
               ]
             },
             {
@@ -872,8 +897,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 33,
               "event_ids_sin": [
-                "401873104",
                 "401873125",
+                "401873104",
                 "401873114"
               ]
             },
@@ -887,9 +912,22 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 33,
               "event_ids_sin": [
-                "401873104",
                 "401873125",
+                "401873104",
                 "401873114"
+              ]
+            },
+            {
+              "companero_id": "4715355",
+              "companero_nombre": "Darius Cooper",
+              "out_hoy": false,
+              "juegos_sin": 1,
+              "promedio_sin": 37.0,
+              "diferencial": -10.3,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 0,
+              "event_ids_sin": [
+                "401873125"
               ]
             },
             {
@@ -932,10 +970,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 25,
               "event_ids_sin": [
-                "401873104",
                 "401873125",
-                "401873080",
-                "401873114"
+                "401873104",
+                "401873114",
+                "401873080"
               ]
             }
           ]
@@ -959,6 +997,19 @@
           "hit_rate_l10": 50,
           "sin_companeros": [
             {
+              "companero_id": "4715355",
+              "companero_nombre": "Darius Cooper",
+              "out_hoy": false,
+              "juegos_sin": 1,
+              "promedio_sin": 19.0,
+              "diferencial": 13.2,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 100,
+              "event_ids_sin": [
+                "401873125"
+              ]
+            },
+            {
               "companero_id": "3139368",
               "companero_nombre": "Marcus Epps",
               "out_hoy": false,
@@ -968,8 +1019,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 100,
               "event_ids_sin": [
-                "401873104",
-                "401873125"
+                "401873125",
+                "401873104"
               ]
             },
             {
@@ -982,8 +1033,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 100,
               "event_ids_sin": [
-                "401873104",
                 "401873125",
+                "401873104",
                 "401873114"
               ]
             },
@@ -997,8 +1048,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 100,
               "event_ids_sin": [
-                "401873104",
                 "401873125",
+                "401873104",
                 "401873114"
               ]
             },
@@ -1051,10 +1102,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 75,
               "event_ids_sin": [
-                "401873104",
                 "401873125",
-                "401873080",
-                "401873114"
+                "401873104",
+                "401873114",
+                "401873080"
               ]
             },
             {
@@ -1108,6 +1159,19 @@
           "hit_rate_l10": 50,
           "sin_companeros": [
             {
+              "companero_id": "4715355",
+              "companero_nombre": "Darius Cooper",
+              "out_hoy": false,
+              "juegos_sin": 1,
+              "promedio_sin": 2.0,
+              "diferencial": 1.3,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 100,
+              "event_ids_sin": [
+                "401873125"
+              ]
+            },
+            {
               "companero_id": "3139368",
               "companero_nombre": "Marcus Epps",
               "out_hoy": false,
@@ -1117,8 +1181,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 100,
               "event_ids_sin": [
-                "401873104",
-                "401873125"
+                "401873125",
+                "401873104"
               ]
             },
             {
@@ -1170,8 +1234,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 100,
               "event_ids_sin": [
-                "401873104",
                 "401873125",
+                "401873104",
                 "401873114"
               ]
             },
@@ -1185,8 +1249,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 100,
               "event_ids_sin": [
-                "401873104",
                 "401873125",
+                "401873104",
                 "401873114"
               ]
             },
@@ -1200,10 +1264,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 75,
               "event_ids_sin": [
-                "401873104",
                 "401873125",
-                "401873080",
-                "401873114"
+                "401873104",
+                "401873114",
+                "401873080"
               ]
             },
             {
@@ -1315,6 +1379,371 @@
       ]
     },
     {
+      "id": "4715355",
+      "nombre": "Darius Cooper",
+      "equipo": "PHI",
+      "rival": "HOU",
+      "deporte": "nfl",
+      "posicion": "",
+      "min_temporada": 0.0,
+      "min_l20": 0.0,
+      "min_l10": 0.0,
+      "min_l5": 0.0,
+      "bajas_equipo_hoy": [
+        "jonathan jones",
+        "riq woolen",
+        "will shipley",
+        "grant calcaterra"
+      ],
+      "mercados": {
+        "yardas_rec": {
+          "etiqueta": "Yardas Recepción",
+          "linea": 26.5,
+          "proyeccion": 26.0,
+          "over_pct": 48.7,
+          "under_pct": 51.3,
+          "es_linea_real": false,
+          "fuente_cuota": "Línea ref. modelo (cuota no verificada)",
+          "momio_over_dec": null,
+          "momio_under_dec": null,
+          "momio_over_txt": "No verificada",
+          "momio_under_txt": "No verificada",
+          "prom_temporada": 26.0,
+          "prom_l20": 26.0,
+          "prom_l10": 26.0,
+          "prom_l5": 26.0,
+          "hit_rate_l10": 40,
+          "sin_companeros": [
+            {
+              "companero_id": "4432777",
+              "companero_nombre": "Jeremiah Trotter Jr.",
+              "out_hoy": false,
+              "juegos_sin": 1,
+              "promedio_sin": 2.0,
+              "diferencial": -24.0,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 0,
+              "event_ids_sin": [
+                "401873114"
+              ]
+            },
+            {
+              "companero_id": "4685279",
+              "companero_nombre": "Jaydon Blue",
+              "out_hoy": false,
+              "juegos_sin": 3,
+              "promedio_sin": 15.3,
+              "diferencial": -10.7,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 33,
+              "event_ids_sin": [
+                "401873104",
+                "401873114",
+                "401873080"
+              ]
+            },
+            {
+              "companero_id": "3121023",
+              "companero_nombre": "Dallas Goedert",
+              "out_hoy": false,
+              "juegos_sin": 2,
+              "promedio_sin": 16.0,
+              "diferencial": -10.0,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 50,
+              "event_ids_sin": [
+                "401873104",
+                "401873114"
+              ]
+            },
+            {
+              "companero_id": "4428992",
+              "companero_nombre": "Kelee Ringo",
+              "out_hoy": false,
+              "juegos_sin": 2,
+              "promedio_sin": 16.0,
+              "diferencial": -10.0,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 50,
+              "event_ids_sin": [
+                "401873104",
+                "401873114"
+              ]
+            },
+            {
+              "companero_id": "4334215",
+              "companero_nombre": "Jordan Mailata",
+              "out_hoy": false,
+              "juegos_sin": 4,
+              "promedio_sin": 17.8,
+              "diferencial": -8.2,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 25,
+              "event_ids_sin": [
+                "401873044",
+                "401873104",
+                "401873114",
+                "401873080"
+              ]
+            },
+            {
+              "companero_id": "3139368",
+              "companero_nombre": "Marcus Epps",
+              "out_hoy": false,
+              "juegos_sin": 1,
+              "promedio_sin": 30.0,
+              "diferencial": 4.0,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 100,
+              "event_ids_sin": [
+                "401873104"
+              ]
+            },
+            {
+              "companero_id": "4241478",
+              "companero_nombre": "DeVonta Smith",
+              "out_hoy": false,
+              "juegos_sin": 1,
+              "promedio_sin": 25.0,
+              "diferencial": -1.0,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 0,
+              "event_ids_sin": [
+                "401873044"
+              ]
+            },
+            {
+              "companero_id": "4685287",
+              "companero_nombre": "Jihaad Campbell",
+              "out_hoy": false,
+              "juegos_sin": 1,
+              "promedio_sin": 25.0,
+              "diferencial": -1.0,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 0,
+              "event_ids_sin": [
+                "401873044"
+              ]
+            },
+            {
+              "companero_id": "4567123",
+              "companero_nombre": "Byron Young",
+              "out_hoy": false,
+              "juegos_sin": 1,
+              "promedio_sin": 25.0,
+              "diferencial": -1.0,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 0,
+              "event_ids_sin": [
+                "401873044"
+              ]
+            }
+          ]
+        },
+        "recepciones": {
+          "etiqueta": "Recepciones",
+          "linea": 2.5,
+          "proyeccion": 2.2,
+          "over_pct": 39.3,
+          "under_pct": 60.7,
+          "es_linea_real": false,
+          "fuente_cuota": "Línea ref. modelo (cuota no verificada)",
+          "momio_over_dec": null,
+          "momio_under_dec": null,
+          "momio_over_txt": "No verificada",
+          "momio_under_txt": "No verificada",
+          "prom_temporada": 2.2,
+          "prom_l20": 2.2,
+          "prom_l10": 2.2,
+          "prom_l5": 2.2,
+          "hit_rate_l10": 20,
+          "sin_companeros": [
+            {
+              "companero_id": "4685279",
+              "companero_nombre": "Jaydon Blue",
+              "out_hoy": false,
+              "juegos_sin": 3,
+              "promedio_sin": 1.7,
+              "diferencial": -0.5,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 0,
+              "event_ids_sin": [
+                "401873104",
+                "401873114",
+                "401873080"
+              ]
+            },
+            {
+              "companero_id": "4334215",
+              "companero_nombre": "Jordan Mailata",
+              "out_hoy": false,
+              "juegos_sin": 4,
+              "promedio_sin": 1.8,
+              "diferencial": -0.4,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 0,
+              "event_ids_sin": [
+                "401873044",
+                "401873104",
+                "401873114",
+                "401873080"
+              ]
+            },
+            {
+              "companero_id": "4241478",
+              "companero_nombre": "DeVonta Smith",
+              "out_hoy": false,
+              "juegos_sin": 1,
+              "promedio_sin": 2.0,
+              "diferencial": -0.2,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 0,
+              "event_ids_sin": [
+                "401873044"
+              ]
+            },
+            {
+              "companero_id": "3121023",
+              "companero_nombre": "Dallas Goedert",
+              "out_hoy": false,
+              "juegos_sin": 2,
+              "promedio_sin": 2.0,
+              "diferencial": -0.2,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 0,
+              "event_ids_sin": [
+                "401873104",
+                "401873114"
+              ]
+            },
+            {
+              "companero_id": "4432777",
+              "companero_nombre": "Jeremiah Trotter Jr.",
+              "out_hoy": false,
+              "juegos_sin": 1,
+              "promedio_sin": 2.0,
+              "diferencial": -0.2,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 0,
+              "event_ids_sin": [
+                "401873114"
+              ]
+            },
+            {
+              "companero_id": "3139368",
+              "companero_nombre": "Marcus Epps",
+              "out_hoy": false,
+              "juegos_sin": 1,
+              "promedio_sin": 2.0,
+              "diferencial": -0.2,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 0,
+              "event_ids_sin": [
+                "401873104"
+              ]
+            },
+            {
+              "companero_id": "4685287",
+              "companero_nombre": "Jihaad Campbell",
+              "out_hoy": false,
+              "juegos_sin": 1,
+              "promedio_sin": 2.0,
+              "diferencial": -0.2,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 0,
+              "event_ids_sin": [
+                "401873044"
+              ]
+            },
+            {
+              "companero_id": "4428992",
+              "companero_nombre": "Kelee Ringo",
+              "out_hoy": false,
+              "juegos_sin": 2,
+              "promedio_sin": 2.0,
+              "diferencial": -0.2,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 0,
+              "event_ids_sin": [
+                "401873104",
+                "401873114"
+              ]
+            },
+            {
+              "companero_id": "4567123",
+              "companero_nombre": "Byron Young",
+              "out_hoy": false,
+              "juegos_sin": 1,
+              "promedio_sin": 2.0,
+              "diferencial": -0.2,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 0,
+              "event_ids_sin": [
+                "401873044"
+              ]
+            }
+          ]
+        }
+      },
+      "historial": [
+        {
+          "event_id": "401873114",
+          "fecha": "2026-12-13",
+          "rival": "IND",
+          "local": true,
+          "min": 0.0,
+          "stats": {
+            "yardas_rec": 2.0,
+            "recepciones": 2.0
+          }
+        },
+        {
+          "event_id": "401873104",
+          "fecha": "2026-12-06",
+          "rival": "ARI",
+          "local": false,
+          "min": 0.0,
+          "stats": {
+            "yardas_rec": 30.0,
+            "recepciones": 2.0
+          }
+        },
+        {
+          "event_id": "401873080",
+          "fecha": "2026-11-26",
+          "rival": "DAL",
+          "local": false,
+          "min": 0.0,
+          "stats": {
+            "yardas_rec": 14.0,
+            "recepciones": 1.0
+          }
+        },
+        {
+          "event_id": "401873076",
+          "fecha": "2026-11-22",
+          "rival": "PIT",
+          "local": true,
+          "min": 0.0,
+          "stats": {
+            "yardas_rec": 59.0,
+            "recepciones": 4.0
+          }
+        },
+        {
+          "event_id": "401873044",
+          "fecha": "2026-11-08",
+          "rival": "NYG",
+          "local": true,
+          "min": 0.0,
+          "stats": {
+            "yardas_rec": 25.0,
+            "recepciones": 2.0
+          }
+        }
+      ]
+    },
+    {
       "id": "4241478",
       "nombre": "DeVonta Smith",
       "equipo": "PHI",
@@ -1329,8 +1758,7 @@
         "jonathan jones",
         "riq woolen",
         "will shipley",
-        "grant calcaterra",
-        "darius cooper"
+        "grant calcaterra"
       ],
       "mercados": {
         "yardas_rec": {
@@ -1374,8 +1802,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 33,
               "event_ids_sin": [
-                "401873104",
                 "401873125",
+                "401873104",
                 "401873114"
               ]
             },
@@ -1389,9 +1817,22 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 33,
               "event_ids_sin": [
-                "401873104",
                 "401873125",
+                "401873104",
                 "401873114"
+              ]
+            },
+            {
+              "companero_id": "4715355",
+              "companero_nombre": "Darius Cooper",
+              "out_hoy": false,
+              "juegos_sin": 1,
+              "promedio_sin": 99.0,
+              "diferencial": 19.0,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 100,
+              "event_ids_sin": [
+                "401873125"
               ]
             },
             {
@@ -1404,10 +1845,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873104",
                 "401873125",
-                "401873080",
-                "401873114"
+                "401873104",
+                "401873114",
+                "401873080"
               ]
             },
             {
@@ -1420,10 +1861,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873104",
                 "401873125",
-                "401873080",
-                "401873114"
+                "401873104",
+                "401873114",
+                "401873080"
               ]
             },
             {
@@ -1436,8 +1877,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873104",
-                "401873125"
+                "401873125",
+                "401873104"
               ]
             }
           ]
@@ -1483,8 +1924,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 0,
               "event_ids_sin": [
-                "401873104",
                 "401873125",
+                "401873104",
                 "401873114"
               ]
             },
@@ -1498,9 +1939,22 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 0,
               "event_ids_sin": [
-                "401873104",
                 "401873125",
+                "401873104",
                 "401873114"
+              ]
+            },
+            {
+              "companero_id": "4715355",
+              "companero_nombre": "Darius Cooper",
+              "out_hoy": false,
+              "juegos_sin": 1,
+              "promedio_sin": 4.0,
+              "diferencial": -0.8,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 0,
+              "event_ids_sin": [
+                "401873125"
               ]
             },
             {
@@ -1513,8 +1967,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 0,
               "event_ids_sin": [
-                "401873104",
-                "401873125"
+                "401873125",
+                "401873104"
               ]
             },
             {
@@ -1527,10 +1981,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 25,
               "event_ids_sin": [
-                "401873104",
                 "401873125",
-                "401873080",
-                "401873114"
+                "401873104",
+                "401873114",
+                "401873080"
               ]
             },
             {
@@ -1543,10 +1997,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 25,
               "event_ids_sin": [
-                "401873104",
                 "401873125",
-                "401873080",
-                "401873114"
+                "401873104",
+                "401873114",
+                "401873080"
               ]
             }
           ]
@@ -1625,8 +2079,7 @@
         "jonathan jones",
         "riq woolen",
         "will shipley",
-        "grant calcaterra",
-        "darius cooper"
+        "grant calcaterra"
       ],
       "mercados": {
         "yardas_rec": {
@@ -1709,8 +2162,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873080",
-                "401873044"
+                "401873044",
+                "401873080"
               ]
             }
           ]
@@ -1795,8 +2248,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873080",
-                "401873044"
+                "401873044",
+                "401873080"
               ]
             }
           ]
@@ -1853,8 +2306,7 @@
         "jonathan jones",
         "riq woolen",
         "will shipley",
-        "grant calcaterra",
-        "darius cooper"
+        "grant calcaterra"
       ],
       "mercados": {
         "yardas_rec": {
@@ -1875,6 +2327,19 @@
           "prom_l5": 37.2,
           "hit_rate_l10": 67,
           "sin_companeros": [
+            {
+              "companero_id": "4715355",
+              "companero_nombre": "Darius Cooper",
+              "out_hoy": false,
+              "juegos_sin": 1,
+              "promedio_sin": 64.0,
+              "diferencial": 22.8,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 100,
+              "event_ids_sin": [
+                "401873125"
+              ]
+            },
             {
               "companero_id": "4241478",
               "companero_nombre": "DeVonta Smith",
@@ -1954,10 +2419,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 75,
               "event_ids_sin": [
-                "401873104",
                 "401873125",
-                "401873080",
-                "401873114"
+                "401873104",
+                "401873114",
+                "401873080"
               ]
             },
             {
@@ -1970,8 +2435,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 67,
               "event_ids_sin": [
-                "401873104",
                 "401873125",
+                "401873104",
                 "401873114"
               ]
             },
@@ -1985,8 +2450,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 67,
               "event_ids_sin": [
-                "401873104",
                 "401873125",
+                "401873104",
                 "401873114"
               ]
             },
@@ -2000,8 +2465,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873104",
-                "401873125"
+                "401873125",
+                "401873104"
               ]
             }
           ]
@@ -2064,6 +2529,19 @@
               ]
             },
             {
+              "companero_id": "4715355",
+              "companero_nombre": "Darius Cooper",
+              "out_hoy": false,
+              "juegos_sin": 1,
+              "promedio_sin": 4.0,
+              "diferencial": 1.0,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 100,
+              "event_ids_sin": [
+                "401873125"
+              ]
+            },
+            {
               "companero_id": "4432777",
               "companero_nombre": "Jeremiah Trotter Jr.",
               "out_hoy": false,
@@ -2086,8 +2564,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 67,
               "event_ids_sin": [
-                "401873104",
                 "401873125",
+                "401873104",
                 "401873114"
               ]
             },
@@ -2101,8 +2579,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 67,
               "event_ids_sin": [
-                "401873104",
                 "401873125",
+                "401873104",
                 "401873114"
               ]
             },
@@ -2116,8 +2594,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873104",
-                "401873125"
+                "401873125",
+                "401873104"
               ]
             },
             {
@@ -2147,10 +2625,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873104",
                 "401873125",
-                "401873080",
-                "401873114"
+                "401873104",
+                "401873114",
+                "401873080"
               ]
             }
           ]
@@ -2240,8 +2718,7 @@
         "jonathan jones",
         "riq woolen",
         "will shipley",
-        "grant calcaterra",
-        "darius cooper"
+        "grant calcaterra"
       ],
       "mercados": {
         "recepciones": {
@@ -2381,10 +2858,10 @@
               "hit_rate_sin": 40,
               "event_ids_sin": [
                 "401873113",
-                "401873066",
-                "401873132",
                 "401873085",
-                "401873056"
+                "401873132",
+                "401873056",
+                "401873066"
               ]
             }
           ]
@@ -2445,10 +2922,10 @@
               "hit_rate_sin": 60,
               "event_ids_sin": [
                 "401873113",
-                "401873066",
-                "401873132",
                 "401873085",
-                "401873056"
+                "401873132",
+                "401873056",
+                "401873066"
               ]
             },
             {
@@ -2612,10 +3089,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873132",
+                "401873113",
                 "401873056",
-                "401873085",
-                "401873113"
+                "401873132",
+                "401873085"
               ]
             },
             {
@@ -2719,10 +3196,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 25,
               "event_ids_sin": [
-                "401873132",
+                "401873113",
                 "401873056",
-                "401873085",
-                "401873113"
+                "401873132",
+                "401873085"
               ]
             }
           ]
@@ -2797,10 +3274,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 75,
               "event_ids_sin": [
-                "401873132",
+                "401873113",
                 "401873056",
-                "401873085",
-                "401873113"
+                "401873132",
+                "401873085"
               ]
             }
           ]
@@ -2942,8 +3419,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873085",
-                "401873066"
+                "401873066",
+                "401873085"
               ]
             }
           ]
@@ -2976,8 +3453,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 0,
               "event_ids_sin": [
-                "401873085",
-                "401873066"
+                "401873066",
+                "401873085"
               ]
             },
             {
@@ -3036,8 +3513,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 0,
               "event_ids_sin": [
-                "401873085",
-                "401873066"
+                "401873066",
+                "401873085"
               ]
             },
             {
@@ -3169,10 +3646,10 @@
               "hit_rate_sin": 40,
               "event_ids_sin": [
                 "401873113",
-                "401873066",
-                "401873132",
                 "401873085",
-                "401873056"
+                "401873132",
+                "401873056",
+                "401873066"
               ]
             },
             {
@@ -3305,10 +3782,10 @@
               "hit_rate_sin": 60,
               "event_ids_sin": [
                 "401873113",
-                "401873066",
-                "401873132",
                 "401873085",
-                "401873056"
+                "401873132",
+                "401873056",
+                "401873066"
               ]
             }
           ]
@@ -3636,10 +4113,10 @@
               "hit_rate_sin": 60,
               "event_ids_sin": [
                 "401873113",
-                "401873066",
-                "401873132",
                 "401873085",
-                "401873056"
+                "401873132",
+                "401873056",
+                "401873066"
               ]
             },
             {
@@ -3771,10 +4248,10 @@
               "hit_rate_sin": 60,
               "event_ids_sin": [
                 "401873113",
-                "401873066",
-                "401873132",
                 "401873085",
-                "401873056"
+                "401873132",
+                "401873056",
+                "401873066"
               ]
             }
           ]
@@ -3936,8 +4413,8 @@
               "hit_rate_sin": 67,
               "event_ids_sin": [
                 "401873113",
-                "401873085",
-                "401873066"
+                "401873066",
+                "401873085"
               ]
             }
           ]
@@ -4010,8 +4487,8 @@
               "hit_rate_sin": 33,
               "event_ids_sin": [
                 "401873113",
-                "401873085",
-                "401873066"
+                "401873066",
+                "401873085"
               ]
             }
           ]
@@ -4240,10 +4717,10 @@
               "hit_rate_sin": 60,
               "event_ids_sin": [
                 "401873113",
-                "401873066",
-                "401873132",
                 "401873085",
-                "401873056"
+                "401873132",
+                "401873056",
+                "401873066"
               ]
             }
           ]
@@ -4333,10 +4810,10 @@
               "hit_rate_sin": 60,
               "event_ids_sin": [
                 "401873113",
-                "401873066",
-                "401873132",
                 "401873085",
-                "401873056"
+                "401873132",
+                "401873056",
+                "401873066"
               ]
             }
           ]
