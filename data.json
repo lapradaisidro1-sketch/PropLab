@@ -1,5 +1,5 @@
 {
-  "actualizado_mst": "2026-12-24 16:32 MST",
+  "actualizado_mst": "2026-12-24 17:45 MST",
   "fuentes": "ESPN Official API + PROPLINE_API_KEY (Cuotas y Player Props en vivo)",
   "momios_ts": 0,
   "banca_referencia": {
@@ -9,7 +9,7 @@
   },
   "resumen": {
     "total_partidos": 1,
-    "total_jugadores": 16,
+    "total_jugadores": 15,
     "nba": 0,
     "nhl": 0,
     "nfl": 1
@@ -19,27 +19,27 @@
       "id": "401873140",
       "deporte": "nfl",
       "hora_mst": "06:15 PM MST",
-      "hora_consulta_mst": "2026-12-24 16:32 MST",
+      "hora_consulta_mst": "2026-12-24 17:45 MST",
       "sede": "Lincoln Financial Field, Philadelphia",
       "estado": "12/24 - 8:15 PM EST",
       "spread_mercado": "HOU -6.5",
       "spread_local_num": 6.5,
       "linea_total": 35.5,
-      "over_odds": "-115",
-      "under_odds": "-104",
+      "over_odds": "-110",
+      "under_odds": "-109",
       "bpi_prob_local": "25.5",
       "titulares_espn": [
-        "Titans' Cam Ward faces Raiders' Fernando Mendoza in a rare matchup of No. 1 pick QBs",
-        "Fantasy football Week 16 inactives: Who's in and who's out?"
+        "Cold weather, bold fashion: Will Anderson Jr. leads NFL Week 16 arrivals",
+        "Titans' Cam Ward faces Raiders' Fernando Mendoza in a rare matchup of No. 1 pick QBs"
       ],
       "h2h_resumen": "",
       "notas_lesiones": [
+        "Jonathan Jones (PHI - OUT): Ankle",
         "Riq Woolen (PHI - OUT): Quadriceps",
-        "Darius Cooper (PHI - OUT): Knee",
-        "Ed Ingram (HOU - OUT): Ankle",
-        "Tommy Togiai (HOU - OUT): Hip"
+        "Will Shipley (PHI - OUT): Oblique",
+        "Grant Calcaterra (PHI - OUT): Coach's Decision"
       ],
-      "clima": "(57°F)",
+      "clima": "(61°F)",
       "local": {
         "id": "21",
         "abbr": "PHI",
@@ -47,7 +47,7 @@
         "record": "4-10",
         "record_local": "2-6",
         "record_visita": "2-4",
-        "moneyline": "+243",
+        "moneyline": "+235",
         "ats_record": "",
         "es_b2b": false,
         "tres_en_cuatro": false,
@@ -57,12 +57,13 @@
         "racha_l5": "3-2",
         "win_pct_l5": 0.6,
         "lesionados_out": [
+          "Jonathan Jones",
           "Riq Woolen",
+          "Will Shipley",
+          "Grant Calcaterra",
           "Darius Cooper"
         ],
-        "lesionados_gtd": [
-          "Jalen Carter"
-        ]
+        "lesionados_gtd": []
       },
       "visita": {
         "id": "34",
@@ -71,7 +72,7 @@
         "record": "5-9",
         "record_local": "2-5",
         "record_visita": "3-4",
-        "moneyline": "-298",
+        "moneyline": "-287",
         "ats_record": "",
         "es_b2b": false,
         "tres_en_cuatro": false,
@@ -81,61 +82,60 @@
         "racha_l5": "1-4",
         "win_pct_l5": 0.2,
         "lesionados_out": [
+          "Tank Dell",
+          "Wyatt Teller",
+          "Jaden Crumedy",
           "Ed Ingram",
-          "Tommy Togiai",
-          "Henry To'oTo'o",
-          "Marlin Klein"
+          "Tommy Togiai"
         ],
-        "lesionados_gtd": [
-          "Tank Dell"
-        ]
+        "lesionados_gtd": []
       },
       "analisis": {
-        "marcador_proyectado": "HOU 13 - 21 PHI",
+        "marcador_proyectado": "HOU 13 - 19 PHI",
         "proy_visita": 13,
-        "proy_local": 21,
-        "total_proyectado": 34,
-        "margen_esperado": 8.8,
-        "intervalo_margen": "[-7.1, +24.7]",
-        "intervalo_total": "[18.0, 50.0]",
-        "prob_local": 75.5,
-        "prob_visita": 24.5,
-        "prob_over": 44.2,
-        "prob_under": 55.8,
-        "prob_spread_local": 89.1,
-        "prob_spread_visita": 10.9,
+        "proy_local": 19,
+        "total_proyectado": 32,
+        "margen_esperado": 6.8,
+        "intervalo_margen": "[-9.0, +22.7]",
+        "intervalo_total": "[16.0, 48.0]",
+        "prob_local": 70.4,
+        "prob_visita": 29.6,
+        "prob_over": 37.8,
+        "prob_under": 62.2,
+        "prob_spread_local": 85.9,
+        "prob_spread_visita": 14.1,
         "linea_total_ref": 35.5,
-        "cuota_min_local": 1.32,
-        "cuota_min_visita": 4.08,
+        "cuota_min_local": 1.42,
+        "cuota_min_visita": 3.38,
         "tabla_ganador": {
           "partido": "HOU @ PHI",
           "deporte": "NFL",
           "mercado": "Moneyline PHI",
-          "cuota": "3.43 (+243)",
-          "prob_estimada": 75.5,
-          "prob_implicita": 29.15,
-          "ev": 158.97,
+          "cuota": "3.35 (+235)",
+          "prob_estimada": 70.4,
+          "prob_implicita": 29.85,
+          "ev": 135.84,
           "confianza": "Media-Alta (+EV)",
           "kelly_u": 3.0
         },
         "secciones_analisis": {
-          "general": "Encuentro programado a las 06:15 PM MST en Lincoln Financial Field, Philadelphia. Houston Texans (5-9, visita: 3-4, racha L5: 1-4, descanso: 34 día(s)) enfrenta a Philadelphia Eagles (4-10, local: 2-6, racha L5: 3-2, descanso: 31 día(s)). Serie particular: . Fuente verificada: ESPN Official API (2026-12-24 16:32 MST). Reporte previo destacado: «Titans' Cam Ward faces Raiders' Fernando Mendoza in a rare matchup of No. 1 pick QBs».",
-          "estadisticas": "Métricas de eficiencia NFL: HOU promedia 14.2 pts anotados y 19.4 permitidos (ATS: ), ante PHI con 29.0 pts a favor y 22.6 en contra (ATS: ). Condiciones externas: (57°F). Intervalo esperado del total: 18.0 a 50.0 puntos.",
-          "lesiones_fatiga": "Reporte oficial de bajas: HOU descarta a Ed Ingram, Tommy Togiai, Henry To'oTo'o, Marlin Klein; PHI descarta a Riq Woolen, Darius Cooper; HOU mantiene cuestionables (GTD) a Tank Dell; PHI mantiene cuestionables (GTD) a Jalen Carter; Detalle médico: Riq Woolen (PHI - OUT): Quadriceps | Darius Cooper (PHI - OUT): Knee. Ambos conjuntos compiten sin desventaja de Back-to-Back."
+          "general": "Encuentro programado a las 06:15 PM MST en Lincoln Financial Field, Philadelphia. Houston Texans (5-9, visita: 3-4, racha L5: 1-4, descanso: 34 día(s)) enfrenta a Philadelphia Eagles (4-10, local: 2-6, racha L5: 3-2, descanso: 31 día(s)). Serie particular: . Fuente verificada: ESPN Official API (2026-12-24 17:45 MST). Reporte previo destacado: «Cold weather, bold fashion: Will Anderson Jr. leads NFL Week 16 arrivals».",
+          "estadisticas": "Métricas de eficiencia NFL: HOU promedia 14.2 pts anotados y 19.4 permitidos (ATS: ), ante PHI con 29.0 pts a favor y 22.6 en contra (ATS: ). Condiciones externas: (61°F). Intervalo esperado del total: 16.0 a 48.0 puntos.",
+          "lesiones_fatiga": "Reporte oficial de bajas: HOU descarta a Tank Dell, Wyatt Teller, Jaden Crumedy, Ed Ingram, Tommy Togiai; PHI descarta a Jonathan Jones, Riq Woolen, Will Shipley, Grant Calcaterra, Darius Cooper; Detalle médico: Jonathan Jones (PHI - OUT): Ankle | Riq Woolen (PHI - OUT): Quadriceps. Ambos conjuntos compiten sin desventaja de Back-to-Back."
         },
         "argumentos_5": [
-          "1. Diferencial anotador ajustado: PHI proyecta 21 vs 13 en 10,000 simulaciones Monte Carlo (75.5% de probabilidad de victoria).",
+          "1. Diferencial anotador ajustado: PHI proyecta 19 vs 13 en 10,000 simulaciones Monte Carlo (70.4% de probabilidad de victoria).",
           "2. Forma reciente (L5): HOU llega con marca 1-4 (14.2 GF / 19.4 GA) frente a 3-2 (29.0 GF / 22.6 GA) de PHI.",
           "3. Factor localía y descanso: PHI juega en Lincoln Financial Field, Philadelphia con 31 día(s) de descanso frente a 34 día(s) de HOU.",
-          "4. Impacto de disponibilidad: 4 baja(s) confirmada(s) en HOU y 2 en PHI ya descontadas en la proyección de volumen.",
-          "5. Comparativa contra cuota de mercado: cuota decimal 3.43 implica 29.15% vs 75.5% estimado (EV: +158.97%)."
+          "4. Impacto de disponibilidad: 5 baja(s) confirmada(s) en HOU y 5 en PHI ya descontadas en la proyección de volumen.",
+          "5. Comparativa contra cuota de mercado: cuota decimal 3.35 implica 29.85% vs 70.4% estimado (EV: +135.84%)."
         ],
         "riesgos_3": [
-          "1. Varianza e intervalo de margen: el 80% de las simulaciones cae entre -7.1 y +24.7 puntos/goles para PHI, reflejando margen de incertidumbre real.",
-          "2. Jugadores cuestionables (GTD): Tank Dell, Jalen Carter pueden cambiar el reparto de minutos/líneas minutos antes del inicio.",
+          "1. Varianza e intervalo de margen: el 80% de las simulaciones cae entre -9.0 y +22.7 puntos/goles para PHI, reflejando margen de incertidumbre real.",
+          "2. Cambios de última hora en alineación inicial o portero titular antes del cierre de líneas.",
           "3. Entregas de balón en zona roja o ráfagas de viento que distorsionen la eficiencia ofensiva esperada."
         ],
-        "veredicto_sincero": "✅ VALOR IDENTIFICADO (Moneyline PHI @ 3.43): Prob. estimada 75.5% vs implícita 29.15% (EV +158.97% · Cuota mínima aceptable: 1.32 · Sugerencia Kelly 1/4: 3.0u de 100u)."
+        "veredicto_sincero": "✅ VALOR IDENTIFICADO (Moneyline PHI @ 3.35): Prob. estimada 70.4% vs implícita 29.85% (EV +135.84% · Cuota mínima aceptable: 1.42 · Sugerencia Kelly 1/4: 3.0u de 100u)."
       }
     }
   ],
@@ -184,7 +184,7 @@
           "2. Riesgo de faltas tempranas o reducción de minutos en cierre desnivelado.",
           "3. Ajustes tácticos o dobles marcas del rival que reduzcan la eficiencia esperada."
         ],
-        "estadisticas_respaldo": "Muestra de 6 juegos oficiales (2026-11-08 al 2026-12-19, fuente: ESPN Boxscores · consulta 2026-12-24 16:32 MST): Temporada 21.3, L20 21.3, L10 21.3, L5 12.8; Minutos L10: 0.0.",
+        "estadisticas_respaldo": "Muestra de 6 juegos oficiales (2026-11-08 al 2026-12-19, fuente: ESPN Boxscores · consulta 2026-12-24 17:45 MST): Temporada 21.3, L20 21.3, L10 21.3, L5 12.8; Minutos L10: 0.0.",
         "escenario_favorable": "Partido competitivo hasta los últimos 4 minutos, Joe Milton III sostiene 0.0+ min y mantiene su volumen habitual de oportunidades (Under 21.5).",
         "escenario_desfavorable": "Problemas de faltas en la primera mitad, rotación recortada o baja efectividad inusual que lo deje en el extremo bajo de su rango (51.4).",
         "conclusion": "NO RECOMENDADA / DESCARTADA: Cuota de mercado no verificada para este prop."
@@ -230,7 +230,7 @@
           "2. Riesgo de faltas tempranas o reducción de minutos en cierre desnivelado.",
           "3. Ajustes tácticos o dobles marcas del rival que reduzcan la eficiencia esperada."
         ],
-        "estadisticas_respaldo": "Muestra de 6 juegos oficiales (2026-11-08 al 2026-12-19, fuente: ESPN Boxscores · consulta 2026-12-24 16:32 MST): Temporada 41.2, L20 41.2, L10 41.2, L5 37.2; Minutos L10: 0.0.",
+        "estadisticas_respaldo": "Muestra de 6 juegos oficiales (2026-11-08 al 2026-12-19, fuente: ESPN Boxscores · consulta 2026-12-24 17:45 MST): Temporada 41.2, L20 41.2, L10 41.2, L5 37.2; Minutos L10: 0.0.",
         "escenario_favorable": "Partido competitivo hasta los últimos 4 minutos, Makai Lemon sostiene 0.0+ min y mantiene su volumen habitual de oportunidades (Under 41.5).",
         "escenario_desfavorable": "Problemas de faltas en la primera mitad, rotación recortada o baja efectividad inusual que lo deje en el extremo bajo de su rango (72.2).",
         "conclusion": "NO RECOMENDADA / DESCARTADA: Cuota de mercado no verificada para este prop."
@@ -276,7 +276,7 @@
           "2. Riesgo de faltas tempranas o reducción de minutos en cierre desnivelado.",
           "3. Ajustes tácticos o dobles marcas del rival que reduzcan la eficiencia esperada."
         ],
-        "estadisticas_respaldo": "Muestra de 6 juegos oficiales (2026-11-15 al 2026-12-20, fuente: ESPN Boxscores · consulta 2026-12-24 16:32 MST): Temporada 246.3, L20 246.3, L10 246.3, L5 253.4; Minutos L10: 0.0.",
+        "estadisticas_respaldo": "Muestra de 6 juegos oficiales (2026-11-15 al 2026-12-20, fuente: ESPN Boxscores · consulta 2026-12-24 17:45 MST): Temporada 246.3, L20 246.3, L10 246.3, L5 253.4; Minutos L10: 0.0.",
         "escenario_favorable": "Partido competitivo hasta los últimos 4 minutos, C.J. Stroud sostiene 0.0+ min y mantiene su volumen habitual de oportunidades (Over 246.5).",
         "escenario_desfavorable": "Problemas de faltas en la primera mitad, rotación recortada o baja efectividad inusual que lo deje en el extremo bajo de su rango (161.3).",
         "conclusion": "NO RECOMENDADA / DESCARTADA: Cuota de mercado no verificada para este prop."
@@ -331,7 +331,7 @@
           "2. Riesgo de faltas tempranas o reducción de minutos en cierre desnivelado.",
           "3. Ajustes tácticos o dobles marcas del rival que reduzcan la eficiencia esperada."
         ],
-        "estadisticas_respaldo": "Muestra de 5 juegos oficiales (2026-11-15 al 2026-12-20, fuente: ESPN Boxscores · consulta 2026-12-24 16:32 MST): Temporada 17.6, L20 17.6, L10 17.6, L5 17.6; Minutos L10: 0.0.",
+        "estadisticas_respaldo": "Muestra de 5 juegos oficiales (2026-11-15 al 2026-12-20, fuente: ESPN Boxscores · consulta 2026-12-24 17:45 MST): Temporada 17.6, L20 17.6, L10 17.6, L5 17.6; Minutos L10: 0.0.",
         "escenario_favorable": "Partido competitivo hasta los últimos 4 minutos, Woody Marks sostiene 0.0+ min y mantiene su volumen habitual de oportunidades (Over 17.5).",
         "escenario_desfavorable": "Problemas de faltas en la primera mitad, rotación recortada o baja efectividad inusual que lo deje en el extremo bajo de su rango (4.5).",
         "conclusion": "NO RECOMENDADA / DESCARTADA: Cuota de mercado no verificada para este prop."
@@ -377,7 +377,7 @@
           "2. Riesgo de faltas tempranas o reducción de minutos en cierre desnivelado.",
           "3. Ajustes tácticos o dobles marcas del rival que reduzcan la eficiencia esperada."
         ],
-        "estadisticas_respaldo": "Muestra de 3 juegos oficiales (2026-11-20 al 2026-12-07, fuente: ESPN Boxscores · consulta 2026-12-24 16:32 MST): Temporada 50.7, L20 50.7, L10 50.7, L5 50.7; Minutos L10: 0.0.",
+        "estadisticas_respaldo": "Muestra de 3 juegos oficiales (2026-11-20 al 2026-12-07, fuente: ESPN Boxscores · consulta 2026-12-24 17:45 MST): Temporada 50.7, L20 50.7, L10 50.7, L5 50.7; Minutos L10: 0.0.",
         "escenario_favorable": "Partido competitivo hasta los últimos 4 minutos, David Montgomery sostiene 0.0+ min y mantiene su volumen habitual de oportunidades (Under 50.5).",
         "escenario_desfavorable": "Problemas de faltas en la primera mitad, rotación recortada o baja efectividad inusual que lo deje en el extremo bajo de su rango (115.4).",
         "conclusion": "NO RECOMENDADA / DESCARTADA: Cuota de mercado no verificada para este prop."
@@ -397,7 +397,10 @@
       "min_l10": 0.0,
       "min_l5": 0.0,
       "bajas_equipo_hoy": [
+        "jonathan jones",
         "riq woolen",
+        "will shipley",
+        "grant calcaterra",
         "darius cooper"
       ],
       "mercados": {
@@ -442,9 +445,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 33,
               "event_ids_sin": [
+                "401873114",
                 "401873125",
-                "401873104",
-                "401873114"
+                "401873104"
               ]
             },
             {
@@ -457,22 +460,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 33,
               "event_ids_sin": [
+                "401873114",
                 "401873125",
-                "401873104",
-                "401873114"
-              ]
-            },
-            {
-              "companero_id": "4431545",
-              "companero_nombre": "Will Shipley",
-              "out_hoy": false,
-              "juegos_sin": 1,
-              "promedio_sin": 169.0,
-              "diferencial": -14.3,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 0,
-              "event_ids_sin": [
-                "401873044"
+                "401873104"
               ]
             },
             {
@@ -502,6 +492,19 @@
               ]
             },
             {
+              "companero_id": "4567123",
+              "companero_nombre": "Byron Young",
+              "out_hoy": false,
+              "juegos_sin": 1,
+              "promedio_sin": 169.0,
+              "diferencial": -14.3,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 0,
+              "event_ids_sin": [
+                "401873044"
+              ]
+            },
+            {
               "companero_id": "4685279",
               "companero_nombre": "Jaydon Blue",
               "out_hoy": false,
@@ -511,10 +514,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
+                "401873114",
                 "401873125",
-                "401873080",
                 "401873104",
-                "401873114"
+                "401873080"
               ]
             },
             {
@@ -527,8 +530,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873125",
-                "401873104"
+                "401873104",
+                "401873125"
               ]
             },
             {
@@ -541,27 +544,11 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 40,
               "event_ids_sin": [
-                "401873125",
                 "401873114",
                 "401873080",
                 "401873104",
-                "401873044"
-              ]
-            },
-            {
-              "companero_id": "2971027",
-              "companero_nombre": "Jonathan Jones",
-              "out_hoy": false,
-              "juegos_sin": 4,
-              "promedio_sin": 181.0,
-              "diferencial": -2.3,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 25,
-              "event_ids_sin": [
-                "401873080",
-                "401873104",
-                "401873114",
-                "401873044"
+                "401873044",
+                "401873125"
               ]
             }
           ]
@@ -585,19 +572,6 @@
           "hit_rate_l10": 33,
           "sin_companeros": [
             {
-              "companero_id": "4431545",
-              "companero_nombre": "Will Shipley",
-              "out_hoy": false,
-              "juegos_sin": 1,
-              "promedio_sin": 64.0,
-              "diferencial": 42.7,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 100,
-              "event_ids_sin": [
-                "401873044"
-              ]
-            },
-            {
               "companero_id": "4241478",
               "companero_nombre": "DeVonta Smith",
               "out_hoy": false,
@@ -613,6 +587,19 @@
             {
               "companero_id": "4685287",
               "companero_nombre": "Jihaad Campbell",
+              "out_hoy": false,
+              "juegos_sin": 1,
+              "promedio_sin": 64.0,
+              "diferencial": 42.7,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 100,
+              "event_ids_sin": [
+                "401873044"
+              ]
+            },
+            {
+              "companero_id": "4567123",
+              "companero_nombre": "Byron Young",
               "out_hoy": false,
               "juegos_sin": 1,
               "promedio_sin": 64.0,
@@ -646,9 +633,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 33,
               "event_ids_sin": [
+                "401873114",
                 "401873125",
-                "401873104",
-                "401873114"
+                "401873104"
               ]
             },
             {
@@ -661,9 +648,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 33,
               "event_ids_sin": [
+                "401873114",
                 "401873125",
-                "401873104",
-                "401873114"
+                "401873104"
               ]
             },
             {
@@ -676,10 +663,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 25,
               "event_ids_sin": [
+                "401873114",
                 "401873125",
-                "401873080",
                 "401873104",
-                "401873114"
+                "401873080"
               ]
             },
             {
@@ -692,8 +679,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873125",
-                "401873104"
+                "401873104",
+                "401873125"
               ]
             },
             {
@@ -706,27 +693,11 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 40,
               "event_ids_sin": [
-                "401873125",
                 "401873114",
                 "401873080",
                 "401873104",
-                "401873044"
-              ]
-            },
-            {
-              "companero_id": "2971027",
-              "companero_nombre": "Jonathan Jones",
-              "out_hoy": false,
-              "juegos_sin": 4,
-              "promedio_sin": 21.8,
-              "diferencial": 0.5,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 25,
-              "event_ids_sin": [
-                "401873080",
-                "401873104",
-                "401873114",
-                "401873044"
+                "401873044",
+                "401873125"
               ]
             }
           ]
@@ -813,7 +784,10 @@
       "min_l10": 0.0,
       "min_l5": 0.0,
       "bajas_equipo_hoy": [
+        "jonathan jones",
         "riq woolen",
+        "will shipley",
+        "grant calcaterra",
         "darius cooper"
       ],
       "mercados": {
@@ -835,19 +809,6 @@
           "prom_l5": 52.4,
           "hit_rate_l10": 33,
           "sin_companeros": [
-            {
-              "companero_id": "4431545",
-              "companero_nombre": "Will Shipley",
-              "out_hoy": false,
-              "juegos_sin": 1,
-              "promedio_sin": 22.0,
-              "diferencial": -25.3,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 0,
-              "event_ids_sin": [
-                "401873044"
-              ]
-            },
             {
               "companero_id": "4241478",
               "companero_nombre": "DeVonta Smith",
@@ -875,6 +836,19 @@
               ]
             },
             {
+              "companero_id": "4567123",
+              "companero_nombre": "Byron Young",
+              "out_hoy": false,
+              "juegos_sin": 1,
+              "promedio_sin": 22.0,
+              "diferencial": -25.3,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 0,
+              "event_ids_sin": [
+                "401873044"
+              ]
+            },
+            {
               "companero_id": "3139368",
               "companero_nombre": "Marcus Epps",
               "out_hoy": false,
@@ -884,8 +858,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873125",
-                "401873104"
+                "401873104",
+                "401873125"
               ]
             },
             {
@@ -898,9 +872,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 33,
               "event_ids_sin": [
+                "401873114",
                 "401873125",
-                "401873104",
-                "401873114"
+                "401873104"
               ]
             },
             {
@@ -913,9 +887,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 33,
               "event_ids_sin": [
+                "401873114",
                 "401873125",
-                "401873104",
-                "401873114"
+                "401873104"
               ]
             },
             {
@@ -928,11 +902,11 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 20,
               "event_ids_sin": [
-                "401873125",
                 "401873114",
                 "401873080",
                 "401873104",
-                "401873044"
+                "401873044",
+                "401873125"
               ]
             },
             {
@@ -949,22 +923,6 @@
               ]
             },
             {
-              "companero_id": "2971027",
-              "companero_nombre": "Jonathan Jones",
-              "out_hoy": false,
-              "juegos_sin": 4,
-              "promedio_sin": 43.0,
-              "diferencial": -4.3,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 25,
-              "event_ids_sin": [
-                "401873080",
-                "401873104",
-                "401873114",
-                "401873044"
-              ]
-            },
-            {
               "companero_id": "4685279",
               "companero_nombre": "Jaydon Blue",
               "out_hoy": false,
@@ -974,10 +932,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 25,
               "event_ids_sin": [
+                "401873114",
                 "401873125",
-                "401873080",
                 "401873104",
-                "401873114"
+                "401873080"
               ]
             }
           ]
@@ -1010,8 +968,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 100,
               "event_ids_sin": [
-                "401873125",
-                "401873104"
+                "401873104",
+                "401873125"
               ]
             },
             {
@@ -1024,9 +982,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 100,
               "event_ids_sin": [
+                "401873114",
                 "401873125",
-                "401873104",
-                "401873114"
+                "401873104"
               ]
             },
             {
@@ -1039,22 +997,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 100,
               "event_ids_sin": [
+                "401873114",
                 "401873125",
-                "401873104",
-                "401873114"
-              ]
-            },
-            {
-              "companero_id": "4431545",
-              "companero_nombre": "Will Shipley",
-              "out_hoy": false,
-              "juegos_sin": 1,
-              "promedio_sin": 0.0,
-              "diferencial": -5.8,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 0,
-              "event_ids_sin": [
-                "401873044"
+                "401873104"
               ]
             },
             {
@@ -1084,6 +1029,19 @@
               ]
             },
             {
+              "companero_id": "4567123",
+              "companero_nombre": "Byron Young",
+              "out_hoy": false,
+              "juegos_sin": 1,
+              "promedio_sin": 0.0,
+              "diferencial": -5.8,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 0,
+              "event_ids_sin": [
+                "401873044"
+              ]
+            },
+            {
               "companero_id": "4685279",
               "companero_nombre": "Jaydon Blue",
               "out_hoy": false,
@@ -1093,10 +1051,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 75,
               "event_ids_sin": [
+                "401873114",
                 "401873125",
-                "401873080",
                 "401873104",
-                "401873114"
+                "401873080"
               ]
             },
             {
@@ -1113,22 +1071,6 @@
               ]
             },
             {
-              "companero_id": "2971027",
-              "companero_nombre": "Jonathan Jones",
-              "out_hoy": false,
-              "juegos_sin": 4,
-              "promedio_sin": 4.0,
-              "diferencial": -1.8,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 50,
-              "event_ids_sin": [
-                "401873080",
-                "401873104",
-                "401873114",
-                "401873044"
-              ]
-            },
-            {
               "companero_id": "4334215",
               "companero_nombre": "Jordan Mailata",
               "out_hoy": false,
@@ -1138,11 +1080,11 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 60,
               "event_ids_sin": [
-                "401873125",
                 "401873114",
                 "401873080",
                 "401873104",
-                "401873044"
+                "401873044",
+                "401873125"
               ]
             }
           ]
@@ -1175,21 +1117,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 100,
               "event_ids_sin": [
-                "401873125",
-                "401873104"
-              ]
-            },
-            {
-              "companero_id": "4431545",
-              "companero_nombre": "Will Shipley",
-              "out_hoy": false,
-              "juegos_sin": 1,
-              "promedio_sin": 0.0,
-              "diferencial": -0.7,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 0,
-              "event_ids_sin": [
-                "401873044"
+                "401873104",
+                "401873125"
               ]
             },
             {
@@ -1219,6 +1148,19 @@
               ]
             },
             {
+              "companero_id": "4567123",
+              "companero_nombre": "Byron Young",
+              "out_hoy": false,
+              "juegos_sin": 1,
+              "promedio_sin": 0.0,
+              "diferencial": -0.7,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 0,
+              "event_ids_sin": [
+                "401873044"
+              ]
+            },
+            {
               "companero_id": "3121023",
               "companero_nombre": "Dallas Goedert",
               "out_hoy": false,
@@ -1228,9 +1170,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 100,
               "event_ids_sin": [
+                "401873114",
                 "401873125",
-                "401873104",
-                "401873114"
+                "401873104"
               ]
             },
             {
@@ -1243,9 +1185,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 100,
               "event_ids_sin": [
+                "401873114",
                 "401873125",
-                "401873104",
-                "401873114"
+                "401873104"
               ]
             },
             {
@@ -1258,10 +1200,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 75,
               "event_ids_sin": [
+                "401873114",
                 "401873125",
-                "401873080",
                 "401873104",
-                "401873114"
+                "401873080"
               ]
             },
             {
@@ -1278,22 +1220,6 @@
               ]
             },
             {
-              "companero_id": "2971027",
-              "companero_nombre": "Jonathan Jones",
-              "out_hoy": false,
-              "juegos_sin": 4,
-              "promedio_sin": 0.5,
-              "diferencial": -0.2,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 50,
-              "event_ids_sin": [
-                "401873080",
-                "401873104",
-                "401873114",
-                "401873044"
-              ]
-            },
-            {
               "companero_id": "4334215",
               "companero_nombre": "Jordan Mailata",
               "out_hoy": false,
@@ -1303,11 +1229,11 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 60,
               "event_ids_sin": [
-                "401873125",
                 "401873114",
                 "401873080",
                 "401873104",
-                "401873044"
+                "401873044",
+                "401873125"
               ]
             }
           ]
@@ -1389,200 +1315,6 @@
       ]
     },
     {
-      "id": "4431545",
-      "nombre": "Will Shipley",
-      "equipo": "PHI",
-      "rival": "HOU",
-      "deporte": "nfl",
-      "posicion": "",
-      "min_temporada": 0.0,
-      "min_l20": 0.0,
-      "min_l10": 0.0,
-      "min_l5": 0.0,
-      "bajas_equipo_hoy": [
-        "riq woolen",
-        "darius cooper"
-      ],
-      "mercados": {
-        "yardas_tierra": {
-          "etiqueta": "Yardas Tierra",
-          "linea": 20.5,
-          "proyeccion": 20.6,
-          "over_pct": 51.0,
-          "under_pct": 49.0,
-          "es_linea_real": false,
-          "fuente_cuota": "Línea ref. modelo (cuota no verificada)",
-          "momio_over_dec": null,
-          "momio_under_dec": null,
-          "momio_over_txt": "No verificada",
-          "momio_under_txt": "No verificada",
-          "prom_temporada": 20.6,
-          "prom_l20": 20.6,
-          "prom_l10": 20.6,
-          "prom_l5": 20.6,
-          "hit_rate_l10": 40,
-          "sin_companeros": [
-            {
-              "companero_id": "4432777",
-              "companero_nombre": "Jeremiah Trotter Jr.",
-              "out_hoy": false,
-              "juegos_sin": 1,
-              "promedio_sin": 0.0,
-              "diferencial": -20.6,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 0,
-              "event_ids_sin": [
-                "401873114"
-              ]
-            },
-            {
-              "companero_id": "2971027",
-              "companero_nombre": "Jonathan Jones",
-              "out_hoy": false,
-              "juegos_sin": 3,
-              "promedio_sin": 25.7,
-              "diferencial": 5.1,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 67,
-              "event_ids_sin": [
-                "401873080",
-                "401873104",
-                "401873114"
-              ]
-            },
-            {
-              "companero_id": "3121023",
-              "companero_nombre": "Dallas Goedert",
-              "out_hoy": false,
-              "juegos_sin": 3,
-              "promedio_sin": 16.0,
-              "diferencial": -4.6,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 33,
-              "event_ids_sin": [
-                "401873125",
-                "401873104",
-                "401873114"
-              ]
-            },
-            {
-              "companero_id": "4428992",
-              "companero_nombre": "Kelee Ringo",
-              "out_hoy": false,
-              "juegos_sin": 3,
-              "promedio_sin": 16.0,
-              "diferencial": -4.6,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 33,
-              "event_ids_sin": [
-                "401873125",
-                "401873104",
-                "401873114"
-              ]
-            },
-            {
-              "companero_id": "3139368",
-              "companero_nombre": "Marcus Epps",
-              "out_hoy": false,
-              "juegos_sin": 2,
-              "promedio_sin": 24.0,
-              "diferencial": 3.4,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 50,
-              "event_ids_sin": [
-                "401873125",
-                "401873104"
-              ]
-            },
-            {
-              "companero_id": "4685279",
-              "companero_nombre": "Jaydon Blue",
-              "out_hoy": false,
-              "juegos_sin": 4,
-              "promedio_sin": 23.5,
-              "diferencial": 2.9,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 50,
-              "event_ids_sin": [
-                "401873125",
-                "401873080",
-                "401873104",
-                "401873114"
-              ]
-            },
-            {
-              "companero_id": "4334215",
-              "companero_nombre": "Jordan Mailata",
-              "out_hoy": false,
-              "juegos_sin": 4,
-              "promedio_sin": 23.5,
-              "diferencial": 2.9,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 50,
-              "event_ids_sin": [
-                "401873125",
-                "401873080",
-                "401873104",
-                "401873114"
-              ]
-            }
-          ]
-        }
-      },
-      "historial": [
-        {
-          "event_id": "401873125",
-          "fecha": "2026-12-19",
-          "rival": "SEA",
-          "local": true,
-          "min": 0.0,
-          "stats": {
-            "yardas_tierra": 17.0
-          }
-        },
-        {
-          "event_id": "401873114",
-          "fecha": "2026-12-13",
-          "rival": "IND",
-          "local": true,
-          "min": 0.0,
-          "stats": {
-            "yardas_tierra": 0.0
-          }
-        },
-        {
-          "event_id": "401873104",
-          "fecha": "2026-12-06",
-          "rival": "ARI",
-          "local": false,
-          "min": 0.0,
-          "stats": {
-            "yardas_tierra": 31.0
-          }
-        },
-        {
-          "event_id": "401873080",
-          "fecha": "2026-11-26",
-          "rival": "DAL",
-          "local": false,
-          "min": 0.0,
-          "stats": {
-            "yardas_tierra": 46.0
-          }
-        },
-        {
-          "event_id": "401873076",
-          "fecha": "2026-11-22",
-          "rival": "PIT",
-          "local": true,
-          "min": 0.0,
-          "stats": {
-            "yardas_tierra": 9.0
-          }
-        }
-      ]
-    },
-    {
       "id": "4241478",
       "nombre": "DeVonta Smith",
       "equipo": "PHI",
@@ -1594,7 +1326,10 @@
       "min_l10": 0.0,
       "min_l5": 0.0,
       "bajas_equipo_hoy": [
+        "jonathan jones",
         "riq woolen",
+        "will shipley",
+        "grant calcaterra",
         "darius cooper"
       ],
       "mercados": {
@@ -1639,9 +1374,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 33,
               "event_ids_sin": [
+                "401873114",
                 "401873125",
-                "401873104",
-                "401873114"
+                "401873104"
               ]
             },
             {
@@ -1654,9 +1389,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 33,
               "event_ids_sin": [
+                "401873114",
                 "401873125",
-                "401873104",
-                "401873114"
+                "401873104"
               ]
             },
             {
@@ -1669,10 +1404,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
+                "401873114",
                 "401873125",
-                "401873080",
                 "401873104",
-                "401873114"
+                "401873080"
               ]
             },
             {
@@ -1685,25 +1420,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
+                "401873114",
                 "401873125",
-                "401873080",
                 "401873104",
-                "401873114"
-              ]
-            },
-            {
-              "companero_id": "2971027",
-              "companero_nombre": "Jonathan Jones",
-              "out_hoy": false,
-              "juegos_sin": 3,
-              "promedio_sin": 86.7,
-              "diferencial": 6.7,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 33,
-              "event_ids_sin": [
-                "401873080",
-                "401873104",
-                "401873114"
+                "401873080"
               ]
             },
             {
@@ -1716,8 +1436,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873125",
-                "401873104"
+                "401873104",
+                "401873125"
               ]
             }
           ]
@@ -1763,9 +1483,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 0,
               "event_ids_sin": [
+                "401873114",
                 "401873125",
-                "401873104",
-                "401873114"
+                "401873104"
               ]
             },
             {
@@ -1778,9 +1498,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 0,
               "event_ids_sin": [
+                "401873114",
                 "401873125",
-                "401873104",
-                "401873114"
+                "401873104"
               ]
             },
             {
@@ -1793,23 +1513,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 0,
               "event_ids_sin": [
-                "401873125",
-                "401873104"
-              ]
-            },
-            {
-              "companero_id": "2971027",
-              "companero_nombre": "Jonathan Jones",
-              "out_hoy": false,
-              "juegos_sin": 3,
-              "promedio_sin": 5.0,
-              "diferencial": 0.2,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 33,
-              "event_ids_sin": [
-                "401873080",
                 "401873104",
-                "401873114"
+                "401873125"
               ]
             },
             {
@@ -1822,10 +1527,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 25,
               "event_ids_sin": [
+                "401873114",
                 "401873125",
-                "401873080",
                 "401873104",
-                "401873114"
+                "401873080"
               ]
             },
             {
@@ -1838,10 +1543,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 25,
               "event_ids_sin": [
+                "401873114",
                 "401873125",
-                "401873080",
                 "401873104",
-                "401873114"
+                "401873080"
               ]
             }
           ]
@@ -1917,7 +1622,10 @@
       "min_l10": 0.0,
       "min_l5": 0.0,
       "bajas_equipo_hoy": [
+        "jonathan jones",
         "riq woolen",
+        "will shipley",
+        "grant calcaterra",
         "darius cooper"
       ],
       "mercados": {
@@ -1953,19 +1661,6 @@
               ]
             },
             {
-              "companero_id": "4431545",
-              "companero_nombre": "Will Shipley",
-              "out_hoy": false,
-              "juegos_sin": 1,
-              "promedio_sin": 50.0,
-              "diferencial": 17.7,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 100,
-              "event_ids_sin": [
-                "401873044"
-              ]
-            },
-            {
               "companero_id": "4241478",
               "companero_nombre": "DeVonta Smith",
               "out_hoy": false,
@@ -1992,6 +1687,19 @@
               ]
             },
             {
+              "companero_id": "4567123",
+              "companero_nombre": "Byron Young",
+              "out_hoy": false,
+              "juegos_sin": 1,
+              "promedio_sin": 50.0,
+              "diferencial": 17.7,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 100,
+              "event_ids_sin": [
+                "401873044"
+              ]
+            },
+            {
               "companero_id": "4334215",
               "companero_nombre": "Jordan Mailata",
               "out_hoy": false,
@@ -2001,22 +1709,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873080",
-                "401873044"
-              ]
-            },
-            {
-              "companero_id": "2971027",
-              "companero_nombre": "Jonathan Jones",
-              "out_hoy": false,
-              "juegos_sin": 2,
-              "promedio_sin": 29.5,
-              "diferencial": -2.8,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 50,
-              "event_ids_sin": [
-                "401873080",
-                "401873044"
+                "401873044",
+                "401873080"
               ]
             }
           ]
@@ -2040,19 +1734,6 @@
           "hit_rate_l10": 33,
           "sin_companeros": [
             {
-              "companero_id": "4431545",
-              "companero_nombre": "Will Shipley",
-              "out_hoy": false,
-              "juegos_sin": 1,
-              "promedio_sin": 5.0,
-              "diferencial": 2.7,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 100,
-              "event_ids_sin": [
-                "401873044"
-              ]
-            },
-            {
               "companero_id": "4241478",
               "companero_nombre": "DeVonta Smith",
               "out_hoy": false,
@@ -2068,6 +1749,19 @@
             {
               "companero_id": "4685287",
               "companero_nombre": "Jihaad Campbell",
+              "out_hoy": false,
+              "juegos_sin": 1,
+              "promedio_sin": 5.0,
+              "diferencial": 2.7,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 100,
+              "event_ids_sin": [
+                "401873044"
+              ]
+            },
+            {
+              "companero_id": "4567123",
+              "companero_nombre": "Byron Young",
               "out_hoy": false,
               "juegos_sin": 1,
               "promedio_sin": 5.0,
@@ -2101,22 +1795,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873080",
-                "401873044"
-              ]
-            },
-            {
-              "companero_id": "2971027",
-              "companero_nombre": "Jonathan Jones",
-              "out_hoy": false,
-              "juegos_sin": 2,
-              "promedio_sin": 3.0,
-              "diferencial": 0.7,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 50,
-              "event_ids_sin": [
-                "401873080",
-                "401873044"
+                "401873044",
+                "401873080"
               ]
             }
           ]
@@ -2170,7 +1850,10 @@
       "min_l10": 0.0,
       "min_l5": 0.0,
       "bajas_equipo_hoy": [
+        "jonathan jones",
         "riq woolen",
+        "will shipley",
+        "grant calcaterra",
         "darius cooper"
       ],
       "mercados": {
@@ -2192,19 +1875,6 @@
           "prom_l5": 37.2,
           "hit_rate_l10": 67,
           "sin_companeros": [
-            {
-              "companero_id": "4431545",
-              "companero_nombre": "Will Shipley",
-              "out_hoy": false,
-              "juegos_sin": 1,
-              "promedio_sin": 61.0,
-              "diferencial": 19.8,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 100,
-              "event_ids_sin": [
-                "401873044"
-              ]
-            },
             {
               "companero_id": "4241478",
               "companero_nombre": "DeVonta Smith",
@@ -2232,6 +1902,19 @@
               ]
             },
             {
+              "companero_id": "4567123",
+              "companero_nombre": "Byron Young",
+              "out_hoy": false,
+              "juegos_sin": 1,
+              "promedio_sin": 61.0,
+              "diferencial": 19.8,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 100,
+              "event_ids_sin": [
+                "401873044"
+              ]
+            },
+            {
               "companero_id": "4334215",
               "companero_nombre": "Jordan Mailata",
               "out_hoy": false,
@@ -2241,11 +1924,11 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 80,
               "event_ids_sin": [
-                "401873125",
                 "401873114",
                 "401873080",
                 "401873104",
-                "401873044"
+                "401873044",
+                "401873125"
               ]
             },
             {
@@ -2271,26 +1954,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 75,
               "event_ids_sin": [
-                "401873125",
-                "401873080",
-                "401873104",
-                "401873114"
-              ]
-            },
-            {
-              "companero_id": "2971027",
-              "companero_nombre": "Jonathan Jones",
-              "out_hoy": false,
-              "juegos_sin": 4,
-              "promedio_sin": 45.0,
-              "diferencial": 3.8,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 75,
-              "event_ids_sin": [
-                "401873080",
-                "401873104",
                 "401873114",
-                "401873044"
+                "401873125",
+                "401873104",
+                "401873080"
               ]
             },
             {
@@ -2303,9 +1970,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 67,
               "event_ids_sin": [
+                "401873114",
                 "401873125",
-                "401873104",
-                "401873114"
+                "401873104"
               ]
             },
             {
@@ -2318,9 +1985,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 67,
               "event_ids_sin": [
+                "401873114",
                 "401873125",
-                "401873104",
-                "401873114"
+                "401873104"
               ]
             },
             {
@@ -2333,8 +2000,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873125",
-                "401873104"
+                "401873104",
+                "401873125"
               ]
             }
           ]
@@ -2358,19 +2025,6 @@
           "hit_rate_l10": 50,
           "sin_companeros": [
             {
-              "companero_id": "4431545",
-              "companero_nombre": "Will Shipley",
-              "out_hoy": false,
-              "juegos_sin": 1,
-              "promedio_sin": 6.0,
-              "diferencial": 3.0,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 100,
-              "event_ids_sin": [
-                "401873044"
-              ]
-            },
-            {
               "companero_id": "4241478",
               "companero_nombre": "DeVonta Smith",
               "out_hoy": false,
@@ -2386,6 +2040,19 @@
             {
               "companero_id": "4685287",
               "companero_nombre": "Jihaad Campbell",
+              "out_hoy": false,
+              "juegos_sin": 1,
+              "promedio_sin": 6.0,
+              "diferencial": 3.0,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 100,
+              "event_ids_sin": [
+                "401873044"
+              ]
+            },
+            {
+              "companero_id": "4567123",
+              "companero_nombre": "Byron Young",
               "out_hoy": false,
               "juegos_sin": 1,
               "promedio_sin": 6.0,
@@ -2419,9 +2086,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 67,
               "event_ids_sin": [
+                "401873114",
                 "401873125",
-                "401873104",
-                "401873114"
+                "401873104"
               ]
             },
             {
@@ -2434,9 +2101,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 67,
               "event_ids_sin": [
+                "401873114",
                 "401873125",
-                "401873104",
-                "401873114"
+                "401873104"
               ]
             },
             {
@@ -2449,8 +2116,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873125",
-                "401873104"
+                "401873104",
+                "401873125"
               ]
             },
             {
@@ -2463,11 +2130,11 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 60,
               "event_ids_sin": [
-                "401873125",
                 "401873114",
                 "401873080",
                 "401873104",
-                "401873044"
+                "401873044",
+                "401873125"
               ]
             },
             {
@@ -2480,26 +2147,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873125",
-                "401873080",
-                "401873104",
-                "401873114"
-              ]
-            },
-            {
-              "companero_id": "2971027",
-              "companero_nombre": "Jonathan Jones",
-              "out_hoy": false,
-              "juegos_sin": 4,
-              "promedio_sin": 3.2,
-              "diferencial": 0.2,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 50,
-              "event_ids_sin": [
-                "401873080",
-                "401873104",
                 "401873114",
-                "401873044"
+                "401873125",
+                "401873104",
+                "401873080"
               ]
             }
           ]
@@ -2586,7 +2237,10 @@
       "min_l10": 0.0,
       "min_l5": 0.0,
       "bajas_equipo_hoy": [
+        "jonathan jones",
         "riq woolen",
+        "will shipley",
+        "grant calcaterra",
         "darius cooper"
       ],
       "mercados": {
@@ -2635,10 +2289,11 @@
       "min_l10": 0.0,
       "min_l5": 0.0,
       "bajas_equipo_hoy": [
+        "tank dell",
+        "wyatt teller",
+        "jaden crumedy",
         "ed ingram",
-        "tommy togiai",
-        "henry to'oto'o",
-        "marlin klein"
+        "tommy togiai"
       ],
       "mercados": {
         "yardas_pase": {
@@ -2682,8 +2337,22 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 0,
               "event_ids_sin": [
-                "401873066",
-                "401873056"
+                "401873056",
+                "401873066"
+              ]
+            },
+            {
+              "companero_id": "4695705",
+              "companero_nombre": "Marlin Klein",
+              "out_hoy": false,
+              "juegos_sin": 2,
+              "promedio_sin": 223.0,
+              "diferencial": -23.3,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 0,
+              "event_ids_sin": [
+                "401873056",
+                "401873132"
               ]
             },
             {
@@ -2697,8 +2366,8 @@
               "hit_rate_sin": 33,
               "event_ids_sin": [
                 "401873056",
-                "401873132",
-                "401873113"
+                "401873113",
+                "401873132"
               ]
             },
             {
@@ -2712,27 +2381,10 @@
               "hit_rate_sin": 40,
               "event_ids_sin": [
                 "401873066",
+                "401873132",
                 "401873085",
-                "401873113",
                 "401873056",
-                "401873132"
-              ]
-            },
-            {
-              "companero_id": "4241394",
-              "companero_nombre": "Kenneth Murray Jr.",
-              "out_hoy": false,
-              "juegos_sin": 5,
-              "promedio_sin": 248.0,
-              "diferencial": 1.7,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 40,
-              "event_ids_sin": [
-                "401873066",
-                "401873085",
-                "401873113",
-                "401873056",
-                "401873132"
+                "401873113"
               ]
             }
           ]
@@ -2778,8 +2430,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 100,
               "event_ids_sin": [
-                "401873066",
-                "401873056"
+                "401873056",
+                "401873066"
               ]
             },
             {
@@ -2793,27 +2445,10 @@
               "hit_rate_sin": 60,
               "event_ids_sin": [
                 "401873066",
+                "401873132",
                 "401873085",
-                "401873113",
                 "401873056",
-                "401873132"
-              ]
-            },
-            {
-              "companero_id": "4241394",
-              "companero_nombre": "Kenneth Murray Jr.",
-              "out_hoy": false,
-              "juegos_sin": 5,
-              "promedio_sin": 20.0,
-              "diferencial": 2.8,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 60,
-              "event_ids_sin": [
-                "401873066",
-                "401873085",
-                "401873113",
-                "401873056",
-                "401873132"
+                "401873113"
               ]
             },
             {
@@ -2827,8 +2462,22 @@
               "hit_rate_sin": 33,
               "event_ids_sin": [
                 "401873056",
-                "401873132",
-                "401873113"
+                "401873113",
+                "401873132"
+              ]
+            },
+            {
+              "companero_id": "4695705",
+              "companero_nombre": "Marlin Klein",
+              "out_hoy": false,
+              "juegos_sin": 2,
+              "promedio_sin": 17.5,
+              "diferencial": 0.3,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 50,
+              "event_ids_sin": [
+                "401873056",
+                "401873132"
               ]
             }
           ]
@@ -2915,10 +2564,11 @@
       "min_l10": 0.0,
       "min_l5": 0.0,
       "bajas_equipo_hoy": [
+        "tank dell",
+        "wyatt teller",
+        "jaden crumedy",
         "ed ingram",
-        "tommy togiai",
-        "henry to'oto'o",
-        "marlin klein"
+        "tommy togiai"
       ],
       "mercados": {
         "yardas_tierra": {
@@ -2964,24 +2614,22 @@
               "event_ids_sin": [
                 "401873085",
                 "401873056",
-                "401873132",
-                "401873113"
+                "401873113",
+                "401873132"
               ]
             },
             {
-              "companero_id": "4241394",
-              "companero_nombre": "Kenneth Murray Jr.",
+              "companero_id": "4695705",
+              "companero_nombre": "Marlin Klein",
               "out_hoy": false,
-              "juegos_sin": 4,
-              "promedio_sin": 27.5,
-              "diferencial": -3.5,
+              "juegos_sin": 2,
+              "promedio_sin": 28.5,
+              "diferencial": -2.5,
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873085",
                 "401873056",
-                "401873132",
-                "401873113"
+                "401873132"
               ]
             },
             {
@@ -2995,8 +2643,8 @@
               "hit_rate_sin": 67,
               "event_ids_sin": [
                 "401873056",
-                "401873132",
-                "401873113"
+                "401873113",
+                "401873132"
               ]
             }
           ]
@@ -3020,6 +2668,20 @@
           "hit_rate_l10": 20,
           "sin_companeros": [
             {
+              "companero_id": "4695705",
+              "companero_nombre": "Marlin Klein",
+              "out_hoy": false,
+              "juegos_sin": 2,
+              "promedio_sin": 12.0,
+              "diferencial": -5.6,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 0,
+              "event_ids_sin": [
+                "401873056",
+                "401873132"
+              ]
+            },
+            {
               "companero_id": "4035538",
               "companero_nombre": "David Montgomery",
               "out_hoy": false,
@@ -3030,8 +2692,8 @@
               "hit_rate_sin": 0,
               "event_ids_sin": [
                 "401873056",
-                "401873132",
-                "401873113"
+                "401873113",
+                "401873132"
               ]
             },
             {
@@ -3059,24 +2721,8 @@
               "event_ids_sin": [
                 "401873085",
                 "401873056",
-                "401873132",
-                "401873113"
-              ]
-            },
-            {
-              "companero_id": "4241394",
-              "companero_nombre": "Kenneth Murray Jr.",
-              "out_hoy": false,
-              "juegos_sin": 4,
-              "promedio_sin": 18.5,
-              "diferencial": 0.9,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 25,
-              "event_ids_sin": [
-                "401873085",
-                "401873056",
-                "401873132",
-                "401873113"
+                "401873113",
+                "401873132"
               ]
             }
           ]
@@ -3113,6 +2759,20 @@
               ]
             },
             {
+              "companero_id": "4695705",
+              "companero_nombre": "Marlin Klein",
+              "out_hoy": false,
+              "juegos_sin": 2,
+              "promedio_sin": 2.0,
+              "diferencial": -0.6,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 50,
+              "event_ids_sin": [
+                "401873056",
+                "401873132"
+              ]
+            },
+            {
               "companero_id": "4035538",
               "companero_nombre": "David Montgomery",
               "out_hoy": false,
@@ -3123,8 +2783,8 @@
               "hit_rate_sin": 67,
               "event_ids_sin": [
                 "401873056",
-                "401873132",
-                "401873113"
+                "401873113",
+                "401873132"
               ]
             },
             {
@@ -3139,24 +2799,8 @@
               "event_ids_sin": [
                 "401873085",
                 "401873056",
-                "401873132",
-                "401873113"
-              ]
-            },
-            {
-              "companero_id": "4241394",
-              "companero_nombre": "Kenneth Murray Jr.",
-              "out_hoy": false,
-              "juegos_sin": 4,
-              "promedio_sin": 2.8,
-              "diferencial": 0.2,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 75,
-              "event_ids_sin": [
-                "401873085",
-                "401873056",
-                "401873132",
-                "401873113"
+                "401873113",
+                "401873132"
               ]
             }
           ]
@@ -3237,10 +2881,11 @@
       "min_l10": 0.0,
       "min_l5": 0.0,
       "bajas_equipo_hoy": [
+        "tank dell",
+        "wyatt teller",
+        "jaden crumedy",
         "ed ingram",
-        "tommy togiai",
-        "henry to'oto'o",
-        "marlin klein"
+        "tommy togiai"
       ],
       "mercados": {
         "yardas_tierra": {
@@ -3300,20 +2945,6 @@
                 "401873085",
                 "401873066"
               ]
-            },
-            {
-              "companero_id": "4241394",
-              "companero_nombre": "Kenneth Murray Jr.",
-              "out_hoy": false,
-              "juegos_sin": 2,
-              "promedio_sin": 71.0,
-              "diferencial": 20.3,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 50,
-              "event_ids_sin": [
-                "401873085",
-                "401873066"
-              ]
             }
           ]
         },
@@ -3338,20 +2969,6 @@
             {
               "companero_id": "4575558",
               "companero_nombre": "Josh Kelly",
-              "out_hoy": false,
-              "juegos_sin": 2,
-              "promedio_sin": 15.5,
-              "diferencial": -4.5,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 0,
-              "event_ids_sin": [
-                "401873085",
-                "401873066"
-              ]
-            },
-            {
-              "companero_id": "4241394",
-              "companero_nombre": "Kenneth Murray Jr.",
               "out_hoy": false,
               "juegos_sin": 2,
               "promedio_sin": 15.5,
@@ -3412,20 +3029,6 @@
             {
               "companero_id": "4575558",
               "companero_nombre": "Josh Kelly",
-              "out_hoy": false,
-              "juegos_sin": 2,
-              "promedio_sin": 2.5,
-              "diferencial": -0.5,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 0,
-              "event_ids_sin": [
-                "401873085",
-                "401873066"
-              ]
-            },
-            {
-              "companero_id": "4241394",
-              "companero_nombre": "Kenneth Murray Jr.",
               "out_hoy": false,
               "juegos_sin": 2,
               "promedio_sin": 2.5,
@@ -3517,10 +3120,11 @@
       "min_l10": 0.0,
       "min_l5": 0.0,
       "bajas_equipo_hoy": [
+        "tank dell",
+        "wyatt teller",
+        "jaden crumedy",
         "ed ingram",
-        "tommy togiai",
-        "henry to'oto'o",
-        "marlin klein"
+        "tommy togiai"
       ],
       "mercados": {
         "yardas_rec": {
@@ -3565,27 +3169,10 @@
               "hit_rate_sin": 40,
               "event_ids_sin": [
                 "401873066",
+                "401873132",
                 "401873085",
-                "401873113",
                 "401873056",
-                "401873132"
-              ]
-            },
-            {
-              "companero_id": "4241394",
-              "companero_nombre": "Kenneth Murray Jr.",
-              "out_hoy": false,
-              "juegos_sin": 5,
-              "promedio_sin": 30.6,
-              "diferencial": -8.7,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 40,
-              "event_ids_sin": [
-                "401873066",
-                "401873085",
-                "401873113",
-                "401873056",
-                "401873132"
+                "401873113"
               ]
             },
             {
@@ -3598,8 +3185,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873066",
-                "401873056"
+                "401873056",
+                "401873066"
               ]
             },
             {
@@ -3613,8 +3200,22 @@
               "hit_rate_sin": 67,
               "event_ids_sin": [
                 "401873056",
-                "401873132",
-                "401873113"
+                "401873113",
+                "401873132"
+              ]
+            },
+            {
+              "companero_id": "4695705",
+              "companero_nombre": "Marlin Klein",
+              "out_hoy": false,
+              "juegos_sin": 2,
+              "promedio_sin": 41.0,
+              "diferencial": 1.7,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 50,
+              "event_ids_sin": [
+                "401873056",
+                "401873132"
               ]
             }
           ]
@@ -3661,8 +3262,8 @@
               "hit_rate_sin": 100,
               "event_ids_sin": [
                 "401873056",
-                "401873132",
-                "401873113"
+                "401873113",
+                "401873132"
               ]
             },
             {
@@ -3675,8 +3276,22 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873066",
-                "401873056"
+                "401873056",
+                "401873066"
+              ]
+            },
+            {
+              "companero_id": "4695705",
+              "companero_nombre": "Marlin Klein",
+              "out_hoy": false,
+              "juegos_sin": 2,
+              "promedio_sin": 4.0,
+              "diferencial": 0.5,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 100,
+              "event_ids_sin": [
+                "401873056",
+                "401873132"
               ]
             },
             {
@@ -3690,27 +3305,10 @@
               "hit_rate_sin": 60,
               "event_ids_sin": [
                 "401873066",
+                "401873132",
                 "401873085",
-                "401873113",
                 "401873056",
-                "401873132"
-              ]
-            },
-            {
-              "companero_id": "4241394",
-              "companero_nombre": "Kenneth Murray Jr.",
-              "out_hoy": false,
-              "juegos_sin": 5,
-              "promedio_sin": 3.4,
-              "diferencial": -0.1,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 60,
-              "event_ids_sin": [
-                "401873066",
-                "401873085",
-                "401873113",
-                "401873056",
-                "401873132"
+                "401873113"
               ]
             }
           ]
@@ -3797,10 +3395,11 @@
       "min_l10": 0.0,
       "min_l5": 0.0,
       "bajas_equipo_hoy": [
+        "tank dell",
+        "wyatt teller",
+        "jaden crumedy",
         "ed ingram",
-        "tommy togiai",
-        "henry to'oto'o",
-        "marlin klein"
+        "tommy togiai"
       ],
       "mercados": {
         "yardas_rec": {
@@ -3822,6 +3421,19 @@
           "hit_rate_l10": 50,
           "sin_companeros": [
             {
+              "companero_id": "4695705",
+              "companero_nombre": "Marlin Klein",
+              "out_hoy": false,
+              "juegos_sin": 1,
+              "promedio_sin": 58.0,
+              "diferencial": 6.2,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 100,
+              "event_ids_sin": [
+                "401873132"
+              ]
+            },
+            {
               "companero_id": "4035538",
               "companero_nombre": "David Montgomery",
               "out_hoy": false,
@@ -3831,8 +3443,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873132",
-                "401873113"
+                "401873113",
+                "401873132"
               ]
             },
             {
@@ -3846,23 +3458,8 @@
               "hit_rate_sin": 67,
               "event_ids_sin": [
                 "401873085",
-                "401873132",
-                "401873113"
-              ]
-            },
-            {
-              "companero_id": "4241394",
-              "companero_nombre": "Kenneth Murray Jr.",
-              "out_hoy": false,
-              "juegos_sin": 3,
-              "promedio_sin": 53.0,
-              "diferencial": 1.2,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 67,
-              "event_ids_sin": [
-                "401873085",
-                "401873132",
-                "401873113"
+                "401873113",
+                "401873132"
               ]
             }
           ]
@@ -3895,8 +3492,21 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873132",
-                "401873113"
+                "401873113",
+                "401873132"
+              ]
+            },
+            {
+              "companero_id": "4695705",
+              "companero_nombre": "Marlin Klein",
+              "out_hoy": false,
+              "juegos_sin": 1,
+              "promedio_sin": 4.0,
+              "diferencial": -0.2,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 0,
+              "event_ids_sin": [
+                "401873132"
               ]
             },
             {
@@ -3910,23 +3520,8 @@
               "hit_rate_sin": 33,
               "event_ids_sin": [
                 "401873085",
-                "401873132",
-                "401873113"
-              ]
-            },
-            {
-              "companero_id": "4241394",
-              "companero_nombre": "Kenneth Murray Jr.",
-              "out_hoy": false,
-              "juegos_sin": 3,
-              "promedio_sin": 4.3,
-              "diferencial": 0.1,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 33,
-              "event_ids_sin": [
-                "401873085",
-                "401873132",
-                "401873113"
+                "401873113",
+                "401873132"
               ]
             }
           ]
@@ -3980,286 +3575,6 @@
       ]
     },
     {
-      "id": "4366031",
-      "nombre": "Tank Dell",
-      "equipo": "HOU",
-      "rival": "PHI",
-      "deporte": "nfl",
-      "posicion": "",
-      "min_temporada": 0.0,
-      "min_l20": 0.0,
-      "min_l10": 0.0,
-      "min_l5": 0.0,
-      "bajas_equipo_hoy": [
-        "ed ingram",
-        "tommy togiai",
-        "henry to'oto'o",
-        "marlin klein"
-      ],
-      "mercados": {
-        "yardas_rec": {
-          "etiqueta": "Yardas Recepción",
-          "linea": 39.5,
-          "proyeccion": 39.7,
-          "over_pct": 50.4,
-          "under_pct": 49.6,
-          "es_linea_real": false,
-          "fuente_cuota": "Línea ref. modelo (cuota no verificada)",
-          "momio_over_dec": null,
-          "momio_under_dec": null,
-          "momio_over_txt": "No verificada",
-          "momio_under_txt": "No verificada",
-          "prom_temporada": 39.2,
-          "prom_l20": 39.2,
-          "prom_l10": 39.2,
-          "prom_l5": 42.8,
-          "hit_rate_l10": 33,
-          "sin_companeros": [
-            {
-              "companero_id": "4432708",
-              "companero_nombre": "Marvin Harrison Jr.",
-              "out_hoy": false,
-              "juegos_sin": 2,
-              "promedio_sin": 24.0,
-              "diferencial": -15.2,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 0,
-              "event_ids_sin": [
-                "401873066",
-                "401873056"
-              ]
-            },
-            {
-              "companero_id": "4429059",
-              "companero_nombre": "Woody Marks",
-              "out_hoy": false,
-              "juegos_sin": 1,
-              "promedio_sin": 27.0,
-              "diferencial": -12.2,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 0,
-              "event_ids_sin": [
-                "401873066"
-              ]
-            },
-            {
-              "companero_id": "4575558",
-              "companero_nombre": "Josh Kelly",
-              "out_hoy": false,
-              "juegos_sin": 5,
-              "promedio_sin": 42.0,
-              "diferencial": 2.8,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 40,
-              "event_ids_sin": [
-                "401873066",
-                "401873085",
-                "401873113",
-                "401873056",
-                "401873132"
-              ]
-            },
-            {
-              "companero_id": "4241394",
-              "companero_nombre": "Kenneth Murray Jr.",
-              "out_hoy": false,
-              "juegos_sin": 5,
-              "promedio_sin": 42.0,
-              "diferencial": 2.8,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 40,
-              "event_ids_sin": [
-                "401873066",
-                "401873085",
-                "401873113",
-                "401873056",
-                "401873132"
-              ]
-            },
-            {
-              "companero_id": "4035538",
-              "companero_nombre": "David Montgomery",
-              "out_hoy": false,
-              "juegos_sin": 3,
-              "promedio_sin": 39.7,
-              "diferencial": 0.5,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 33,
-              "event_ids_sin": [
-                "401873056",
-                "401873132",
-                "401873113"
-              ]
-            }
-          ]
-        },
-        "recepciones": {
-          "etiqueta": "Recepciones",
-          "linea": 3.5,
-          "proyeccion": 3.7,
-          "over_pct": 58.2,
-          "under_pct": 41.8,
-          "es_linea_real": false,
-          "fuente_cuota": "Línea ref. modelo (cuota no verificada)",
-          "momio_over_dec": null,
-          "momio_under_dec": null,
-          "momio_over_txt": "No verificada",
-          "momio_under_txt": "No verificada",
-          "prom_temporada": 3.7,
-          "prom_l20": 3.7,
-          "prom_l10": 3.7,
-          "prom_l5": 3.8,
-          "hit_rate_l10": 50,
-          "sin_companeros": [
-            {
-              "companero_id": "4429059",
-              "companero_nombre": "Woody Marks",
-              "out_hoy": false,
-              "juegos_sin": 1,
-              "promedio_sin": 3.0,
-              "diferencial": -0.7,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 0,
-              "event_ids_sin": [
-                "401873066"
-              ]
-            },
-            {
-              "companero_id": "4432708",
-              "companero_nombre": "Marvin Harrison Jr.",
-              "out_hoy": false,
-              "juegos_sin": 2,
-              "promedio_sin": 3.0,
-              "diferencial": -0.7,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 0,
-              "event_ids_sin": [
-                "401873066",
-                "401873056"
-              ]
-            },
-            {
-              "companero_id": "4575558",
-              "companero_nombre": "Josh Kelly",
-              "out_hoy": false,
-              "juegos_sin": 5,
-              "promedio_sin": 3.6,
-              "diferencial": -0.1,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 40,
-              "event_ids_sin": [
-                "401873066",
-                "401873085",
-                "401873113",
-                "401873056",
-                "401873132"
-              ]
-            },
-            {
-              "companero_id": "4241394",
-              "companero_nombre": "Kenneth Murray Jr.",
-              "out_hoy": false,
-              "juegos_sin": 5,
-              "promedio_sin": 3.6,
-              "diferencial": -0.1,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 40,
-              "event_ids_sin": [
-                "401873066",
-                "401873085",
-                "401873113",
-                "401873056",
-                "401873132"
-              ]
-            },
-            {
-              "companero_id": "4035538",
-              "companero_nombre": "David Montgomery",
-              "out_hoy": false,
-              "juegos_sin": 3,
-              "promedio_sin": 3.7,
-              "diferencial": 0.0,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 33,
-              "event_ids_sin": [
-                "401873056",
-                "401873132",
-                "401873113"
-              ]
-            }
-          ]
-        }
-      },
-      "historial": [
-        {
-          "event_id": "401873132",
-          "fecha": "2026-12-20",
-          "rival": "JAX",
-          "local": true,
-          "min": 0.0,
-          "stats": {
-            "yardas_rec": 68.0,
-            "recepciones": 5.0
-          }
-        },
-        {
-          "event_id": "401873113",
-          "fecha": "2026-12-13",
-          "rival": "WSH",
-          "local": false,
-          "min": 0.0,
-          "stats": {
-            "yardas_rec": 30.0,
-            "recepciones": 3.0
-          }
-        },
-        {
-          "event_id": "401873107",
-          "fecha": "2026-12-07",
-          "rival": "PIT",
-          "local": false,
-          "min": 0.0,
-          "stats": {
-            "yardas_rec": 25.0,
-            "recepciones": 4.0
-          }
-        },
-        {
-          "event_id": "401873085",
-          "fecha": "2026-11-29",
-          "rival": "BAL",
-          "local": true,
-          "min": 0.0,
-          "stats": {
-            "yardas_rec": 64.0,
-            "recepciones": 4.0
-          }
-        },
-        {
-          "event_id": "401873066",
-          "fecha": "2026-11-20",
-          "rival": "IND",
-          "local": true,
-          "min": 0.0,
-          "stats": {
-            "yardas_rec": 27.0,
-            "recepciones": 3.0
-          }
-        },
-        {
-          "event_id": "401873056",
-          "fecha": "2026-11-15",
-          "rival": "CLE",
-          "local": false,
-          "min": 0.0,
-          "stats": {
-            "yardas_rec": 21.0,
-            "recepciones": 3.0
-          }
-        }
-      ]
-    },
-    {
       "id": "4258173",
       "nombre": "Nico Collins",
       "equipo": "HOU",
@@ -4271,10 +3586,11 @@
       "min_l10": 0.0,
       "min_l5": 0.0,
       "bajas_equipo_hoy": [
+        "tank dell",
+        "wyatt teller",
+        "jaden crumedy",
         "ed ingram",
-        "tommy togiai",
-        "henry to'oto'o",
-        "marlin klein"
+        "tommy togiai"
       ],
       "mercados": {
         "yardas_rec": {
@@ -4305,8 +3621,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873066",
-                "401873056"
+                "401873056",
+                "401873066"
               ]
             },
             {
@@ -4320,27 +3636,10 @@
               "hit_rate_sin": 60,
               "event_ids_sin": [
                 "401873066",
+                "401873132",
                 "401873085",
-                "401873113",
                 "401873056",
-                "401873132"
-              ]
-            },
-            {
-              "companero_id": "4241394",
-              "companero_nombre": "Kenneth Murray Jr.",
-              "out_hoy": false,
-              "juegos_sin": 5,
-              "promedio_sin": 74.8,
-              "diferencial": 10.0,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 60,
-              "event_ids_sin": [
-                "401873066",
-                "401873085",
-                "401873113",
-                "401873056",
-                "401873132"
+                "401873113"
               ]
             },
             {
@@ -4367,8 +3666,22 @@
               "hit_rate_sin": 67,
               "event_ids_sin": [
                 "401873056",
-                "401873132",
-                "401873113"
+                "401873113",
+                "401873132"
+              ]
+            },
+            {
+              "companero_id": "4695705",
+              "companero_nombre": "Marlin Klein",
+              "out_hoy": false,
+              "juegos_sin": 2,
+              "promedio_sin": 65.5,
+              "diferencial": 0.7,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 50,
+              "event_ids_sin": [
+                "401873056",
+                "401873132"
               ]
             }
           ]
@@ -4415,8 +3728,22 @@
               "hit_rate_sin": 67,
               "event_ids_sin": [
                 "401873056",
-                "401873132",
-                "401873113"
+                "401873113",
+                "401873132"
+              ]
+            },
+            {
+              "companero_id": "4695705",
+              "companero_nombre": "Marlin Klein",
+              "out_hoy": false,
+              "juegos_sin": 2,
+              "promedio_sin": 7.0,
+              "diferencial": 1.5,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 50,
+              "event_ids_sin": [
+                "401873056",
+                "401873132"
               ]
             },
             {
@@ -4429,8 +3756,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873066",
-                "401873056"
+                "401873056",
+                "401873066"
               ]
             },
             {
@@ -4444,27 +3771,10 @@
               "hit_rate_sin": 60,
               "event_ids_sin": [
                 "401873066",
+                "401873132",
                 "401873085",
-                "401873113",
                 "401873056",
-                "401873132"
-              ]
-            },
-            {
-              "companero_id": "4241394",
-              "companero_nombre": "Kenneth Murray Jr.",
-              "out_hoy": false,
-              "juegos_sin": 5,
-              "promedio_sin": 6.0,
-              "diferencial": 0.5,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 60,
-              "event_ids_sin": [
-                "401873066",
-                "401873085",
-                "401873113",
-                "401873056",
-                "401873132"
+                "401873113"
               ]
             }
           ]
@@ -4540,6 +3850,221 @@
       ]
     },
     {
+      "id": "4695705",
+      "nombre": "Marlin Klein",
+      "equipo": "HOU",
+      "rival": "PHI",
+      "deporte": "nfl",
+      "posicion": "",
+      "min_temporada": 0.0,
+      "min_l20": 0.0,
+      "min_l10": 0.0,
+      "min_l5": 0.0,
+      "bajas_equipo_hoy": [
+        "tank dell",
+        "wyatt teller",
+        "jaden crumedy",
+        "ed ingram",
+        "tommy togiai"
+      ],
+      "mercados": {
+        "yardas_rec": {
+          "etiqueta": "Yardas Recepción",
+          "linea": 17.5,
+          "proyeccion": 17.0,
+          "over_pct": 47.9,
+          "under_pct": 52.1,
+          "es_linea_real": false,
+          "fuente_cuota": "Línea ref. modelo (cuota no verificada)",
+          "momio_over_dec": null,
+          "momio_under_dec": null,
+          "momio_over_txt": "No verificada",
+          "momio_under_txt": "No verificada",
+          "prom_temporada": 17.0,
+          "prom_l20": 17.0,
+          "prom_l10": 17.0,
+          "prom_l5": 17.0,
+          "hit_rate_l10": 50,
+          "sin_companeros": [
+            {
+              "companero_id": "4035538",
+              "companero_nombre": "David Montgomery",
+              "out_hoy": false,
+              "juegos_sin": 1,
+              "promedio_sin": 3.0,
+              "diferencial": -14.0,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 0,
+              "event_ids_sin": [
+                "401873113"
+              ]
+            },
+            {
+              "companero_id": "4429059",
+              "companero_nombre": "Woody Marks",
+              "out_hoy": false,
+              "juegos_sin": 1,
+              "promedio_sin": 24.0,
+              "diferencial": 7.0,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 100,
+              "event_ids_sin": [
+                "401873066"
+              ]
+            },
+            {
+              "companero_id": "4432708",
+              "companero_nombre": "Marvin Harrison Jr.",
+              "out_hoy": false,
+              "juegos_sin": 1,
+              "promedio_sin": 24.0,
+              "diferencial": 7.0,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 100,
+              "event_ids_sin": [
+                "401873066"
+              ]
+            },
+            {
+              "companero_id": "4575558",
+              "companero_nombre": "Josh Kelly",
+              "out_hoy": false,
+              "juegos_sin": 3,
+              "promedio_sin": 18.7,
+              "diferencial": 1.7,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 67,
+              "event_ids_sin": [
+                "401873085",
+                "401873066",
+                "401873113"
+              ]
+            }
+          ]
+        },
+        "recepciones": {
+          "etiqueta": "Recepciones",
+          "linea": 2.5,
+          "proyeccion": 2.2,
+          "over_pct": 40.6,
+          "under_pct": 59.4,
+          "es_linea_real": false,
+          "fuente_cuota": "Línea ref. modelo (cuota no verificada)",
+          "momio_over_dec": null,
+          "momio_under_dec": null,
+          "momio_over_txt": "No verificada",
+          "momio_under_txt": "No verificada",
+          "prom_temporada": 2.2,
+          "prom_l20": 2.2,
+          "prom_l10": 2.2,
+          "prom_l5": 2.2,
+          "hit_rate_l10": 25,
+          "sin_companeros": [
+            {
+              "companero_id": "4429059",
+              "companero_nombre": "Woody Marks",
+              "out_hoy": false,
+              "juegos_sin": 1,
+              "promedio_sin": 4.0,
+              "diferencial": 1.8,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 100,
+              "event_ids_sin": [
+                "401873066"
+              ]
+            },
+            {
+              "companero_id": "4432708",
+              "companero_nombre": "Marvin Harrison Jr.",
+              "out_hoy": false,
+              "juegos_sin": 1,
+              "promedio_sin": 4.0,
+              "diferencial": 1.8,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 100,
+              "event_ids_sin": [
+                "401873066"
+              ]
+            },
+            {
+              "companero_id": "4035538",
+              "companero_nombre": "David Montgomery",
+              "out_hoy": false,
+              "juegos_sin": 1,
+              "promedio_sin": 2.0,
+              "diferencial": -0.2,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 0,
+              "event_ids_sin": [
+                "401873113"
+              ]
+            },
+            {
+              "companero_id": "4575558",
+              "companero_nombre": "Josh Kelly",
+              "out_hoy": false,
+              "juegos_sin": 3,
+              "promedio_sin": 2.3,
+              "diferencial": 0.1,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 33,
+              "event_ids_sin": [
+                "401873085",
+                "401873066",
+                "401873113"
+              ]
+            }
+          ]
+        }
+      },
+      "historial": [
+        {
+          "event_id": "401873113",
+          "fecha": "2026-12-13",
+          "rival": "WSH",
+          "local": false,
+          "min": 0.0,
+          "stats": {
+            "yardas_rec": 3.0,
+            "recepciones": 2.0
+          }
+        },
+        {
+          "event_id": "401873107",
+          "fecha": "2026-12-07",
+          "rival": "PIT",
+          "local": false,
+          "min": 0.0,
+          "stats": {
+            "yardas_rec": 12.0,
+            "recepciones": 2.0
+          }
+        },
+        {
+          "event_id": "401873085",
+          "fecha": "2026-11-29",
+          "rival": "BAL",
+          "local": true,
+          "min": 0.0,
+          "stats": {
+            "yardas_rec": 29.0,
+            "recepciones": 1.0
+          }
+        },
+        {
+          "event_id": "401873066",
+          "fecha": "2026-11-20",
+          "rival": "IND",
+          "local": true,
+          "min": 0.0,
+          "stats": {
+            "yardas_rec": 24.0,
+            "recepciones": 4.0
+          }
+        }
+      ]
+    },
+    {
       "id": "4575558",
       "nombre": "Josh Kelly",
       "equipo": "HOU",
@@ -4551,10 +4076,11 @@
       "min_l10": 0.0,
       "min_l5": 0.0,
       "bajas_equipo_hoy": [
+        "tank dell",
+        "wyatt teller",
+        "jaden crumedy",
         "ed ingram",
-        "tommy togiai",
-        "henry to'oto'o",
-        "marlin klein"
+        "tommy togiai"
       ],
       "mercados": {
         "yardas_rec": {
@@ -4622,10 +4148,11 @@
       "min_l10": 0.0,
       "min_l5": 0.0,
       "bajas_equipo_hoy": [
+        "tank dell",
+        "wyatt teller",
+        "jaden crumedy",
         "ed ingram",
-        "tommy togiai",
-        "henry to'oto'o",
-        "marlin klein"
+        "tommy togiai"
       ],
       "mercados": {
         "yardas_rec": {
@@ -4669,8 +4196,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 0,
               "event_ids_sin": [
-                "401873066",
-                "401873056"
+                "401873056",
+                "401873066"
               ]
             },
             {
@@ -4684,8 +4211,22 @@
               "hit_rate_sin": 67,
               "event_ids_sin": [
                 "401873056",
-                "401873132",
-                "401873113"
+                "401873113",
+                "401873132"
+              ]
+            },
+            {
+              "companero_id": "4695705",
+              "companero_nombre": "Marlin Klein",
+              "out_hoy": false,
+              "juegos_sin": 2,
+              "promedio_sin": 23.5,
+              "diferencial": 3.5,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 50,
+              "event_ids_sin": [
+                "401873056",
+                "401873132"
               ]
             },
             {
@@ -4699,27 +4240,10 @@
               "hit_rate_sin": 60,
               "event_ids_sin": [
                 "401873066",
+                "401873132",
                 "401873085",
-                "401873113",
                 "401873056",
-                "401873132"
-              ]
-            },
-            {
-              "companero_id": "4241394",
-              "companero_nombre": "Kenneth Murray Jr.",
-              "out_hoy": false,
-              "juegos_sin": 5,
-              "promedio_sin": 23.0,
-              "diferencial": 3.0,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 60,
-              "event_ids_sin": [
-                "401873066",
-                "401873085",
-                "401873113",
-                "401873056",
-                "401873132"
+                "401873113"
               ]
             }
           ]
@@ -4765,8 +4289,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 0,
               "event_ids_sin": [
-                "401873066",
-                "401873056"
+                "401873056",
+                "401873066"
               ]
             },
             {
@@ -4780,8 +4304,22 @@
               "hit_rate_sin": 67,
               "event_ids_sin": [
                 "401873056",
-                "401873132",
-                "401873113"
+                "401873113",
+                "401873132"
+              ]
+            },
+            {
+              "companero_id": "4695705",
+              "companero_nombre": "Marlin Klein",
+              "out_hoy": false,
+              "juegos_sin": 2,
+              "promedio_sin": 3.0,
+              "diferencial": 0.7,
+              "minutos_sin": 0.0,
+              "hit_rate_sin": 50,
+              "event_ids_sin": [
+                "401873056",
+                "401873132"
               ]
             },
             {
@@ -4795,27 +4333,10 @@
               "hit_rate_sin": 60,
               "event_ids_sin": [
                 "401873066",
+                "401873132",
                 "401873085",
-                "401873113",
                 "401873056",
-                "401873132"
-              ]
-            },
-            {
-              "companero_id": "4241394",
-              "companero_nombre": "Kenneth Murray Jr.",
-              "out_hoy": false,
-              "juegos_sin": 5,
-              "promedio_sin": 2.6,
-              "diferencial": 0.3,
-              "minutos_sin": 0.0,
-              "hit_rate_sin": 60,
-              "event_ids_sin": [
-                "401873066",
-                "401873085",
-                "401873113",
-                "401873056",
-                "401873132"
+                "401873113"
               ]
             }
           ]
