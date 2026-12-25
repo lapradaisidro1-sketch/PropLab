@@ -1,5 +1,5 @@
 {
-  "actualizado_mst": "2026-12-24 17:45 MST",
+  "actualizado_mst": "2026-12-24 18:54 MST",
   "fuentes": "ESPN Official API + PROPLINE_API_KEY (Cuotas y Player Props en vivo)",
   "momios_ts": 0,
   "banca_referencia": {
@@ -19,18 +19,18 @@
       "id": "401873140",
       "deporte": "nfl",
       "hora_mst": "06:15 PM MST",
-      "hora_consulta_mst": "2026-12-24 17:45 MST",
+      "hora_consulta_mst": "2026-12-24 18:54 MST",
       "sede": "Lincoln Financial Field, Philadelphia",
-      "estado": "12/24 - 8:15 PM EST",
+      "estado": "12:56 - 2nd",
       "spread_mercado": "HOU -6.5",
       "spread_local_num": 6.5,
       "linea_total": 35.5,
-      "over_odds": "-110",
-      "under_odds": "-109",
-      "bpi_prob_local": "25.5",
+      "over_odds": "-114",
+      "under_odds": "-105",
+      "bpi_prob_local": null,
       "titulares_espn": [
-        "Cold weather, bold fashion: Will Anderson Jr. leads NFL Week 16 arrivals",
-        "Titans' Cam Ward faces Raiders' Fernando Mendoza in a rare matchup of No. 1 pick QBs"
+        "Week 16 NFL highlights: Best plays, moments, touchdowns, more",
+        "Cold weather, bold fashion: Will Anderson Jr. leads NFL Week 16 arrivals"
       ],
       "h2h_resumen": "",
       "notas_lesiones": [
@@ -47,15 +47,15 @@
         "record": "4-10",
         "record_local": "2-6",
         "record_visita": "2-4",
-        "moneyline": "+235",
+        "moneyline": "+244",
         "ats_record": "",
         "es_b2b": false,
         "tres_en_cuatro": false,
-        "dias_descanso": 31,
-        "gf_l5": 29.0,
-        "ga_l5": 22.6,
-        "racha_l5": "3-2",
-        "win_pct_l5": 0.6,
+        "dias_descanso": 2,
+        "gf_l5": 22.0,
+        "ga_l5": 22.0,
+        "racha_l5": "N/D",
+        "win_pct_l5": 0.5,
         "lesionados_out": [
           "Jonathan Jones",
           "Riq Woolen",
@@ -72,15 +72,15 @@
         "record": "5-9",
         "record_local": "2-5",
         "record_visita": "3-4",
-        "moneyline": "-287",
+        "moneyline": "-300",
         "ats_record": "",
         "es_b2b": false,
         "tres_en_cuatro": false,
-        "dias_descanso": 34,
-        "gf_l5": 14.2,
-        "ga_l5": 19.4,
-        "racha_l5": "1-4",
-        "win_pct_l5": 0.2,
+        "dias_descanso": 2,
+        "gf_l5": 22.0,
+        "ga_l5": 22.0,
+        "racha_l5": "N/D",
+        "win_pct_l5": 0.5,
         "lesionados_out": [
           "Tank Dell",
           "Wyatt Teller",
@@ -91,51 +91,51 @@
         "lesionados_gtd": []
       },
       "analisis": {
-        "marcador_proyectado": "HOU 13 - 19 PHI",
-        "proy_visita": 13,
-        "proy_local": 19,
-        "total_proyectado": 32,
-        "margen_esperado": 6.8,
-        "intervalo_margen": "[-9.0, +22.7]",
-        "intervalo_total": "[16.0, 48.0]",
-        "prob_local": 70.4,
-        "prob_visita": 29.6,
-        "prob_over": 37.8,
-        "prob_under": 62.2,
-        "prob_spread_local": 85.9,
-        "prob_spread_visita": 14.1,
+        "marcador_proyectado": "HOU 16 - 17 PHI",
+        "proy_visita": 16,
+        "proy_local": 17,
+        "total_proyectado": 33,
+        "margen_esperado": 1.7,
+        "intervalo_margen": "[-14.2, +17.9]",
+        "intervalo_total": "[16.8, 49.1]",
+        "prob_local": 55.0,
+        "prob_visita": 45.0,
+        "prob_over": 41.4,
+        "prob_under": 58.6,
+        "prob_spread_local": 73.7,
+        "prob_spread_visita": 26.3,
         "linea_total_ref": 35.5,
-        "cuota_min_local": 1.42,
-        "cuota_min_visita": 3.38,
+        "cuota_min_local": 1.82,
+        "cuota_min_visita": 2.22,
         "tabla_ganador": {
           "partido": "HOU @ PHI",
           "deporte": "NFL",
           "mercado": "Moneyline PHI",
-          "cuota": "3.35 (+235)",
-          "prob_estimada": 70.4,
-          "prob_implicita": 29.85,
-          "ev": 135.84,
-          "confianza": "Media-Alta (+EV)",
+          "cuota": "3.44 (+244)",
+          "prob_estimada": 55.0,
+          "prob_implicita": 29.07,
+          "ev": 89.2,
+          "confianza": "Media (Valor en Cuota)",
           "kelly_u": 3.0
         },
         "secciones_analisis": {
-          "general": "Encuentro programado a las 06:15 PM MST en Lincoln Financial Field, Philadelphia. Houston Texans (5-9, visita: 3-4, racha L5: 1-4, descanso: 34 día(s)) enfrenta a Philadelphia Eagles (4-10, local: 2-6, racha L5: 3-2, descanso: 31 día(s)). Serie particular: . Fuente verificada: ESPN Official API (2026-12-24 17:45 MST). Reporte previo destacado: «Cold weather, bold fashion: Will Anderson Jr. leads NFL Week 16 arrivals».",
-          "estadisticas": "Métricas de eficiencia NFL: HOU promedia 14.2 pts anotados y 19.4 permitidos (ATS: ), ante PHI con 29.0 pts a favor y 22.6 en contra (ATS: ). Condiciones externas: (61°F). Intervalo esperado del total: 16.0 a 48.0 puntos.",
+          "general": "Encuentro programado a las 06:15 PM MST en Lincoln Financial Field, Philadelphia. Houston Texans (5-9, visita: 3-4, racha L5: N/D, descanso: 2 día(s)) enfrenta a Philadelphia Eagles (4-10, local: 2-6, racha L5: N/D, descanso: 2 día(s)). Serie particular: . Fuente verificada: ESPN Official API (2026-12-24 18:54 MST). Reporte previo destacado: «Week 16 NFL highlights: Best plays, moments, touchdowns, more».",
+          "estadisticas": "Métricas de eficiencia NFL: HOU promedia 22.0 pts anotados y 22.0 permitidos (ATS: ), ante PHI con 22.0 pts a favor y 22.0 en contra (ATS: ). Condiciones externas: (61°F). Intervalo esperado del total: 16.8 a 49.1 puntos.",
           "lesiones_fatiga": "Reporte oficial de bajas: HOU descarta a Tank Dell, Wyatt Teller, Jaden Crumedy, Ed Ingram, Tommy Togiai; PHI descarta a Jonathan Jones, Riq Woolen, Will Shipley, Grant Calcaterra, Darius Cooper; Detalle médico: Jonathan Jones (PHI - OUT): Ankle | Riq Woolen (PHI - OUT): Quadriceps. Ambos conjuntos compiten sin desventaja de Back-to-Back."
         },
         "argumentos_5": [
-          "1. Diferencial anotador ajustado: PHI proyecta 19 vs 13 en 10,000 simulaciones Monte Carlo (70.4% de probabilidad de victoria).",
-          "2. Forma reciente (L5): HOU llega con marca 1-4 (14.2 GF / 19.4 GA) frente a 3-2 (29.0 GF / 22.6 GA) de PHI.",
-          "3. Factor localía y descanso: PHI juega en Lincoln Financial Field, Philadelphia con 31 día(s) de descanso frente a 34 día(s) de HOU.",
+          "1. Diferencial anotador ajustado: PHI proyecta 17 vs 16 en 10,000 simulaciones Monte Carlo (55.0% de probabilidad de victoria).",
+          "2. Forma reciente (L5): HOU llega con marca N/D (22.0 GF / 22.0 GA) frente a N/D (22.0 GF / 22.0 GA) de PHI.",
+          "3. Factor localía y descanso: PHI juega en Lincoln Financial Field, Philadelphia con 2 día(s) de descanso frente a 2 día(s) de HOU.",
           "4. Impacto de disponibilidad: 5 baja(s) confirmada(s) en HOU y 5 en PHI ya descontadas en la proyección de volumen.",
-          "5. Comparativa contra cuota de mercado: cuota decimal 3.35 implica 29.85% vs 70.4% estimado (EV: +135.84%)."
+          "5. Comparativa contra cuota de mercado: cuota decimal 3.44 implica 29.07% vs 55.0% estimado (EV: +89.20%)."
         ],
         "riesgos_3": [
-          "1. Varianza e intervalo de margen: el 80% de las simulaciones cae entre -9.0 y +22.7 puntos/goles para PHI, reflejando margen de incertidumbre real.",
+          "1. Varianza e intervalo de margen: el 80% de las simulaciones cae entre -14.2 y +17.9 puntos/goles para PHI, reflejando margen de incertidumbre real.",
           "2. Cambios de última hora en alineación inicial o portero titular antes del cierre de líneas.",
           "3. Entregas de balón en zona roja o ráfagas de viento que distorsionen la eficiencia ofensiva esperada."
         ],
-        "veredicto_sincero": "✅ VALOR IDENTIFICADO (Moneyline PHI @ 3.35): Prob. estimada 70.4% vs implícita 29.85% (EV +135.84% · Cuota mínima aceptable: 1.42 · Sugerencia Kelly 1/4: 3.0u de 100u)."
+        "veredicto_sincero": "✅ VALOR IDENTIFICADO (Moneyline PHI @ 3.44): Prob. estimada 55.0% vs implícita 29.07% (EV +89.20% · Cuota mínima aceptable: 1.82 · Sugerencia Kelly 1/4: 3.0u de 100u)."
       }
     }
   ],
@@ -184,7 +184,7 @@
           "2. Riesgo de faltas tempranas o reducción de minutos en cierre desnivelado.",
           "3. Ajustes tácticos o dobles marcas del rival que reduzcan la eficiencia esperada."
         ],
-        "estadisticas_respaldo": "Muestra de 6 juegos oficiales (2026-11-08 al 2026-12-19, fuente: ESPN Boxscores · consulta 2026-12-24 17:45 MST): Temporada 21.3, L20 21.3, L10 21.3, L5 12.8; Minutos L10: 0.0.",
+        "estadisticas_respaldo": "Muestra de 6 juegos oficiales (2026-11-08 al 2026-12-19, fuente: ESPN Boxscores · consulta 2026-12-24 18:54 MST): Temporada 21.3, L20 21.3, L10 21.3, L5 12.8; Minutos L10: 0.0.",
         "escenario_favorable": "Partido competitivo hasta los últimos 4 minutos, Joe Milton III sostiene 0.0+ min y mantiene su volumen habitual de oportunidades (Under 21.5).",
         "escenario_desfavorable": "Problemas de faltas en la primera mitad, rotación recortada o baja efectividad inusual que lo deje en el extremo bajo de su rango (51.4).",
         "conclusion": "NO RECOMENDADA / DESCARTADA: Cuota de mercado no verificada para este prop."
@@ -230,7 +230,7 @@
           "2. Riesgo de faltas tempranas o reducción de minutos en cierre desnivelado.",
           "3. Ajustes tácticos o dobles marcas del rival que reduzcan la eficiencia esperada."
         ],
-        "estadisticas_respaldo": "Muestra de 6 juegos oficiales (2026-11-08 al 2026-12-19, fuente: ESPN Boxscores · consulta 2026-12-24 17:45 MST): Temporada 41.2, L20 41.2, L10 41.2, L5 37.2; Minutos L10: 0.0.",
+        "estadisticas_respaldo": "Muestra de 6 juegos oficiales (2026-11-08 al 2026-12-19, fuente: ESPN Boxscores · consulta 2026-12-24 18:54 MST): Temporada 41.2, L20 41.2, L10 41.2, L5 37.2; Minutos L10: 0.0.",
         "escenario_favorable": "Partido competitivo hasta los últimos 4 minutos, Makai Lemon sostiene 0.0+ min y mantiene su volumen habitual de oportunidades (Under 41.5).",
         "escenario_desfavorable": "Problemas de faltas en la primera mitad, rotación recortada o baja efectividad inusual que lo deje en el extremo bajo de su rango (72.2).",
         "conclusion": "NO RECOMENDADA / DESCARTADA: Cuota de mercado no verificada para este prop."
@@ -276,7 +276,7 @@
           "2. Riesgo de faltas tempranas o reducción de minutos en cierre desnivelado.",
           "3. Ajustes tácticos o dobles marcas del rival que reduzcan la eficiencia esperada."
         ],
-        "estadisticas_respaldo": "Muestra de 6 juegos oficiales (2026-11-15 al 2026-12-20, fuente: ESPN Boxscores · consulta 2026-12-24 17:45 MST): Temporada 246.3, L20 246.3, L10 246.3, L5 253.4; Minutos L10: 0.0.",
+        "estadisticas_respaldo": "Muestra de 6 juegos oficiales (2026-11-15 al 2026-12-20, fuente: ESPN Boxscores · consulta 2026-12-24 18:54 MST): Temporada 246.3, L20 246.3, L10 246.3, L5 253.4; Minutos L10: 0.0.",
         "escenario_favorable": "Partido competitivo hasta los últimos 4 minutos, C.J. Stroud sostiene 0.0+ min y mantiene su volumen habitual de oportunidades (Over 246.5).",
         "escenario_desfavorable": "Problemas de faltas en la primera mitad, rotación recortada o baja efectividad inusual que lo deje en el extremo bajo de su rango (161.3).",
         "conclusion": "NO RECOMENDADA / DESCARTADA: Cuota de mercado no verificada para este prop."
@@ -331,7 +331,7 @@
           "2. Riesgo de faltas tempranas o reducción de minutos en cierre desnivelado.",
           "3. Ajustes tácticos o dobles marcas del rival que reduzcan la eficiencia esperada."
         ],
-        "estadisticas_respaldo": "Muestra de 5 juegos oficiales (2026-11-15 al 2026-12-20, fuente: ESPN Boxscores · consulta 2026-12-24 17:45 MST): Temporada 17.6, L20 17.6, L10 17.6, L5 17.6; Minutos L10: 0.0.",
+        "estadisticas_respaldo": "Muestra de 5 juegos oficiales (2026-11-15 al 2026-12-20, fuente: ESPN Boxscores · consulta 2026-12-24 18:54 MST): Temporada 17.6, L20 17.6, L10 17.6, L5 17.6; Minutos L10: 0.0.",
         "escenario_favorable": "Partido competitivo hasta los últimos 4 minutos, Woody Marks sostiene 0.0+ min y mantiene su volumen habitual de oportunidades (Over 17.5).",
         "escenario_desfavorable": "Problemas de faltas en la primera mitad, rotación recortada o baja efectividad inusual que lo deje en el extremo bajo de su rango (4.5).",
         "conclusion": "NO RECOMENDADA / DESCARTADA: Cuota de mercado no verificada para este prop."
@@ -377,7 +377,7 @@
           "2. Riesgo de faltas tempranas o reducción de minutos en cierre desnivelado.",
           "3. Ajustes tácticos o dobles marcas del rival que reduzcan la eficiencia esperada."
         ],
-        "estadisticas_respaldo": "Muestra de 3 juegos oficiales (2026-11-20 al 2026-12-07, fuente: ESPN Boxscores · consulta 2026-12-24 17:45 MST): Temporada 50.7, L20 50.7, L10 50.7, L5 50.7; Minutos L10: 0.0.",
+        "estadisticas_respaldo": "Muestra de 3 juegos oficiales (2026-11-20 al 2026-12-07, fuente: ESPN Boxscores · consulta 2026-12-24 18:54 MST): Temporada 50.7, L20 50.7, L10 50.7, L5 50.7; Minutos L10: 0.0.",
         "escenario_favorable": "Partido competitivo hasta los últimos 4 minutos, David Montgomery sostiene 0.0+ min y mantiene su volumen habitual de oportunidades (Under 50.5).",
         "escenario_desfavorable": "Problemas de faltas en la primera mitad, rotación recortada o baja efectividad inusual que lo deje en el extremo bajo de su rango (115.4).",
         "conclusion": "NO RECOMENDADA / DESCARTADA: Cuota de mercado no verificada para este prop."
@@ -445,9 +445,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 33,
               "event_ids_sin": [
-                "401873114",
+                "401873104",
                 "401873125",
-                "401873104"
+                "401873114"
               ]
             },
             {
@@ -460,9 +460,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 33,
               "event_ids_sin": [
-                "401873114",
+                "401873104",
                 "401873125",
-                "401873104"
+                "401873114"
               ]
             },
             {
@@ -514,10 +514,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873114",
-                "401873125",
                 "401873104",
-                "401873080"
+                "401873125",
+                "401873080",
+                "401873114"
               ]
             },
             {
@@ -544,11 +544,11 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 40,
               "event_ids_sin": [
-                "401873114",
-                "401873080",
+                "401873125",
                 "401873104",
-                "401873044",
-                "401873125"
+                "401873080",
+                "401873114",
+                "401873044"
               ]
             }
           ]
@@ -633,9 +633,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 33,
               "event_ids_sin": [
-                "401873114",
+                "401873104",
                 "401873125",
-                "401873104"
+                "401873114"
               ]
             },
             {
@@ -648,9 +648,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 33,
               "event_ids_sin": [
-                "401873114",
+                "401873104",
                 "401873125",
-                "401873104"
+                "401873114"
               ]
             },
             {
@@ -663,10 +663,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 25,
               "event_ids_sin": [
-                "401873114",
-                "401873125",
                 "401873104",
-                "401873080"
+                "401873125",
+                "401873080",
+                "401873114"
               ]
             },
             {
@@ -693,11 +693,11 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 40,
               "event_ids_sin": [
-                "401873114",
-                "401873080",
+                "401873125",
                 "401873104",
-                "401873044",
-                "401873125"
+                "401873080",
+                "401873114",
+                "401873044"
               ]
             }
           ]
@@ -872,9 +872,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 33,
               "event_ids_sin": [
-                "401873114",
+                "401873104",
                 "401873125",
-                "401873104"
+                "401873114"
               ]
             },
             {
@@ -887,9 +887,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 33,
               "event_ids_sin": [
-                "401873114",
+                "401873104",
                 "401873125",
-                "401873104"
+                "401873114"
               ]
             },
             {
@@ -902,11 +902,11 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 20,
               "event_ids_sin": [
-                "401873114",
-                "401873080",
+                "401873125",
                 "401873104",
-                "401873044",
-                "401873125"
+                "401873080",
+                "401873114",
+                "401873044"
               ]
             },
             {
@@ -932,10 +932,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 25,
               "event_ids_sin": [
-                "401873114",
-                "401873125",
                 "401873104",
-                "401873080"
+                "401873125",
+                "401873080",
+                "401873114"
               ]
             }
           ]
@@ -982,9 +982,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 100,
               "event_ids_sin": [
-                "401873114",
+                "401873104",
                 "401873125",
-                "401873104"
+                "401873114"
               ]
             },
             {
@@ -997,9 +997,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 100,
               "event_ids_sin": [
-                "401873114",
+                "401873104",
                 "401873125",
-                "401873104"
+                "401873114"
               ]
             },
             {
@@ -1051,10 +1051,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 75,
               "event_ids_sin": [
-                "401873114",
-                "401873125",
                 "401873104",
-                "401873080"
+                "401873125",
+                "401873080",
+                "401873114"
               ]
             },
             {
@@ -1080,11 +1080,11 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 60,
               "event_ids_sin": [
-                "401873114",
-                "401873080",
+                "401873125",
                 "401873104",
-                "401873044",
-                "401873125"
+                "401873080",
+                "401873114",
+                "401873044"
               ]
             }
           ]
@@ -1170,9 +1170,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 100,
               "event_ids_sin": [
-                "401873114",
+                "401873104",
                 "401873125",
-                "401873104"
+                "401873114"
               ]
             },
             {
@@ -1185,9 +1185,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 100,
               "event_ids_sin": [
-                "401873114",
+                "401873104",
                 "401873125",
-                "401873104"
+                "401873114"
               ]
             },
             {
@@ -1200,10 +1200,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 75,
               "event_ids_sin": [
-                "401873114",
-                "401873125",
                 "401873104",
-                "401873080"
+                "401873125",
+                "401873080",
+                "401873114"
               ]
             },
             {
@@ -1229,11 +1229,11 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 60,
               "event_ids_sin": [
-                "401873114",
-                "401873080",
+                "401873125",
                 "401873104",
-                "401873044",
-                "401873125"
+                "401873080",
+                "401873114",
+                "401873044"
               ]
             }
           ]
@@ -1374,9 +1374,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 33,
               "event_ids_sin": [
-                "401873114",
+                "401873104",
                 "401873125",
-                "401873104"
+                "401873114"
               ]
             },
             {
@@ -1389,9 +1389,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 33,
               "event_ids_sin": [
-                "401873114",
+                "401873104",
                 "401873125",
-                "401873104"
+                "401873114"
               ]
             },
             {
@@ -1404,10 +1404,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873114",
-                "401873125",
                 "401873104",
-                "401873080"
+                "401873125",
+                "401873080",
+                "401873114"
               ]
             },
             {
@@ -1420,10 +1420,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873114",
-                "401873125",
                 "401873104",
-                "401873080"
+                "401873125",
+                "401873080",
+                "401873114"
               ]
             },
             {
@@ -1483,9 +1483,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 0,
               "event_ids_sin": [
-                "401873114",
+                "401873104",
                 "401873125",
-                "401873104"
+                "401873114"
               ]
             },
             {
@@ -1498,9 +1498,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 0,
               "event_ids_sin": [
-                "401873114",
+                "401873104",
                 "401873125",
-                "401873104"
+                "401873114"
               ]
             },
             {
@@ -1527,10 +1527,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 25,
               "event_ids_sin": [
-                "401873114",
-                "401873125",
                 "401873104",
-                "401873080"
+                "401873125",
+                "401873080",
+                "401873114"
               ]
             },
             {
@@ -1543,10 +1543,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 25,
               "event_ids_sin": [
-                "401873114",
-                "401873125",
                 "401873104",
-                "401873080"
+                "401873125",
+                "401873080",
+                "401873114"
               ]
             }
           ]
@@ -1709,8 +1709,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873044",
-                "401873080"
+                "401873080",
+                "401873044"
               ]
             }
           ]
@@ -1795,8 +1795,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873044",
-                "401873080"
+                "401873080",
+                "401873044"
               ]
             }
           ]
@@ -1924,11 +1924,11 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 80,
               "event_ids_sin": [
-                "401873114",
-                "401873080",
+                "401873125",
                 "401873104",
-                "401873044",
-                "401873125"
+                "401873080",
+                "401873114",
+                "401873044"
               ]
             },
             {
@@ -1954,10 +1954,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 75,
               "event_ids_sin": [
-                "401873114",
-                "401873125",
                 "401873104",
-                "401873080"
+                "401873125",
+                "401873080",
+                "401873114"
               ]
             },
             {
@@ -1970,9 +1970,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 67,
               "event_ids_sin": [
-                "401873114",
+                "401873104",
                 "401873125",
-                "401873104"
+                "401873114"
               ]
             },
             {
@@ -1985,9 +1985,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 67,
               "event_ids_sin": [
-                "401873114",
+                "401873104",
                 "401873125",
-                "401873104"
+                "401873114"
               ]
             },
             {
@@ -2086,9 +2086,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 67,
               "event_ids_sin": [
-                "401873114",
+                "401873104",
                 "401873125",
-                "401873104"
+                "401873114"
               ]
             },
             {
@@ -2101,9 +2101,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 67,
               "event_ids_sin": [
-                "401873114",
+                "401873104",
                 "401873125",
-                "401873104"
+                "401873114"
               ]
             },
             {
@@ -2130,11 +2130,11 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 60,
               "event_ids_sin": [
-                "401873114",
-                "401873080",
+                "401873125",
                 "401873104",
-                "401873044",
-                "401873125"
+                "401873080",
+                "401873114",
+                "401873044"
               ]
             },
             {
@@ -2147,10 +2147,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873114",
-                "401873125",
                 "401873104",
-                "401873080"
+                "401873125",
+                "401873080",
+                "401873114"
               ]
             }
           ]
@@ -2351,8 +2351,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 0,
               "event_ids_sin": [
-                "401873056",
-                "401873132"
+                "401873132",
+                "401873056"
               ]
             },
             {
@@ -2365,9 +2365,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 33,
               "event_ids_sin": [
+                "401873132",
                 "401873056",
-                "401873113",
-                "401873132"
+                "401873113"
               ]
             },
             {
@@ -2380,11 +2380,11 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 40,
               "event_ids_sin": [
+                "401873113",
                 "401873066",
                 "401873132",
                 "401873085",
-                "401873056",
-                "401873113"
+                "401873056"
               ]
             }
           ]
@@ -2444,11 +2444,11 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 60,
               "event_ids_sin": [
+                "401873113",
                 "401873066",
                 "401873132",
                 "401873085",
-                "401873056",
-                "401873113"
+                "401873056"
               ]
             },
             {
@@ -2461,9 +2461,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 33,
               "event_ids_sin": [
+                "401873132",
                 "401873056",
-                "401873113",
-                "401873132"
+                "401873113"
               ]
             },
             {
@@ -2476,8 +2476,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873056",
-                "401873132"
+                "401873132",
+                "401873056"
               ]
             }
           ]
@@ -2612,10 +2612,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873085",
+                "401873132",
                 "401873056",
-                "401873113",
-                "401873132"
+                "401873085",
+                "401873113"
               ]
             },
             {
@@ -2628,8 +2628,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873056",
-                "401873132"
+                "401873132",
+                "401873056"
               ]
             },
             {
@@ -2642,9 +2642,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 67,
               "event_ids_sin": [
+                "401873132",
                 "401873056",
-                "401873113",
-                "401873132"
+                "401873113"
               ]
             }
           ]
@@ -2677,8 +2677,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 0,
               "event_ids_sin": [
-                "401873056",
-                "401873132"
+                "401873132",
+                "401873056"
               ]
             },
             {
@@ -2691,9 +2691,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 0,
               "event_ids_sin": [
+                "401873132",
                 "401873056",
-                "401873113",
-                "401873132"
+                "401873113"
               ]
             },
             {
@@ -2719,10 +2719,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 25,
               "event_ids_sin": [
-                "401873085",
+                "401873132",
                 "401873056",
-                "401873113",
-                "401873132"
+                "401873085",
+                "401873113"
               ]
             }
           ]
@@ -2768,8 +2768,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873056",
-                "401873132"
+                "401873132",
+                "401873056"
               ]
             },
             {
@@ -2782,9 +2782,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 67,
               "event_ids_sin": [
+                "401873132",
                 "401873056",
-                "401873113",
-                "401873132"
+                "401873113"
               ]
             },
             {
@@ -2797,10 +2797,10 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 75,
               "event_ids_sin": [
-                "401873085",
+                "401873132",
                 "401873056",
-                "401873113",
-                "401873132"
+                "401873085",
+                "401873113"
               ]
             }
           ]
@@ -3168,11 +3168,11 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 40,
               "event_ids_sin": [
+                "401873113",
                 "401873066",
                 "401873132",
                 "401873085",
-                "401873056",
-                "401873113"
+                "401873056"
               ]
             },
             {
@@ -3199,9 +3199,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 67,
               "event_ids_sin": [
+                "401873132",
                 "401873056",
-                "401873113",
-                "401873132"
+                "401873113"
               ]
             },
             {
@@ -3214,8 +3214,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873056",
-                "401873132"
+                "401873132",
+                "401873056"
               ]
             }
           ]
@@ -3261,9 +3261,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 100,
               "event_ids_sin": [
+                "401873132",
                 "401873056",
-                "401873113",
-                "401873132"
+                "401873113"
               ]
             },
             {
@@ -3290,8 +3290,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 100,
               "event_ids_sin": [
-                "401873056",
-                "401873132"
+                "401873132",
+                "401873056"
               ]
             },
             {
@@ -3304,11 +3304,11 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 60,
               "event_ids_sin": [
+                "401873113",
                 "401873066",
                 "401873132",
                 "401873085",
-                "401873056",
-                "401873113"
+                "401873056"
               ]
             }
           ]
@@ -3443,8 +3443,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873113",
-                "401873132"
+                "401873132",
+                "401873113"
               ]
             },
             {
@@ -3457,9 +3457,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 67,
               "event_ids_sin": [
-                "401873085",
+                "401873132",
                 "401873113",
-                "401873132"
+                "401873085"
               ]
             }
           ]
@@ -3492,8 +3492,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873113",
-                "401873132"
+                "401873132",
+                "401873113"
               ]
             },
             {
@@ -3519,9 +3519,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 33,
               "event_ids_sin": [
-                "401873085",
+                "401873132",
                 "401873113",
-                "401873132"
+                "401873085"
               ]
             }
           ]
@@ -3635,11 +3635,11 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 60,
               "event_ids_sin": [
+                "401873113",
                 "401873066",
                 "401873132",
                 "401873085",
-                "401873056",
-                "401873113"
+                "401873056"
               ]
             },
             {
@@ -3665,9 +3665,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 67,
               "event_ids_sin": [
+                "401873132",
                 "401873056",
-                "401873113",
-                "401873132"
+                "401873113"
               ]
             },
             {
@@ -3680,8 +3680,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873056",
-                "401873132"
+                "401873132",
+                "401873056"
               ]
             }
           ]
@@ -3727,9 +3727,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 67,
               "event_ids_sin": [
+                "401873132",
                 "401873056",
-                "401873113",
-                "401873132"
+                "401873113"
               ]
             },
             {
@@ -3742,8 +3742,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873056",
-                "401873132"
+                "401873132",
+                "401873056"
               ]
             },
             {
@@ -3770,11 +3770,11 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 60,
               "event_ids_sin": [
+                "401873113",
                 "401873066",
                 "401873132",
                 "401873085",
-                "401873056",
-                "401873113"
+                "401873056"
               ]
             }
           ]
@@ -3935,9 +3935,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 67,
               "event_ids_sin": [
+                "401873113",
                 "401873085",
-                "401873066",
-                "401873113"
+                "401873066"
               ]
             }
           ]
@@ -4009,9 +4009,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 33,
               "event_ids_sin": [
+                "401873113",
                 "401873085",
-                "401873066",
-                "401873113"
+                "401873066"
               ]
             }
           ]
@@ -4210,9 +4210,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 67,
               "event_ids_sin": [
+                "401873132",
                 "401873056",
-                "401873113",
-                "401873132"
+                "401873113"
               ]
             },
             {
@@ -4225,8 +4225,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873056",
-                "401873132"
+                "401873132",
+                "401873056"
               ]
             },
             {
@@ -4239,11 +4239,11 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 60,
               "event_ids_sin": [
+                "401873113",
                 "401873066",
                 "401873132",
                 "401873085",
-                "401873056",
-                "401873113"
+                "401873056"
               ]
             }
           ]
@@ -4303,9 +4303,9 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 67,
               "event_ids_sin": [
+                "401873132",
                 "401873056",
-                "401873113",
-                "401873132"
+                "401873113"
               ]
             },
             {
@@ -4318,8 +4318,8 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 50,
               "event_ids_sin": [
-                "401873056",
-                "401873132"
+                "401873132",
+                "401873056"
               ]
             },
             {
@@ -4332,11 +4332,11 @@
               "minutos_sin": 0.0,
               "hit_rate_sin": 60,
               "event_ids_sin": [
+                "401873113",
                 "401873066",
                 "401873132",
                 "401873085",
-                "401873056",
-                "401873113"
+                "401873056"
               ]
             }
           ]
